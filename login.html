@@ -3,58 +3,314 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0057b8">
+
 <title>Masuk Admin | Roman Yosi Market</title>
-<meta name="robots" content="noindex">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--blue:#0057b8;--blue-dark:#003f87;--sky:#e6f1fd;--ink:#14213d;--muted:#5b6b82;--line:#dbe3ee;--bg:#f4f7fb;--err:#b00020;
---font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:var(--font);background:var(--blue);color:var(--ink);min-height:100vh;display:grid;place-items:center;padding:20px}
-:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
-.box{background:#fff;border-radius:14px;padding:32px 28px;width:100%;max-width:400px;box-shadow:0 12px 32px rgba(0,30,80,.3)}
-.back{display:inline-block;color:var(--blue);font-weight:700;font-size:14px;text-decoration:none;margin-bottom:18px}
-h1{font-size:26px;font-weight:800;letter-spacing:-.5px}
-.sub{color:var(--muted);margin:4px 0 22px;font-size:15px}
-label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
-input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:16px;margin-bottom:16px}
-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--sky)}
-button{width:100%;padding:13px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
-button:hover{background:var(--blue-dark)}
-button:disabled{opacity:.6;cursor:wait}
-.msg{min-height:20px;margin-top:14px;font-size:14px;font-weight:500}
-.msg.err{color:var(--err)}
-.msg.ok{color:#17713a}
-.reset{display:block;margin:14px auto 0;background:none;color:var(--blue);width:auto;padding:6px;font-size:14px}
-.reset:hover{background:none;text-decoration:underline}
+:root {
+  --blue:#0057b8;
+  --blue-dark:#003f87;
+  --sky:#eaf3ff;
+  --ink:#14213d;
+  --muted:#64748b;
+  --line:#dbe3ee;
+  --bg:#f4f7fb;
+  --err:#b00020;
+  --success:#17713a;
+  --font:"Plus Jakarta Sans",system-ui,sans-serif;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  font-family:var(--font);
+  background:linear-gradient(145deg,#003f87,#0874d1);
+  color:var(--ink);
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:20px;
+}
+
+:focus-visible {
+  outline:3px solid #ffb703;
+  outline-offset:3px;
+}
+
+.box {
+  background:#fff;
+  border-radius:20px;
+  padding:34px 30px;
+  width:100%;
+  max-width:420px;
+  box-shadow:0 20px 60px rgba(0,25,70,.25);
+}
+
+.brand {
+  width:54px;
+  height:54px;
+  border-radius:15px;
+  background:var(--sky);
+  color:var(--blue);
+  display:grid;
+  place-items:center;
+  font-size:25px;
+  font-weight:800;
+  margin-bottom:22px;
+}
+
+.back {
+  display:inline-block;
+  color:var(--blue);
+  font-weight:700;
+  font-size:13px;
+  text-decoration:none;
+  margin-bottom:22px;
+}
+
+.back:hover {
+  text-decoration:underline;
+}
+
+h1 {
+  font-size:27px;
+  font-weight:800;
+  letter-spacing:-.7px;
+}
+
+.sub {
+  color:var(--muted);
+  margin:7px 0 26px;
+  font-size:14px;
+  line-height:1.7;
+}
+
+label {
+  display:block;
+  font-weight:700;
+  font-size:13px;
+  margin-bottom:8px;
+}
+
+.field {
+  position:relative;
+  margin-bottom:19px;
+}
+
+input {
+  width:100%;
+  padding:14px;
+  border:1.5px solid var(--line);
+  border-radius:11px;
+  font:inherit;
+  font-size:15px;
+  background:#fff;
+  color:var(--ink);
+}
+
+input:focus {
+  outline:none;
+  border-color:var(--blue);
+  box-shadow:0 0 0 4px var(--sky);
+}
+
+.password-field input {
+  padding-right:75px;
+}
+
+.toggle {
+  position:absolute;
+  right:9px;
+  top:50%;
+  transform:translateY(-50%);
+  border:0;
+  background:none;
+  color:var(--blue);
+  width:auto;
+  padding:7px;
+  font-size:12px;
+  font-weight:700;
+}
+
+button {
+  font-family:inherit;
+  cursor:pointer;
+}
+
+.submit {
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:11px;
+  background:var(--blue);
+  color:#fff;
+  font-weight:800;
+  font-size:15px;
+  transition:.2s;
+}
+
+.submit:hover {
+  background:var(--blue-dark);
+}
+
+.submit:disabled {
+  opacity:.6;
+  cursor:wait;
+}
+
+.reset {
+  display:block;
+  margin:15px auto 0;
+  border:0;
+  background:none;
+  color:var(--blue);
+  font-weight:700;
+  font-size:13px;
+  padding:8px;
+}
+
+.reset:hover {
+  text-decoration:underline;
+}
+
+.reset:disabled {
+  opacity:.6;
+  cursor:wait;
+}
+
+.msg {
+  min-height:22px;
+  margin-top:17px;
+  font-size:13px;
+  line-height:1.7;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+
+.msg.err {color:var(--err)}
+.msg.ok {color:var(--success)}
+.msg.info {color:var(--blue)}
+
+.footer {
+  text-align:center;
+  color:#94a3b8;
+  font-size:11px;
+  margin-top:25px;
+}
+
+@media(max-width:480px) {
+  .box {
+    padding:28px 22px;
+  }
+
+  h1 {
+    font-size:24px;
+  }
+}
 </style>
 </head>
+
 <body>
 
 <main class="box">
-  <a class="back" href="index.html">&larr; Kembali ke toko</a>
-  <h1>Masuk admin</h1>
-  <p class="sub">Khusus pengelola Roman Yosi Market.</p>
+
+  <a class="back" href="index.html">
+    &larr; Kembali ke toko
+  </a>
+
+  <div class="brand" aria-hidden="true">R</div>
+
+  <h1>Masuk Admin</h1>
+
+  <p class="sub">
+    Selamat datang di panel pengelola
+    <strong>Roman Yosi Market.</strong>
+    Silakan masuk menggunakan akun administrator.
+  </p>
 
   <form id="form" novalidate>
-    <label for="email">Email</label>
-    <input id="email" type="email" autocomplete="username" required>
 
-    <label for="password">Kata sandi</label>
-    <input id="password" type="password" autocomplete="current-password" required>
+    <label for="email">Alamat Email</label>
 
-    <button type="submit" id="submit">Masuk</button>
+    <div class="field">
+      <input
+        id="email"
+        type="email"
+        placeholder="nama@email.com"
+        autocomplete="username"
+        autocapitalize="none"
+        spellcheck="false"
+        required
+      >
+    </div>
+
+    <label for="password">Kata Sandi</label>
+
+    <div class="field password-field">
+      <input
+        id="password"
+        type="password"
+        placeholder="Masukkan kata sandi"
+        autocomplete="current-password"
+        required
+      >
+
+      <button
+        type="button"
+        class="toggle"
+        id="toggle"
+        aria-label="Tampilkan kata sandi"
+        aria-pressed="false"
+      >Lihat</button>
+    </div>
+
+    <button type="submit" class="submit" id="submit">
+      Masuk ke Dashboard
+    </button>
+
   </form>
-  <button type="button" class="reset" id="reset">Lupa kata sandi?</button>
+
+  <button type="button" class="reset" id="reset">
+    Lupa kata sandi?
+  </button>
+
   <p class="msg" id="msg" role="status" aria-live="polite"></p>
+
+  <div class="footer">
+    &copy; <span id="year"></span> Roman Yosi Market.
+    Hak cipta dilindungi.
+  </div>
+
 </main>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, sendPasswordResetEmail }
-  from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  sendPasswordResetEmail,
+  signOut,
+  getIdTokenResult
+} from
+"https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+// ====================================
+// FIREBASE CONFIGURATION
+// ====================================
 
 const firebaseConfig = {
   apiKey: "AIzaSyCBTjk3eRMO356ADYTX3sbpY4xDSjJzqK0",
@@ -64,50 +320,290 @@ const firebaseConfig = {
   messagingSenderId: "1025793334771",
   appId: "1:1025793334771:web:b1be41ed205ee0aec80686"
 };
-const auth = getAuth(initializeApp(firebaseConfig));
 
-const $ = (id) => document.getElementById(id);
-const msg = $("msg");
-const say = (text, type = "err") => { msg.textContent = text; msg.className = "msg " + type; };
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 
-// Sudah login? langsung ke halaman admin
-onAuthStateChanged(auth, (user) => { if (user) location.replace("admin.html"); });
+// ====================================
+// ELEMENTS
+// ====================================
 
-const errorText = (code) => ({
-  "auth/invalid-credential": "Email atau kata sandi salah.",
-  "auth/invalid-email": "Format email tidak valid.",
-  "auth/user-disabled": "Akun ini dinonaktifkan.",
-  "auth/too-many-requests": "Terlalu banyak percobaan. Coba lagi beberapa menit lagi.",
-  "auth/network-request-failed": "Koneksi internet bermasalah. Coba lagi."
-}[code] || "Gagal masuk. Coba lagi.");
+const $ = id => document.getElementById(id);
 
-$("form").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const email = $("email").value.trim();
-  const pass = $("password").value;
-  if (!email || !pass) return say("Isi email dan kata sandi.");
+const form = $("form");
+const emailInput = $("email");
+const passwordInput = $("password");
+const submitButton = $("submit");
+const resetButton = $("reset");
+const message = $("msg");
 
-  $("submit").disabled = true;
-  say("Memeriksa akun...", "ok");
+$("year").textContent = new Date().getFullYear();
+
+let checkingSession = true;
+
+function say(text, type = "err") {
+  message.textContent = text;
+  message.className = "msg " + type;
+}
+
+function loading(active, text = "Memproses...") {
+  submitButton.disabled = active;
+  submitButton.textContent = active
+    ? text
+    : "Masuk ke Dashboard";
+}
+
+// ====================================
+// FIREBASE ERROR HANDLING
+// ====================================
+
+function errorText(code) {
+
+  const errors = {
+    "auth/invalid-credential":
+      "Email atau kata sandi tidak benar.",
+
+    "auth/wrong-password":
+      "Kata sandi yang dimasukkan salah.",
+
+    "auth/user-not-found":
+      "Akun email tidak ditemukan.",
+
+    "auth/invalid-email":
+      "Format alamat email tidak valid.",
+
+    "auth/user-disabled":
+      "Akun ini telah dinonaktifkan.",
+
+    "auth/too-many-requests":
+      "Terlalu banyak percobaan. Silakan coba lagi nanti.",
+
+    "auth/network-request-failed":
+      "Koneksi internet bermasalah.",
+
+    "auth/operation-not-allowed":
+      "Email dan Password belum diaktifkan di Firebase.",
+
+    "auth/invalid-api-key":
+      "Konfigurasi API Key Firebase tidak valid.",
+
+    "auth/unauthorized-domain":
+      "Domain website belum diizinkan di Firebase.",
+
+    "auth/configuration-not-found":
+      "Konfigurasi autentikasi Firebase tidak ditemukan.",
+
+    "auth/weak-password":
+      "Kata sandi terlalu lemah.",
+
+    "auth/missing-email":
+      "Masukkan alamat email terlebih dahulu."
+  };
+
+  return errors[code] ||
+    "Terjadi kesalahan. Kode: " + code;
+}
+
+// ====================================
+// ADMIN AUTHORIZATION
+// ====================================
+
+// Hanya akun dengan custom claim admin=true
+// yang boleh masuk ke dashboard.
+
+async function verifyAdmin(user) {
+
+  const token = await getIdTokenResult(user, true);
+
+  return token.claims.admin === true;
+}
+
+// ====================================
+// SESSION CHECK
+// ====================================
+
+onAuthStateChanged(auth, async user => {
+
+  if (!checkingSession) return;
+
+  if (!user) {
+    checkingSession = false;
+    return;
+  }
+
   try {
-    await signInWithEmailAndPassword(auth, email, pass);
+
+    const allowed = await verifyAdmin(user);
+
+    if (allowed) {
+      location.replace("admin.html");
+      return;
+    }
+
+    await signOut(auth);
+
+    say(
+      "Akun berhasil dikenali, tetapi tidak memiliki hak akses administrator."
+    );
+
+  } catch (error) {
+
+    console.error("Session Error:", error);
+
+    say("Tidak dapat memeriksa hak akses admin.");
+
+    await signOut(auth);
+
+  } finally {
+
+    checkingSession = false;
+
+  }
+
+});
+
+// ====================================
+// LOGIN
+// ====================================
+
+form.addEventListener("submit", async event => {
+
+  event.preventDefault();
+
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+
+  if (!email || !password) {
+    return say("Silakan isi email dan kata sandi.");
+  }
+
+  if (!emailInput.checkValidity()) {
+    return say("Format email tidak valid.");
+  }
+
+  if (checkingSession) {
+    return say("Sedang memeriksa sesi sebelumnya.", "info");
+  }
+
+  loading(true, "Memeriksa akun...");
+  say("Menghubungkan ke Firebase...", "info");
+
+  try {
+
+    const credential = await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    const allowed = await verifyAdmin(credential.user);
+
+    if (!allowed) {
+
+      await signOut(auth);
+
+      say(
+        "Login ditolak. Akun ini belum memiliki hak administrator."
+      );
+
+      return;
+    }
+
+    say("Login berhasil. Membuka dashboard...", "ok");
+
     location.replace("admin.html");
-  } catch (err) {
-    say(errorText(err.code));
-    $("submit").disabled = false;
+
+  } catch (error) {
+
+    console.error(
+      "Firebase Login Error:",
+      error.code,
+      error.message
+    );
+
+    say(errorText(error.code));
+
+  } finally {
+
+    loading(false);
+
   }
+
 });
 
-$("reset").addEventListener("click", async () => {
-  const email = $("email").value.trim();
-  if (!email) return say("Isi email dulu, lalu klik Lupa kata sandi.");
-  try {
-    await sendPasswordResetEmail(auth, email);
-    say("Tautan atur ulang kata sandi sudah dikirim. Cek email kamu.", "ok");
-  } catch (err) {
-    say(errorText(err.code));
+// ====================================
+// RESET PASSWORD
+// ====================================
+
+resetButton.addEventListener("click", async () => {
+
+  const email = emailInput.value.trim();
+
+  if (!email) {
+    emailInput.focus();
+    return say("Masukkan email admin terlebih dahulu.");
   }
+
+  if (!emailInput.checkValidity()) {
+    return say("Format email tidak valid.");
+  }
+
+  resetButton.disabled = true;
+  resetButton.textContent = "Mengirim email...";
+
+  try {
+
+    await sendPasswordResetEmail(auth, email);
+
+    say(
+      "Jika akun tersebut terdaftar, tautan reset password akan dikirim. Periksa email dan folder spam.",
+      "ok"
+    );
+
+  } catch (error) {
+
+    console.error(
+      "Firebase Reset Error:",
+      error.code,
+      error.message
+    );
+
+    say(errorText(error.code));
+
+  } finally {
+
+    resetButton.disabled = false;
+    resetButton.textContent = "Lupa kata sandi?";
+
+  }
+
 });
+
+// ====================================
+// SHOW / HIDE PASSWORD
+// ====================================
+
+$("toggle").addEventListener("click", () => {
+
+  const visible = passwordInput.type === "text";
+
+  passwordInput.type = visible ? "password" : "text";
+
+  $("toggle").textContent = visible ? "Lihat" : "Sembunyikan";
+
+  $("toggle").setAttribute(
+    "aria-pressed",
+    String(!visible)
+  );
+
+  $("toggle").setAttribute(
+    "aria-label",
+    visible ? "Tampilkan kata sandi" : "Sembunyikan kata sandi"
+  );
+
+});
+
 </script>
+
 </body>
 </html>
