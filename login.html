@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -20,7 +21,6 @@
   --ink:#14213d;
   --muted:#64748b;
   --line:#dbe3ee;
-  --bg:#f4f7fb;
   --err:#b00020;
   --success:#17713a;
   --font:"Plus Jakarta Sans",system-ui,sans-serif;
@@ -125,7 +125,7 @@ input:focus {
 }
 
 .password-field input {
-  padding-right:75px;
+  padding-right:100px;
 }
 
 .toggle {
@@ -274,8 +274,8 @@ button {
       >Lihat</button>
     </div>
 
-    <button type="submit" class="submit" id="submit">
-      Masuk ke Dashboard
+    <button type="submit" class="submit" id="submit" disabled>
+      Memeriksa konfigurasi...
     </button>
 
   </form>
@@ -295,8 +295,8 @@ button {
 
 <script type="module">
 
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 
 import {
   getAuth,
@@ -305,28 +305,31 @@ import {
   sendPasswordResetEmail,
   signOut,
   getIdTokenResult
-} from
-"https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+}
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
-// ====================================
-// FIREBASE CONFIGURATION
-// ====================================
+// =====================================
+// FIREBASE CONFIGURATION BARU
+// PROYEK: PASAR ROMAN YOSI
+// =====================================
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCBTjk3eRMO356ADYTX3sbpY4xDSjJzqK0",
-  authDomain: "musicos-studio.firebaseapp.com",
-  projectId: "musicos-studio",
-  storageBucket: "musicos-studio.appspot.com",
-  messagingSenderId: "1025793334771",
-  appId: "1:1025793334771:web:b1be41ed205ee0aec80686"
+  apiKey: "AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
+  authDomain: "project-64e53280-0320-4925-817.firebaseapp.com",
+  projectId: "project-64e53280-0320-4925-817",
+  storageBucket: "project-64e53280-0320-4925-817.firebasestorage.app",
+  messagingSenderId: "96614795621",
+  appId: "1:96614795621:web:6a9ef68200dfb1ee75798c",
+  measurementId: "G-RC24S1KB5W"
 };
 
+// Inisialisasi aplikasi Firebase
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-// ====================================
+// =====================================
 // ELEMENTS
-// ====================================
+// =====================================
 
 const $ = id => document.getElementById(id);
 
@@ -335,11 +338,13 @@ const emailInput = $("email");
 const passwordInput = $("password");
 const submitButton = $("submit");
 const resetButton = $("reset");
+const toggleButton = $("toggle");
 const message = $("msg");
 
 $("year").textContent = new Date().getFullYear();
 
-let checkingSession = true;
+let sessionReady = false;
+let busy = false;
 
 function say(text, type = "err") {
   message.textContent = text;
@@ -347,19 +352,27 @@ function say(text, type = "err") {
 }
 
 function loading(active, text = "Memproses...") {
-  submitButton.disabled = active;
+  busy = active;
+  submitButton.disabled = active || !sessionReady;
   submitButton.textContent = active
     ? text
     : "Masuk ke Dashboard";
 }
 
-// ====================================
+// =====================================
 // FIREBASE ERROR HANDLING
-// ====================================
+// =====================================
 
 function errorText(code) {
 
   const errors = {
+
+    "auth/api-key-not-valid":
+      "API Key Firebase tidak valid. Periksa konfigurasi Firebase.",
+
+    "auth/invalid-api-key":
+      "API Key Firebase tidak valid.",
+
     "auth/invalid-credential":
       "Email atau kata sandi tidak benar.",
 
@@ -376,16 +389,13 @@ function errorText(code) {
       "Akun ini telah dinonaktifkan.",
 
     "auth/too-many-requests":
-      "Terlalu banyak percobaan. Silakan coba lagi nanti.",
+      "Terlalu banyak percobaan. Coba lagi nanti.",
 
     "auth/network-request-failed":
       "Koneksi internet bermasalah.",
 
     "auth/operation-not-allowed":
-      "Email dan Password belum diaktifkan di Firebase.",
-
-    "auth/invalid-api-key":
-      "Konfigurasi API Key Firebase tidak valid.",
+      "Email/Password belum diaktifkan di Firebase.",
 
     "auth/unauthorized-domain":
       "Domain website belum diizinkan di Firebase.",
@@ -397,19 +407,28 @@ function errorText(code) {
       "Kata sandi terlalu lemah.",
 
     "auth/missing-email":
-      "Masukkan alamat email terlebih dahulu."
+      "Masukkan alamat email terlebih dahulu.",
+
+    "auth/invalid-api-key":
+      "API Key Firebase tidak valid.",
+
+    "auth/quota-exceeded":
+      "Kuota layanan Firebase telah tercapai."
   };
 
   return errors[code] ||
     "Terjadi kesalahan. Kode: " + code;
 }
 
-// ====================================
+// =====================================
 // ADMIN AUTHORIZATION
-// ====================================
+// =====================================
 
-// Hanya akun dengan custom claim admin=true
-// yang boleh masuk ke dashboard.
+// Admin harus mempunyai custom claim:
+// admin: true
+//
+// Claim harus diberikan melalui Firebase Admin SDK
+// pada lingkungan server tepercaya.
 
 async function verifyAdmin(user) {
 
@@ -418,57 +437,78 @@ async function verifyAdmin(user) {
   return token.claims.admin === true;
 }
 
-// ====================================
+// =====================================
 // SESSION CHECK
-// ====================================
+// =====================================
 
 onAuthStateChanged(auth, async user => {
 
-  if (!checkingSession) return;
-
-  if (!user) {
-    checkingSession = false;
-    return;
-  }
-
   try {
 
-    const allowed = await verifyAdmin(user);
+    if (user) {
 
-    if (allowed) {
-      location.replace("admin.html");
-      return;
+      say("Memeriksa hak akses administrator...", "info");
+
+      const allowed = await verifyAdmin(user);
+
+      if (allowed) {
+        location.replace("admin.html");
+        return;
+      }
+
+      await signOut(auth);
+
+      say(
+        "Akun ini belum mempunyai hak akses administrator."
+      );
+
+    } else {
+
+      say("", "info");
+
     }
-
-    await signOut(auth);
-
-    say(
-      "Akun berhasil dikenali, tetapi tidak memiliki hak akses administrator."
-    );
 
   } catch (error) {
 
     console.error("Session Error:", error);
 
-    say("Tidak dapat memeriksa hak akses admin.");
+    say(errorText(error.code || "unknown"));
 
-    await signOut(auth);
+    try {
+      await signOut(auth);
+    } catch (signOutError) {
+      console.error(signOutError);
+    }
 
   } finally {
 
-    checkingSession = false;
+    sessionReady = true;
+
+    if (!busy) {
+      submitButton.disabled = false;
+      submitButton.textContent = "Masuk ke Dashboard";
+    }
 
   }
 
 });
 
-// ====================================
-// LOGIN
-// ====================================
+// =====================================
+// LOGIN ADMIN
+// =====================================
 
 form.addEventListener("submit", async event => {
 
   event.preventDefault();
+
+  if (busy) return;
+
+  if (!sessionReady) {
+    return say(
+      "Sedang memeriksa sesi. Silakan tunggu.",
+      "info"
+    );
+  }
 
   const email = emailInput.value.trim();
   const password = passwordInput.value;
@@ -479,10 +519,6 @@ form.addEventListener("submit", async event => {
 
   if (!emailInput.checkValidity()) {
     return say("Format email tidak valid.");
-  }
-
-  if (checkingSession) {
-    return say("Sedang memeriksa sesi sebelumnya.", "info");
   }
 
   loading(true, "Memeriksa akun...");
@@ -503,13 +539,16 @@ form.addEventListener("submit", async event => {
       await signOut(auth);
 
       say(
-        "Login ditolak. Akun ini belum memiliki hak administrator."
+        "Login ditolak. Akun ini belum memiliki hak akses administrator."
       );
 
       return;
     }
 
-    say("Login berhasil. Membuka dashboard...", "ok");
+    say(
+      "Login berhasil. Membuka dashboard...",
+      "ok"
+    );
 
     location.replace("admin.html");
 
@@ -531,11 +570,13 @@ form.addEventListener("submit", async event => {
 
 });
 
-// ====================================
+// =====================================
 // RESET PASSWORD
-// ====================================
+// =====================================
 
 resetButton.addEventListener("click", async () => {
+
+  if (busy) return;
 
   const email = emailInput.value.trim();
 
@@ -556,7 +597,7 @@ resetButton.addEventListener("click", async () => {
     await sendPasswordResetEmail(auth, email);
 
     say(
-      "Jika akun tersebut terdaftar, tautan reset password akan dikirim. Periksa email dan folder spam.",
+      "Jika akun tersedia, tautan pengaturan ulang kata sandi akan dikirim. Periksa email dan folder spam.",
       "ok"
     );
 
@@ -579,26 +620,32 @@ resetButton.addEventListener("click", async () => {
 
 });
 
-// ====================================
+// =====================================
 // SHOW / HIDE PASSWORD
-// ====================================
+// =====================================
 
-$("toggle").addEventListener("click", () => {
+toggleButton.addEventListener("click", () => {
 
   const visible = passwordInput.type === "text";
 
-  passwordInput.type = visible ? "password" : "text";
+  passwordInput.type = visible
+    ? "password"
+    : "text";
 
-  $("toggle").textContent = visible ? "Lihat" : "Sembunyikan";
+  toggleButton.textContent = visible
+    ? "Lihat"
+    : "Sembunyikan";
 
-  $("toggle").setAttribute(
+  toggleButton.setAttribute(
     "aria-pressed",
     String(!visible)
   );
 
-  $("toggle").setAttribute(
+  toggleButton.setAttribute(
     "aria-label",
-    visible ? "Tampilkan kata sandi" : "Sembunyikan kata sandi"
+    visible
+      ? "Tampilkan kata sandi"
+      : "Sembunyikan kata sandi"
   );
 
 });
@@ -607,3 +654,4 @@ $("toggle").addEventListener("click", () => {
 
 </body>
 </html>
+```
