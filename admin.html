@@ -49,6 +49,10 @@ body {
   outline-offset:3px;
 }
 
+button,input,select {
+  font-family:inherit;
+}
+
 header {
   background:var(--blue);
   color:#fff;
@@ -136,20 +140,17 @@ label {
   margin-bottom:6px;
 }
 
-input,
-select {
+input,select {
   width:100%;
   padding:12px 13px;
   border:1.5px solid var(--line);
   border-radius:10px;
-  font:inherit;
   font-size:15px;
   background:#fff;
   color:var(--ink);
 }
 
-input:focus,
-select:focus {
+input:focus,select:focus {
   outline:none;
   border-color:var(--blue);
   box-shadow:0 0 0 3px var(--sky);
@@ -173,7 +174,6 @@ select:focus {
   border-radius:10px;
   background:var(--blue);
   color:#fff;
-  font:inherit;
   font-weight:800;
   cursor:pointer;
 }
@@ -203,17 +203,9 @@ select:focus {
   overflow-wrap:anywhere;
 }
 
-.msg.err {
-  color:var(--err);
-}
-
-.msg.ok {
-  color:var(--success);
-}
-
-.msg.info {
-  color:var(--blue);
-}
+.msg.err { color:var(--err); }
+.msg.ok { color:var(--success); }
+.msg.info { color:var(--blue); }
 
 .list-tools {
   display:flex;
@@ -285,7 +277,6 @@ select:focus {
 .small-btn {
   padding:8px 11px;
   border-radius:8px;
-  font:inherit;
   font-size:12px;
   font-weight:700;
   cursor:pointer;
@@ -298,18 +289,14 @@ select:focus {
   border-color:#b7d3f5;
 }
 
-.edit:hover {
-  background:var(--sky);
-}
+.edit:hover { background:var(--sky); }
 
 .del {
   color:var(--err);
   border-color:#f0b4bc;
 }
 
-.del:hover {
-  background:#fdecee;
-}
+.del:hover { background:#fdecee; }
 
 .small-btn:disabled {
   opacity:.5;
@@ -333,6 +320,26 @@ select:focus {
   font-size:14px;
 }
 
+.gate-inner {
+  display:grid;
+  justify-items:center;
+  gap:12px;
+  max-width:380px;
+}
+
+.spinner {
+  width:32px;
+  height:32px;
+  border:3px solid var(--line);
+  border-top-color:var(--blue);
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform:rotate(360deg); }
+}
+
 .footer {
   text-align:center;
   color:var(--muted);
@@ -341,20 +348,12 @@ select:focus {
 }
 
 @media(max-width:640px) {
-  header {
-    padding:13px 15px;
-  }
+  header { padding:13px 15px; }
+  .logo { font-size:17px; }
 
-  .logo {
-    font-size:17px;
-  }
+  .who { width:100%; }
 
-  .who {
-    width:100%;
-  }
-
-  .who a,
-  .who button {
+  .who a,.who button {
     flex:1;
     text-align:center;
   }
@@ -364,25 +363,13 @@ select:focus {
     gap:17px;
   }
 
-  .panel {
-    padding:17px 14px;
-  }
+  .panel { padding:17px 14px; }
 
-  form {
-    grid-template-columns:1fr;
-  }
+  form { grid-template-columns:1fr; }
+  .full { grid-column:1; }
 
-  .full {
-    grid-column:1;
-  }
-
-  .list-tools {
-    align-items:stretch;
-  }
-
-  .list-tools input {
-    max-width:none;
-  }
+  .list-tools { align-items:stretch; }
+  .list-tools input { max-width:none; }
 
   .row {
     grid-template-columns:58px minmax(0,1fr);
@@ -399,13 +386,8 @@ select:focus {
     justify-content:flex-start;
   }
 
-  .small-btn {
-    flex:1;
-  }
-
-  h2 {
-    font-size:19px;
-  }
+  .small-btn { flex:1; }
+  h2 { font-size:19px; }
 }
 </style>
 </head>
@@ -413,7 +395,11 @@ select:focus {
 <body>
 
 <div id="gate" role="status" aria-live="polite">
-  Memeriksa akun administrator...
+  <div class="gate-inner">
+    <div class="spinner" id="gateSpinner"></div>
+    <strong id="gateMessage">Menghubungkan ke Firebase...</strong>
+    <p id="gateDetail">Memeriksa sesi administrator.</p>
+  </div>
 </div>
 
 <div id="app" hidden>
@@ -437,27 +423,19 @@ select:focus {
 
         <div class="full">
           <label for="name">Nama Produk</label>
-          <input
-            id="name"
-            type="text"
+          <input id="name" type="text"
             maxlength="120"
             placeholder="Masukkan nama produk"
-            required
-          >
+            required>
         </div>
 
         <div>
           <label for="price">Harga (Rp)</label>
-          <input
-            id="price"
-            type="number"
-            min="0"
-            max="1000000000000"
-            step="1"
-            inputmode="numeric"
+          <input id="price" type="number"
+            min="0" max="1000000000000"
+            step="1" inputmode="numeric"
             placeholder="Contoh: 150000"
-            required
-          >
+            required>
         </div>
 
         <div>
@@ -473,14 +451,11 @@ select:focus {
 
         <div class="full">
           <label for="image">Link Gambar Produk</label>
-          <input
-            id="image"
-            type="url"
+          <input id="image" type="url"
             placeholder="https://contoh.com/foto.jpg"
-            required
-          >
+            required>
           <p class="hint">
-            Gunakan alamat gambar yang diawali https://.
+            Gunakan alamat gambar HTTPS yang dapat diakses publik.
           </p>
         </div>
 
@@ -489,22 +464,14 @@ select:focus {
             Simpan Produk
           </button>
 
-          <button
-            class="btn btn-secondary"
-            type="button"
-            id="cancelEdit"
-            hidden
-          >
+          <button class="btn btn-secondary"
+            type="button" id="cancelEdit" hidden>
             Batal Edit
           </button>
         </div>
 
-        <p
-          class="msg full"
-          id="formMsg"
-          role="status"
-          aria-live="polite"
-        ></p>
+        <p class="msg full" id="formMsg"
+          role="status" aria-live="polite"></p>
 
       </form>
     </section>
@@ -513,12 +480,9 @@ select:focus {
       <h2>Daftar Produk</h2>
 
       <div class="list-tools">
-        <input
-          type="search"
-          id="search"
-          placeholder="Cari nama produk..."
-          aria-label="Cari produk"
-        >
+        <input type="search" id="search"
+          placeholder="Cari nama atau kategori produk..."
+          aria-label="Cari produk">
 
         <span class="count" id="count">0 produk</span>
       </div>
@@ -527,12 +491,8 @@ select:focus {
         <p class="empty">Memuat produk...</p>
       </div>
 
-      <p
-        class="msg"
-        id="listMsg"
-        role="status"
-        aria-live="polite"
-      ></p>
+      <p class="msg" id="listMsg"
+        role="status" aria-live="polite"></p>
     </section>
 
   </main>
@@ -588,20 +548,15 @@ const firebaseConfig = {
 const ADMIN_UID = "Rbkr4qSTleR5NrSkV6QRSYKkWu13";
 
 /* =====================================
-   INISIALISASI FIREBASE
-===================================== */
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-const productsRef = collection(db, "products");
-
-/* =====================================
-   ELEMENTS
+   ELEMENT
 ===================================== */
 
 const $ = id => document.getElementById(id);
+
+const gate = $("gate");
+const gateMessage = $("gateMessage");
+const gateDetail = $("gateDetail");
+const gateSpinner = $("gateSpinner");
 
 const form = $("productForm");
 const nameInput = $("name");
@@ -622,9 +577,14 @@ $("year").textContent = new Date().getFullYear();
    STATE
 ===================================== */
 
+let auth = null;
+let db = null;
+let productsRef = null;
+
 let currentUser = null;
 let products = [];
 let editingId = null;
+
 let saving = false;
 let loadingProducts = false;
 let signingOut = false;
@@ -644,95 +604,187 @@ function showMessage(id, message, type = "") {
   target.className = "msg " + type;
 }
 
+function showGate(title, detail = "", loading = true) {
+  gate.hidden = false;
+  gateMessage.textContent = title;
+  gateDetail.textContent = detail;
+  gateSpinner.hidden = !loading;
+}
+
 function safeUrl(value) {
   try {
     const url = new URL(value);
 
-    if (url.protocol !== "https:") {
+    if (
+      url.protocol !== "https:" ||
+      !url.hostname ||
+      url.username ||
+      url.password
+    ) {
       return "";
     }
 
     return url.href;
-
   } catch {
     return "";
   }
 }
 
-function makeElement(tag, className, text) {
+function makeElement(tag, className = "", text) {
   const element = document.createElement(tag);
 
-  if (className) {
-    element.className = className;
-  }
-
-  if (text !== undefined) {
-    element.textContent = text;
-  }
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
 
   return element;
 }
-
-/* =====================================
-   PEMERIKSAAN ADMIN
-   MENGGUNAKAN UID, BUKAN CUSTOM CLAIM
-===================================== */
 
 function verifyAdmin(user) {
   return Boolean(user && user.uid === ADMIN_UID);
 }
 
+function getErrorMessage(error) {
+  const code = error?.code || "unknown";
+
+  const messages = {
+    "permission-denied":
+      "Akses Firestore ditolak. Periksa Firestore Rules.",
+
+    "unavailable":
+      "Layanan Firebase sementara tidak tersedia.",
+
+    "unauthenticated":
+      "Sesi login tidak valid. Silakan login kembali.",
+
+    "network-request-failed":
+      "Koneksi internet bermasalah.",
+
+    "auth/network-request-failed":
+      "Koneksi internet ke Firebase gagal.",
+
+    "auth/invalid-api-key":
+      "API Key Firebase tidak valid.",
+
+    "auth/unauthorized-domain":
+      "Domain website belum diizinkan di Firebase.",
+
+    "failed-precondition":
+      "Konfigurasi Firestore perlu diperiksa."
+  };
+
+  return messages[code] || error?.message || code;
+}
+
 /* =====================================
-   PENJAGA HALAMAN
+   INISIALISASI FIREBASE
 ===================================== */
 
-onAuthStateChanged(auth, async user => {
+try {
+  const firebaseApp = initializeApp(firebaseConfig);
 
-  const checkId = ++authCheckId;
+  auth = getAuth(firebaseApp);
+  db = getFirestore(firebaseApp);
 
-  if (signingOut) return;
+  productsRef = collection(db, "products");
 
-  if (!user) {
-    currentUser = null;
-    location.replace("login.html");
-    return;
-  }
+} catch (error) {
+  console.error("Firebase Initialization Error:", error);
 
-  $("gate").hidden = false;
-  $("gate").textContent =
-    "Memeriksa hak akses administrator...";
+  showGate(
+    "Firebase gagal diinisialisasi",
+    getErrorMessage(error),
+    false
+  );
+}
 
-  if (!verifyAdmin(user)) {
+/* =====================================
+   PEMERIKSAAN SESI ADMIN
+===================================== */
 
-    $("gate").textContent =
-      "Akun ini tidak memiliki hak akses administrator.";
+if (auth && db) {
 
-    currentUser = null;
+  onAuthStateChanged(
+    auth,
 
-    try {
-      await signOut(auth);
-    } catch (error) {
-      console.error("Sign out error:", error);
+    async user => {
+
+      const checkId = ++authCheckId;
+
+      if (signingOut) return;
+
+      if (!user) {
+        currentUser = null;
+
+        showGate(
+          "Sesi login tidak ditemukan",
+          "Mengarahkan Anda ke halaman login...",
+          false
+        );
+
+        location.replace("login.html");
+        return;
+      }
+
+      showGate(
+        "Memeriksa administrator...",
+        "Memvalidasi identitas akun Anda."
+      );
+
+      console.log("Email:", user.email);
+      console.log("UID akun:", user.uid);
+      console.log("UID administrator:", ADMIN_UID);
+
+      if (!verifyAdmin(user)) {
+
+        currentUser = null;
+
+        showGate(
+          "Akses administrator ditolak",
+          "UID akun tidak cocok dengan UID administrator.",
+          false
+        );
+
+        try {
+          await signOut(auth);
+        } catch (error) {
+          console.error("Sign out error:", error);
+        }
+
+        if (checkId === authCheckId) {
+          location.replace("login.html");
+        }
+
+        return;
+      }
+
+      if (checkId !== authCheckId || signingOut) return;
+
+      currentUser = user;
+
+      $("userEmail").textContent =
+        user.email || "Administrator";
+
+      gate.hidden = true;
+      $("app").hidden = false;
+
+      console.log("Administrator berhasil diverifikasi.");
+
+      await loadProducts();
+    },
+
+    error => {
+      console.error("Authentication State Error:", error);
+
+      currentUser = null;
+
+      showGate(
+        "Firebase Authentication Error",
+        getErrorMessage(error),
+        false
+      );
     }
-
-    if (checkId === authCheckId) {
-      location.replace("login.html");
-    }
-
-    return;
-  }
-
-  currentUser = user;
-
-  $("userEmail").textContent =
-    user.email || "Administrator";
-
-  $("gate").hidden = true;
-  $("app").hidden = false;
-
-  await loadProducts();
-
-});
+  );
+}
 
 /* =====================================
    LOGOUT
@@ -740,18 +792,19 @@ onAuthStateChanged(auth, async user => {
 
 logoutBtn.addEventListener("click", async () => {
 
-  if (signingOut) return;
+  if (signingOut || !auth) return;
 
   if (!confirm("Apakah Anda yakin ingin keluar?")) {
     return;
   }
 
   signingOut = true;
+  currentUser = null;
+
   logoutBtn.disabled = true;
   logoutBtn.textContent = "Keluar...";
 
   try {
-
     await signOut(auth);
     location.replace("login.html");
 
@@ -763,8 +816,7 @@ logoutBtn.addEventListener("click", async () => {
     logoutBtn.disabled = false;
     logoutBtn.textContent = "Keluar";
 
-    alert("Gagal keluar. Periksa koneksi internet.");
-
+    alert("Gagal keluar: " + getErrorMessage(error));
   }
 
 });
@@ -775,7 +827,12 @@ logoutBtn.addEventListener("click", async () => {
 
 async function loadProducts() {
 
-  if (loadingProducts) return;
+  if (
+    loadingProducts ||
+    !currentUser ||
+    !verifyAdmin(currentUser) ||
+    signingOut
+  ) return;
 
   loadingProducts = true;
 
@@ -789,18 +846,17 @@ async function loadProducts() {
 
     const snapshot = await getDocs(productsRef);
 
+    if (!currentUser || !verifyAdmin(currentUser)) return;
+
     products = snapshot.docs.map(item => ({
       id: item.id,
       ...item.data()
     }));
 
     products.sort((a, b) => {
-
       const timeA = a.createdAt?.toMillis?.() || 0;
       const timeB = b.createdAt?.toMillis?.() || 0;
-
       return timeB - timeA;
-
     });
 
     renderProducts();
@@ -815,22 +871,19 @@ async function loadProducts() {
       makeElement(
         "p",
         "empty",
-        "Produk gagal dimuat. Periksa koneksi dan Firestore Rules."
+        "Produk gagal dimuat."
       )
     );
 
     showMessage(
       "listMsg",
-      "Kode kesalahan: " + (error.code || "unknown"),
+      getErrorMessage(error),
       "err"
     );
 
   } finally {
-
     loadingProducts = false;
-
   }
-
 }
 
 /* =====================================
@@ -852,7 +905,6 @@ function renderProducts() {
 
     return name.includes(keyword) ||
       category.includes(keyword);
-
   });
 
   $("count").textContent =
@@ -878,7 +930,6 @@ function renderProducts() {
   filtered.forEach(product => {
     list.append(createProductRow(product));
   });
-
 }
 
 /* =====================================
@@ -944,6 +995,8 @@ function createProductRow(product) {
 
   editBtn.addEventListener("click", () => {
     if (saving || deletingIds.size > 0) return;
+    if (!verifyAdmin(currentUser)) return;
+
     editProduct(product);
   });
 
@@ -957,16 +1010,18 @@ function createProductRow(product) {
 
   deleteBtn.addEventListener("click", async () => {
 
-    if (deletingIds.has(product.id)) return;
-    if (saving) return;
+    if (
+      deletingIds.has(product.id) ||
+      saving ||
+      !verifyAdmin(currentUser)
+    ) return;
 
     if (!confirm(
       `Hapus produk "${product.name}"? Tindakan ini tidak dapat dibatalkan.`
-    )) {
-      return;
-    }
+    )) return;
 
     deletingIds.add(product.id);
+
     deleteBtn.disabled = true;
     editBtn.disabled = true;
     deleteBtn.textContent = "Menghapus...";
@@ -995,15 +1050,12 @@ function createProductRow(product) {
 
       showMessage(
         "listMsg",
-        "Produk gagal dihapus. Kode: " +
-        (error.code || "unknown"),
+        getErrorMessage(error),
         "err"
       );
 
     } finally {
-
       deletingIds.delete(product.id);
-
     }
 
   });
@@ -1012,11 +1064,10 @@ function createProductRow(product) {
   row.append(image, details, actions);
 
   return row;
-
 }
 
 /* =====================================
-   MODE EDIT PRODUK
+   EDIT PRODUK
 ===================================== */
 
 function editProduct(product) {
@@ -1025,8 +1076,7 @@ function editProduct(product) {
 
   nameInput.value = product.name || "";
   priceInput.value = product.price ?? "";
-  categoryInput.value =
-    product.category || "Lainnya";
+  categoryInput.value = product.category || "Lainnya";
   imageInput.value = product.image || "";
 
   $("formTitle").textContent = "Edit Produk";
@@ -1036,7 +1086,7 @@ function editProduct(product) {
 
   showMessage(
     "formMsg",
-    "Anda sedang mengedit: " + product.name,
+    "Sedang mengedit: " + (product.name || "Produk"),
     "info"
   );
 
@@ -1044,7 +1094,6 @@ function editProduct(product) {
     top: 0,
     behavior: "smooth"
   });
-
 }
 
 /* =====================================
@@ -1065,7 +1114,6 @@ function resetForm(clearMessage = true) {
   if (clearMessage) {
     showMessage("formMsg", "");
   }
-
 }
 
 cancelEditBtn.addEventListener("click", () => {
@@ -1082,7 +1130,7 @@ form.addEventListener("submit", async event => {
 
   if (saving) return;
 
-  if (!currentUser || !verifyAdmin(currentUser)) {
+  if (!verifyAdmin(currentUser) || signingOut) {
 
     showMessage(
       "formMsg",
@@ -1107,10 +1155,10 @@ form.addEventListener("submit", async event => {
     "Lainnya"
   ];
 
-  if (!name) {
+  if (!name || name.length > 120) {
     showMessage(
       "formMsg",
-      "Nama produk wajib diisi.",
+      "Nama produk wajib diisi dan maksimal 120 karakter.",
       "err"
     );
     nameInput.focus();
@@ -1145,7 +1193,7 @@ form.addEventListener("submit", async event => {
   if (!image) {
     showMessage(
       "formMsg",
-      "Link gambar harus menggunakan alamat HTTPS yang valid.",
+      "Link gambar harus menggunakan HTTPS yang valid.",
       "err"
     );
     imageInput.focus();
@@ -1153,6 +1201,7 @@ form.addEventListener("submit", async event => {
   }
 
   saving = true;
+
   saveBtn.disabled = true;
   cancelEditBtn.disabled = true;
 
@@ -1208,7 +1257,6 @@ form.addEventListener("submit", async event => {
         "Produk berhasil ditambahkan.",
         "ok"
       );
-
     }
 
     await loadProducts();
@@ -1219,8 +1267,7 @@ form.addEventListener("submit", async event => {
 
     showMessage(
       "formMsg",
-      "Gagal menyimpan produk. Kode: " +
-      (error.code || "unknown"),
+      getErrorMessage(error),
       "err"
     );
 
@@ -1233,7 +1280,6 @@ form.addEventListener("submit", async event => {
     saveBtn.textContent = editingId
       ? "Simpan Perubahan"
       : "Simpan Produk";
-
   }
 
 });
@@ -1243,6 +1289,18 @@ form.addEventListener("submit", async event => {
 ===================================== */
 
 searchInput.addEventListener("input", renderProducts);
+
+/* =====================================
+   PENANGANAN ERROR JAVASCRIPT
+===================================== */
+
+window.addEventListener("error", event => {
+  console.error("JavaScript Error:", event.error);
+});
+
+window.addEventListener("unhandledrejection", event => {
+  console.error("Unhandled Promise:", event.reason);
+});
 
 </script>
 
