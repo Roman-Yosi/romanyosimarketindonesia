@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin | Roman Yosi Market</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0057b8;--blue-dark:#003f87;--sky:#e6f1fd;--ink:#14213d;--muted:#5b6b82;--line:#dbe3ee;--bg:#f4f7fb;--err:#b00020;--price:#d62828;
+--font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.5}
+:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+header{background:var(--blue);color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px}
+.who{display:flex;align-items:center;gap:10px;font-size:14px}
+.who a,.who button{color:#fff;font:inherit;font-weight:700;font-size:14px;background:rgba(255,255,255,.16);border:0;border-radius:8px;padding:8px 14px;text-decoration:none;cursor:pointer}
+.who a:hover,.who button:hover{background:rgba(255,255,255,.28)}
+main{max-width:1000px;margin:auto;padding:28px 20px 56px;display:grid;gap:28px}
+h2{font-size:22px;font-weight:800;letter-spacing:-.3px;margin-bottom:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:5px}
+input,select{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fff}
+input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--sky)}
+.hint{font-size:13px;color:var(--muted);margin-top:4px}
+.btn{padding:12px 22px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.btn:hover{background:var(--blue-dark)}
+.btn:disabled{opacity:.6;cursor:wait}
+.msg{min-height:20px;font-size:14px;font-weight:500}
+.msg.err{color:var(--err)}.msg.ok{color:#17713a}
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.row img{width:64px;height:48px;object-fit:cover;border-radius:6px;background:var(--sky)}
+.row h3{font-size:15px;font-weight:700}
+.row p{font-size:13px;color:var(--muted)}
+.row .price{color:var(--price);font-weight:800}
+.del{background:#fff;border:1.5px solid #f0b4bc;color:var(--err);font:inherit;font-weight:700;font-size:14px;padding:8px 14px;border-radius:8px;cursor:pointer}
+.del:hover{background:#fdecee}
+.empty{text-align:center;color:var(--muted);padding:24px}
+#gate{min-height:60vh;display:grid;place-items:center;color:var(--muted)}
+@media (max-width:640px){
+  form{grid-template-columns:1fr}
+  .row{grid-template-columns:56px 1fr}
+  .row img{width:56px;height:42px}
+  .del{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+
+<div id="gate" role="status">Memeriksa akun...</div>
+
+<div id="app" hidden>
+  <header>
+    <span class="logo">Admin RomanYosi Market</span>
+    <div class="who">
+      <span id="userEmail"></span>
+      <a href="index.html">Lihat toko</a>
+      <button type="button" id="logout">Keluar</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="t-add">
+      <h2 id="t-add">Tambah produk</h2>
+      <form id="addForm">
+        <div class="full">
+          <label for="name">Nama produk</label>
+          <input id="name" maxlength="120" required>
+        </div>
+        <div>
+          <label for="price">Harga (Rp)</label>
+          <input id="price" type="number" min="0" step="1" inputmode="numeric" required>
+        </div>
+        <div>
+          <label for="category">Kategori</label>
+          <select id="category" required>
+            <option>Elektronik</option>
+            <option>Fashion</option>
+            <option>Musik</option>
+            <option>Digital Product</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="image">Link gambar</label>
+          <input id="image" type="url" placeholder="https://contoh.com/foto.jpg" required>
+          <p class="hint">Tempel link gambar yang berawalan https://.</p>
+        </div>
+        <div class="full">
+          <button class="btn" type="submit" id="saveBtn">Simpan produk</button>
+        </div>
+        <p class="msg full" id="addMsg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="t-list">
+      <h2 id="t-list">Daftar produk <span id="count" style="color:var(--muted);font-weight:500;font-size:16px"></span></h2>
+      <div class="list" id="list"></div>
+    </section>
+  </main>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getFirestore, collection, getDocs, addDoc, deleteDoc, doc, serverTimestamp, query, orderBy }
+  from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+/* ========== PENGATURAN ========== */
+// Isi dengan email akun admin kamu (harus sama dengan email di Firestore Rules)
+const ADMIN_EMAIL = "emailkamu@gmail.com";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCBTjk3eRMO356ADYTX3sbpY4xDSjJzqK0",
+  authDomain: "musicos-studio.firebaseapp.com",
+  projectId: "musicos-studio",
+  storageBucket: "musicos-studio.appspot.com",
+  messagingSenderId: "1025793334771",
+  appId: "1:1025793334771:web:b1be41ed205ee0aec80686"
+};
+const fbApp = initializeApp(firebaseConfig);
+const auth = getAuth(fbApp);
+const db = getFirestore(fbApp);
+
+const $ = (id) => document.getElementById(id);
+const rupiah = (n) => "Rp" + Number(n).toLocaleString("id-ID");
+const el = (tag, props = {}, ...kids) => { const n = document.createElement(tag); Object.assign(n, props); n.append(...kids); return n; };
+const say = (text, type = "err") => { $("addMsg").textContent = text; $("addMsg").className = "msg full " + type; };
+
+const safeUrl = (u) => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch { return ""; } };
+
+/* ========== PENJAGA HALAMAN ========== */
+// Catatan: ini hanya pembatas tampilan. Perlindungan sebenarnya ada di Firestore Rules.
+onAuthStateChanged(auth, (user) => {
+  if (!user) return location.replace("login.html");
+  if (user.email !== ADMIN_EMAIL) {
+    $("gate").textContent = "Akun ini tidak punya akses admin.";
+    signOut(auth).then(() => setTimeout(() => location.replace("login.html"), 1800));
+    return;
+  }
+  $("userEmail").textContent = user.email;
+  $("gate").hidden = true;
+  $("app").hidden = false;
+  loadList();
+});
+
+$("logout").addEventListener("click", () => signOut(auth).then(() => location.replace("login.html")));
+
+/* ========== DAFTAR PRODUK ========== */
+async function loadList() {
+  const list = $("list");
+  list.replaceChildren(el("p", { className: "empty" }, "Memuat produk..."));
+  try {
+    let snap;
+    try {
+      snap = await getDocs(query(collection(db, "products"), orderBy("createdAt", "desc")));
+    } catch {
+      snap = await getDocs(collection(db, "products")); // fallback jika ada produk lama tanpa createdAt
+    }
+    list.replaceChildren();
+    $("count").textContent = `(${snap.size})`;
+    if (snap.empty) {
+      list.append(el("p", { className: "empty" }, "Belum ada produk. Tambahkan produk pertama lewat formulir di atas."));
+      return;
+    }
+    snap.forEach((d) => list.append(row(d.id, d.data())));
+  } catch (err) {
+    console.error(err);
+    list.replaceChildren(el("p", { className: "empty" }, "Produk gagal dimuat. Periksa koneksi atau Firestore Rules."));
+  }
+}
+
+function row(id, p) {
+  const img = el("img", { src: safeUrl(p.image), alt: "", loading: "lazy" });
+  const del = el("button", { type: "button", className: "del" }, "Hapus");
+  del.addEventListener("click", async () => {
+    if (!confirm(`Hapus produk "${p.name}"? Tindakan ini tidak bisa dibatalkan.`)) return;
+    del.disabled = true;
+    try {
+      await deleteDoc(doc(db, "products", id));
+      loadList();
+    } catch (err) {
+      console.error(err);
+      alert("Gagal menghapus. Pastikan Firestore Rules mengizinkan akun admin.");
+      del.disabled = false;
+    }
+  });
+  return el("div", { className: "row" },
+    img,
+    el("div", {},
+      el("h3", {}, p.name || "Tanpa nama"),
+      el("p", {}, `${p.category || "Lainnya"} · `, el("span", { className: "price" }, rupiah(p.price)))
+    ),
+    del
+  );
+}
+
+/* ========== TAMBAH PRODUK ========== */
+$("addForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const name = $("name").value.trim();
+  const price = Number($("price").value);
+  const image = safeUrl($("image").value.trim());
+
+  if (!name) return say("Nama produk wajib diisi.");
+  if (!Number.isFinite(price) || price < 0) return say("Harga harus berupa angka.");
+  if (!image) return say("Link gambar harus berawalan https://.");
+
+  $("saveBtn").disabled = true;
+  say("Menyimpan...", "ok");
+  try {
+    await addDoc(collection(db, "products"), {
+      name, price, image,
+      category: $("category").value,
+      createdAt: serverTimestamp()
+    });
+    e.target.reset();
+    say("Produk tersimpan.", "ok");
+    loadList();
+  } catch (err) {
+    console.error(err);
+    say("Gagal menyimpan. Pastikan Firestore Rules mengizinkan akun admin.");
+  }
+  $("saveBtn").disabled = false;
+});
+</script>
+</body>
+</html>
