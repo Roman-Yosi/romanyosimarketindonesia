@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roman Yosi Market Indonesia</title>
+<meta name="description" content="Roman Yosi Market Indonesia: marketplace untuk jual beli elektronik, fashion, musik, dan produk digital.">
+<meta name="theme-color" content="#0057b8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --blue:#0057b8;
+  --blue-dark:#003f87;
+  --sky:#e6f1fd;
+  --ink:#14213d;
+  --muted:#5b6b82;
+  --line:#dbe3ee;
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --price:#d62828;
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:inherit}
+:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+
+/* HEADER */
+header{
+  position:sticky;top:0;z-index:50;
+  background:var(--blue);color:#fff;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 20px;
+}
+.logo{font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.3px}
+.menu{display:flex;align-items:center;gap:4px}
+.menu a{
+  color:#fff;text-decoration:none;font-weight:700;font-size:15px;
+  padding:8px 12px;border-radius:8px;
+}
+.menu a:hover{background:rgba(255,255,255,.16)}
+.menu a[hidden]{display:none}
+.menu .pill{background:#fff;color:var(--blue)}
+.menu .pill:hover{background:var(--sky)}
+.burger{
+  display:none;background:none;border:0;color:#fff;cursor:pointer;
+  width:44px;height:44px;border-radius:8px;
+}
+.burger svg{display:block;margin:auto}
+
+/* HERO */
+.hero{
+  background:var(--blue);color:#fff;
+  padding:56px 20px 72px;
+}
+.hero-inner{max-width:1000px;margin:auto}
+.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.15;font-weight:800;letter-spacing:-1px;max-width:16ch}
+.hero p{margin-top:14px;font-size:18px;max-width:46ch;color:#d6e6fb}
+.search{
+  margin-top:28px;display:flex;max-width:560px;
+  background:#fff;border-radius:12px;overflow:hidden;
+  box-shadow:0 8px 24px rgba(0,30,80,.25);
+}
+.search input{
+  flex:1;min-width:0;border:0;padding:15px 16px;font:inherit;font-size:16px;color:var(--ink);
+}
+.search input:focus{outline:none}
+.search:focus-within{outline:3px solid #ffb703}
+.search button{
+  border:0;background:#ffb703;color:#14213d;font:inherit;font-weight:800;
+  padding:0 22px;cursor:pointer;
+}
+.search button:hover{background:#ffc83d}
+
+/* SECTIONS */
+.section{padding:48px 20px;max-width:1000px;margin:auto}
+.section h2{font-size:26px;font-weight:800;letter-spacing:-.4px}
+.sub{color:var(--muted);margin-top:4px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{
+  border:1.5px solid var(--line);background:#fff;color:var(--ink);
+  font:inherit;font-weight:700;font-size:14px;
+  padding:8px 16px;border-radius:999px;cursor:pointer;
+}
+.chip:hover{border-color:var(--blue)}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+
+.status{margin-top:14px;color:var(--muted);font-size:14px;min-height:21px}
+
+/* PRODUCTS */
+.products{
+  display:grid;gap:18px;margin-top:12px;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  overflow:hidden;display:flex;flex-direction:column;
+}
+.thumb{aspect-ratio:4/3;background:var(--sky);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{font-size:16px;font-weight:700;line-height:1.3}
+.cat{font-size:13px;color:var(--muted)}
+.price{color:var(--price);font-weight:800;font-size:18px;margin-top:auto;padding-top:6px}
+.buy{
+  display:block;text-align:center;margin-top:8px;
+  padding:11px;background:var(--blue);color:#fff;text-decoration:none;
+  border-radius:8px;font-weight:700;
+}
+.buy:hover{background:var(--blue-dark)}
+
+/* Skeleton & empty state */
+.skel .thumb{animation:pulse 1.2s ease-in-out infinite}
+.skel .line{height:14px;border-radius:6px;background:var(--sky);animation:pulse 1.2s ease-in-out infinite}
+.skel .line.short{width:50%}
+@keyframes pulse{50%{opacity:.45}}
+.empty{
+  grid-column:1/-1;text-align:center;padding:40px 16px;
+  background:#fff;border:1px dashed var(--line);border-radius:12px;color:var(--muted);
+}
+.empty strong{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+
+/* FOOTER */
+footer{background:var(--ink);color:#c9d4e6;padding:28px 20px;text-align:center;font-size:14px}
+footer a{color:#fff;font-weight:700}
+
+/* MOBILE */
+@media (max-width:720px){
+  .burger{display:block}
+  .menu{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;align-items:stretch;gap:0;
+    background:var(--blue-dark);padding:8px 12px 14px;
+  }
+  .menu.open{display:flex}
+  .menu a{padding:12px}
+  .hero{padding:40px 20px 56px}
+  .search button{padding:0 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .skel .thumb,.skel .line{animation:none}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="#home">RomanYosi Market</a>
+  <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <nav class="menu" id="menu" aria-label="Menu utama">
+    <a href="#home">Beranda</a>
+    <a href="#kategori">Kategori</a>
+    <a href="#toko">Produk</a>
+    <a href="login.html" id="loginLink" class="pill">Masuk</a>
+    <a href="admin.html" id="adminLink" class="pill" hidden>Admin</a>
+    <a href="https://instagram.com/kromantv1" target="_blank" rel="noopener noreferrer">Kontak</a>
+  </nav>
+</header>
+
+<section id="home" class="hero">
+  <div class="hero-inner">
+    <h1>Jual beli produk, langsung dari Indonesia.</h1>
+    <p>Cari elektronik, fashion, musik, dan produk digital dari penjual lokal.</p>
+    <form class="search" id="searchForm" role="search">
+      <input type="search" id="searchInput" placeholder="Cari nama produk" aria-label="Cari produk" autocomplete="off">
+      <button type="submit">Cari</button>
+    </form>
+  </div>
+</section>
+
+<section id="kategori" class="section" style="padding-bottom:0">
+  <h2>Kategori</h2>
+  <p class="sub">Pilih kategori untuk menyaring produk.</p>
+  <div class="chips" id="chips" role="group" aria-label="Filter kategori"></div>
+</section>
+
+<section id="toko" class="section">
+  <h2>Produk terbaru</h2>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+  <div class="products" id="productList"></div>
+</section>
+
+<footer>
+  <p>&copy; <span id="year"></span> Roman Yosi Market Indonesia. Hubungi kami di
+    <a href="https://instagram.com/kromantv1" target="_blank" rel="noopener noreferrer">Instagram @kromantv1</a>.</p>
+</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+/* ========== PENGATURAN ========== */
+// Ganti dengan nomor WhatsApp penjual (format internasional, tanpa + atau 0 di depan)
+const WA_NUMBER = "62XXXXXXXXXXX";
+const DEFAULT_CATEGORIES = ["Elektronik", "Fashion", "Musik", "Digital Product"];
+const PLACEHOLDER_IMG =
+  "data:image/svg+xml;utf8," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="#e6f1fd"/>' +
+    '<text x="200" y="158" font-family="Arial" font-size="18" fill="#5b6b82" text-anchor="middle">Tanpa gambar</text></svg>'
+  );
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCBTjk3eRMO356ADYTX3sbpY4xDSjJzqK0",
+  authDomain: "musicos-studio.firebaseapp.com",
+  projectId: "musicos-studio",
+  storageBucket: "musicos-studio.appspot.com",
+  messagingSenderId: "1025793334771",
+  appId: "1:1025793334771:web:b1be41ed205ee0aec80686"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+/* ========== ELEMEN ========== */
+const $ = (id) => document.getElementById(id);
+const productList = $("productList");
+const statusEl = $("status");
+const chipsEl = $("chips");
+const searchInput = $("searchInput");
+
+let products = [];
+let activeCategory = "Semua";
+let query = "";
+
+/* ========== MENU MOBILE ========== */
+const burger = $("burger");
+const menu = $("menu");
+burger.addEventListener("click", () => {
+  const open = menu.classList.toggle("open");
+  burger.setAttribute("aria-expanded", String(open));
+});
+menu.addEventListener("click", (e) => {
+  if (e.target.closest("a")) {
+    menu.classList.remove("open");
+    burger.setAttribute("aria-expanded", "false");
+  }
+});
+$("year").textContent = new Date().getFullYear();
+
+/* ========== STATUS LOGIN: tampilkan link Admin hanya jika sudah masuk ========== */
+onAuthStateChanged(auth, (user) => {
+  $("adminLink").hidden = !user;
+  $("loginLink").hidden = !!user;
+});
+
+/* ========== UTIL ========== */
+const rupiah = (n) => {
+  const num = Number(n);
+  return Number.isFinite(num) ? "Rp" + num.toLocaleString("id-ID") : "Harga belum tersedia";
+};
+
+// Hanya izinkan gambar http(s) agar tidak ada skema berbahaya (javascript:, dll.)
+const safeImg = (url) => {
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" || u.protocol === "http:" ? u.href : PLACEHOLDER_IMG;
+  } catch {
+    return PLACEHOLDER_IMG;
+  }
+};
+
+function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  Object.assign(node, props);
+  node.append(...children);
+  return node;
+}
+
+/* ========== TAMPILAN ========== */
+function showSkeleton() {
+  productList.replaceChildren();
+  for (let i = 0; i < 4; i++) {
+    productList.append(
+      el("div", { className: "card skel", ariaHidden: "true" },
+        el("div", { className: "thumb" }),
+        el("div", { className: "body" },
+          el("div", { className: "line" }),
+          el("div", { className: "line short" })
+        )
+      )
+    );
+  }
+}
+
+function buildCard(p) {
+  const img = el("img", {
+    src: safeImg(p.image),
+    alt: p.name || "Produk",
+    loading: "lazy",
+    decoding: "async"
+  });
+  img.addEventListener("error", () => { img.src = PLACEHOLDER_IMG; }, { once: true });
+
+  const waText = `Halo, saya mau beli ${p.name || "produk ini"} (${rupiah(p.price)}).`;
+  const buy = el("a", {
+    className: "buy",
+    href: `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waText)}`,
+    target: "_blank",
+    rel: "noopener noreferrer"
+  }, "Beli lewat WhatsApp");
+
+  return el("article", { className: "card" },
+    el("div", { className: "thumb" }, img),
+    el("div", { className: "body" },
+      el("h3", {}, p.name || "Tanpa nama"),
+      el("p", { className: "cat" }, p.category || "Lainnya"),
+      el("p", { className: "price" }, rupiah(p.price)),
+      buy
+    )
+  );
+}
+
+function render() {
+  const q = query.trim().toLowerCase();
+  const list = products.filter((p) =>
+    (activeCategory === "Semua" || p.category === activeCategory) &&
+    (!q || String(p.name || "").toLowerCase().includes(q))
+  );
+
+  productList.replaceChildren();
+
+  if (list.length === 0) {
+    productList.append(
+      el("div", { className: "empty" },
+        el("strong", {}, products.length ? "Produk tidak ditemukan" : "Belum ada produk"),
+        products.length
+          ? "Coba kata kunci lain atau pilih kategori Semua."
+          : "Produk baru akan muncul di sini setelah penjual menambahkannya."
+      )
+    );
+    statusEl.textContent = "";
+    return;
+  }
+
+  list.forEach((p) => productList.append(buildCard(p)));
+  statusEl.textContent = `${list.length} produk ditampilkan`;
+}
+
+function renderChips() {
+  const fromData = products.map((p) => p.category).filter(Boolean);
+  const cats = ["Semua", ...new Set([...DEFAULT_CATEGORIES, ...fromData])];
+
+  chipsEl.replaceChildren();
+  cats.forEach((c) => {
+    const b = el("button", { type: "button", className: "chip" }, c);
+    b.setAttribute("aria-pressed", String(c === activeCategory));
+    b.addEventListener("click", () => {
+      activeCategory = c;
+      chipsEl.querySelectorAll(".chip").forEach((x) =>
+        x.setAttribute("aria-pressed", String(x.textContent === c))
+      );
+      render();
+    });
+    chipsEl.append(b);
+  });
+}
+
+/* ========== PENCARIAN ========== */
+searchInput.addEventListener("input", (e) => { query = e.target.value; render(); });
+$("searchForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  query = searchInput.value;
+  render();
+  $("toko").scrollIntoView();
+});
+
+/* ========== MUAT DATA ========== */
+async function load() {
+  showSkeleton();
+  renderChips();
+  try {
+    const snap = await getDocs(collection(db, "products"));
+    products = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    renderChips();
+    render();
+  } catch (err) {
+    console.error(err);
+    productList.replaceChildren(
+      el("div", { className: "empty" },
+        el("strong", {}, "Produk gagal dimuat"),
+        "Periksa koneksi internet lalu muat ulang halaman."
+      )
+    );
+    statusEl.textContent = "";
+  }
+}
+
+load();
+</script>
+
+</body>
+</html>
