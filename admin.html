@@ -430,9 +430,7 @@ select:focus {
 
   <main>
 
-    <!-- FORM TAMBAH DAN EDIT PRODUK -->
     <section class="panel">
-
       <h2 id="formTitle">Tambah Produk</h2>
 
       <form id="productForm">
@@ -487,18 +485,18 @@ select:focus {
         </div>
 
         <div class="full actions">
-          <button
-            class="btn"
-            type="submit"
-            id="saveBtn"
-          >Simpan Produk</button>
+          <button class="btn" type="submit" id="saveBtn">
+            Simpan Produk
+          </button>
 
           <button
             class="btn btn-secondary"
             type="button"
             id="cancelEdit"
             hidden
-          >Batal Edit</button>
+          >
+            Batal Edit
+          </button>
         </div>
 
         <p
@@ -511,9 +509,7 @@ select:focus {
       </form>
     </section>
 
-    <!-- DAFTAR PRODUK -->
     <section class="panel">
-
       <h2>Daftar Produk</h2>
 
       <div class="list-tools">
@@ -524,16 +520,10 @@ select:focus {
           aria-label="Cari produk"
         >
 
-        <span class="count" id="count">
-          0 produk
-        </span>
+        <span class="count" id="count">0 produk</span>
       </div>
 
-      <div
-        class="list"
-        id="list"
-        aria-live="polite"
-      >
+      <div class="list" id="list" aria-live="polite">
         <p class="empty">Memuat produk...</p>
       </div>
 
@@ -543,7 +533,6 @@ select:focus {
         role="status"
         aria-live="polite"
       ></p>
-
     </section>
 
   </main>
@@ -563,8 +552,7 @@ import {
 import {
   getAuth,
   onAuthStateChanged,
-  signOut,
-  getIdTokenResult
+  signOut
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
 import {
@@ -592,6 +580,12 @@ const firebaseConfig = {
   appId: "1:96614795621:web:6a9ef68200dfb1ee75798c",
   measurementId: "G-RC24S1KB5W"
 };
+
+/* =====================================
+   UID ADMINISTRATOR
+===================================== */
+
+const ADMIN_UID = "Rbkr4qSTleR5NrSkV6QRSYKkWu13";
 
 /* =====================================
    INISIALISASI FIREBASE
@@ -634,6 +628,8 @@ let editingId = null;
 let saving = false;
 let loadingProducts = false;
 let signingOut = false;
+let authCheckId = 0;
+let deletingIds = new Set();
 
 /* =====================================
    HELPER
@@ -679,15 +675,11 @@ function makeElement(tag, className, text) {
 
 /* =====================================
    PEMERIKSAAN ADMIN
-   SAMA DENGAN login.html
+   MENGGUNAKAN UID, BUKAN CUSTOM CLAIM
 ===================================== */
 
-async function verifyAdmin(user) {
-
-  const token = await getIdTokenResult(user, true);
-
-  return token.claims.admin === true;
-
+function verifyAdmin(user) {
+  return Boolean(user && user.uid === ADMIN_UID);
 }
 
 /* =====================================
@@ -696,53 +688,49 @@ async function verifyAdmin(user) {
 
 onAuthStateChanged(auth, async user => {
 
+  const checkId = ++authCheckId;
+
   if (signingOut) return;
 
   if (!user) {
+    currentUser = null;
     location.replace("login.html");
     return;
   }
 
+  $("gate").hidden = false;
   $("gate").textContent =
     "Memeriksa hak akses administrator...";
 
-  try {
-
-    const allowed = await verifyAdmin(user);
-
-    if (!allowed) {
-
-      $("gate").textContent =
-        "Akun ini tidak memiliki hak akses administrator.";
-
-      await signOut(auth);
-
-      location.replace("login.html");
-      return;
-    }
-
-    currentUser = user;
-
-    $("userEmail").textContent =
-      user.email || "Administrator";
-
-    $("gate").hidden = true;
-    $("app").hidden = false;
-
-    await loadProducts();
-
-  } catch (error) {
-
-    console.error("Admin Authentication Error:", error);
+  if (!verifyAdmin(user)) {
 
     $("gate").textContent =
-      "Gagal memeriksa akun. Silakan login kembali.";
+      "Akun ini tidak memiliki hak akses administrator.";
 
-    await signOut(auth);
+    currentUser = null;
 
-    location.replace("login.html");
+    try {
+      await signOut(auth);
+    } catch (error) {
+      console.error("Sign out error:", error);
+    }
 
+    if (checkId === authCheckId) {
+      location.replace("login.html");
+    }
+
+    return;
   }
+
+  currentUser = user;
+
+  $("userEmail").textContent =
+    user.email || "Administrator";
+
+  $("gate").hidden = true;
+  $("app").hidden = false;
+
+  await loadProducts();
 
 });
 
@@ -751,6 +739,8 @@ onAuthStateChanged(auth, async user => {
 ===================================== */
 
 logoutBtn.addEventListener("click", async () => {
+
+  if (signingOut) return;
 
   if (!confirm("Apakah Anda yakin ingin keluar?")) {
     return;
@@ -767,7 +757,7 @@ logoutBtn.addEventListener("click", async () => {
 
   } catch (error) {
 
-    console.error(error);
+    console.error("Logout Error:", error);
 
     signingOut = false;
     logoutBtn.disabled = false;
@@ -804,7 +794,6 @@ async function loadProducts() {
       ...item.data()
     }));
 
-    // Urutkan berdasarkan waktu pembuatan terbaru.
     products.sort((a, b) => {
 
       const timeA = a.createdAt?.toMillis?.() || 0;
@@ -887,9 +876,7 @@ function renderProducts() {
   }
 
   filtered.forEach(product => {
-
     list.append(createProductRow(product));
-
   });
 
 }
@@ -945,10 +932,7 @@ function createProductRow(product) {
 
   details.append(title, description);
 
-  const actions = makeElement(
-    "div",
-    "row-actions"
-  );
+  const actions = makeElement("div", "row-actions");
 
   const editBtn = makeElement(
     "button",
@@ -959,6 +943,7 @@ function createProductRow(product) {
   editBtn.type = "button";
 
   editBtn.addEventListener("click", () => {
+    if (saving || deletingIds.size > 0) return;
     editProduct(product);
   });
 
@@ -972,13 +957,18 @@ function createProductRow(product) {
 
   deleteBtn.addEventListener("click", async () => {
 
+    if (deletingIds.has(product.id)) return;
+    if (saving) return;
+
     if (!confirm(
       `Hapus produk "${product.name}"? Tindakan ini tidak dapat dibatalkan.`
     )) {
       return;
     }
 
+    deletingIds.add(product.id);
     deleteBtn.disabled = true;
+    editBtn.disabled = true;
     deleteBtn.textContent = "Menghapus...";
 
     try {
@@ -1003,19 +993,22 @@ function createProductRow(product) {
 
       console.error("Delete Product Error:", error);
 
-      alert(
-        "Produk gagal dihapus. Periksa hak akses administrator dan Firestore Rules."
+      showMessage(
+        "listMsg",
+        "Produk gagal dihapus. Kode: " +
+        (error.code || "unknown"),
+        "err"
       );
 
-      deleteBtn.disabled = false;
-      deleteBtn.textContent = "Hapus";
+    } finally {
+
+      deletingIds.delete(product.id);
 
     }
 
   });
 
   actions.append(editBtn, deleteBtn);
-
   row.append(image, details, actions);
 
   return row;
@@ -1058,7 +1051,7 @@ function editProduct(product) {
    RESET FORM
 ===================================== */
 
-function resetForm() {
+function resetForm(clearMessage = true) {
 
   form.reset();
 
@@ -1069,11 +1062,15 @@ function resetForm() {
 
   cancelEditBtn.hidden = true;
 
-  showMessage("formMsg", "");
+  if (clearMessage) {
+    showMessage("formMsg", "");
+  }
 
 }
 
-cancelEditBtn.addEventListener("click", resetForm);
+cancelEditBtn.addEventListener("click", () => {
+  if (!saving) resetForm();
+});
 
 /* =====================================
    TAMBAH / EDIT PRODUK
@@ -1085,12 +1082,14 @@ form.addEventListener("submit", async event => {
 
   if (saving) return;
 
-  if (!currentUser) {
+  if (!currentUser || !verifyAdmin(currentUser)) {
+
     showMessage(
       "formMsg",
-      "Sesi administrator tidak ditemukan.",
+      "Sesi administrator tidak valid. Silakan login kembali.",
       "err"
     );
+
     return;
   }
 
@@ -1099,6 +1098,14 @@ form.addEventListener("submit", async event => {
   const price = Number(priceText);
   const category = categoryInput.value;
   const image = safeUrl(imageInput.value.trim());
+
+  const allowedCategories = [
+    "Elektronik",
+    "Fashion",
+    "Musik",
+    "Digital Product",
+    "Lainnya"
+  ];
 
   if (!name) {
     showMessage(
@@ -1125,6 +1132,16 @@ form.addEventListener("submit", async event => {
     return;
   }
 
+  if (!allowedCategories.includes(category)) {
+    showMessage(
+      "formMsg",
+      "Kategori produk tidak valid.",
+      "err"
+    );
+    categoryInput.focus();
+    return;
+  }
+
   if (!image) {
     showMessage(
       "formMsg",
@@ -1139,8 +1156,12 @@ form.addEventListener("submit", async event => {
   saveBtn.disabled = true;
   cancelEditBtn.disabled = true;
 
-  saveBtn.textContent =
-    editingId ? "Menyimpan perubahan..." : "Menyimpan...";
+  const wasEditing = Boolean(editingId);
+  const targetId = editingId;
+
+  saveBtn.textContent = wasEditing
+    ? "Menyimpan perubahan..."
+    : "Menyimpan...";
 
   showMessage(
     "formMsg",
@@ -1158,12 +1179,14 @@ form.addEventListener("submit", async event => {
       updatedAt: serverTimestamp()
     };
 
-    if (editingId) {
+    if (wasEditing) {
 
       await updateDoc(
-        doc(db, "products", editingId),
+        doc(db, "products", targetId),
         productData
       );
+
+      resetForm(false);
 
       showMessage(
         "formMsg",
@@ -1178,6 +1201,8 @@ form.addEventListener("submit", async event => {
         createdAt: serverTimestamp()
       });
 
+      resetForm(false);
+
       showMessage(
         "formMsg",
         "Produk berhasil ditambahkan.",
@@ -1185,8 +1210,6 @@ form.addEventListener("submit", async event => {
       );
 
     }
-
-    resetForm();
 
     await loadProducts();
 
@@ -1207,8 +1230,9 @@ form.addEventListener("submit", async event => {
     saveBtn.disabled = false;
     cancelEditBtn.disabled = false;
 
-    saveBtn.textContent =
-      editingId ? "Simpan Perubahan" : "Simpan Produk";
+    saveBtn.textContent = editingId
+      ? "Simpan Perubahan"
+      : "Simpan Produk";
 
   }
 
