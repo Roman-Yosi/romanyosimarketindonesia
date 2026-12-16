@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masuk Admin | Roman Yosi Market</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0057b8;--blue-dark:#003f87;--sky:#e6f1fd;--ink:#14213d;--muted:#5b6b82;--line:#dbe3ee;--bg:#f4f7fb;--err:#b00020;
+--font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font);background:var(--blue);color:var(--ink);min-height:100vh;display:grid;place-items:center;padding:20px}
+:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.box{background:#fff;border-radius:14px;padding:32px 28px;width:100%;max-width:400px;box-shadow:0 12px 32px rgba(0,30,80,.3)}
+.back{display:inline-block;color:var(--blue);font-weight:700;font-size:14px;text-decoration:none;margin-bottom:18px}
+h1{font-size:26px;font-weight:800;letter-spacing:-.5px}
+.sub{color:var(--muted);margin:4px 0 22px;font-size:15px}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:16px;margin-bottom:16px}
+input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--sky)}
+button{width:100%;padding:13px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+button:hover{background:var(--blue-dark)}
+button:disabled{opacity:.6;cursor:wait}
+.msg{min-height:20px;margin-top:14px;font-size:14px;font-weight:500}
+.msg.err{color:var(--err)}
+.msg.ok{color:#17713a}
+.reset{display:block;margin:14px auto 0;background:none;color:var(--blue);width:auto;padding:6px;font-size:14px}
+.reset:hover{background:none;text-decoration:underline}
+</style>
+</head>
+<body>
+
+<main class="box">
+  <a class="back" href="index.html">&larr; Kembali ke toko</a>
+  <h1>Masuk admin</h1>
+  <p class="sub">Khusus pengelola Roman Yosi Market.</p>
+
+  <form id="form" novalidate>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="username" required>
+
+    <label for="password">Kata sandi</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+
+    <button type="submit" id="submit">Masuk</button>
+  </form>
+  <button type="button" class="reset" id="reset">Lupa kata sandi?</button>
+  <p class="msg" id="msg" role="status" aria-live="polite"></p>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, sendPasswordResetEmail }
+  from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCBTjk3eRMO356ADYTX3sbpY4xDSjJzqK0",
+  authDomain: "musicos-studio.firebaseapp.com",
+  projectId: "musicos-studio",
+  storageBucket: "musicos-studio.appspot.com",
+  messagingSenderId: "1025793334771",
+  appId: "1:1025793334771:web:b1be41ed205ee0aec80686"
+};
+const auth = getAuth(initializeApp(firebaseConfig));
+
+const $ = (id) => document.getElementById(id);
+const msg = $("msg");
+const say = (text, type = "err") => { msg.textContent = text; msg.className = "msg " + type; };
+
+// Sudah login? langsung ke halaman admin
+onAuthStateChanged(auth, (user) => { if (user) location.replace("admin.html"); });
+
+const errorText = (code) => ({
+  "auth/invalid-credential": "Email atau kata sandi salah.",
+  "auth/invalid-email": "Format email tidak valid.",
+  "auth/user-disabled": "Akun ini dinonaktifkan.",
+  "auth/too-many-requests": "Terlalu banyak percobaan. Coba lagi beberapa menit lagi.",
+  "auth/network-request-failed": "Koneksi internet bermasalah. Coba lagi."
+}[code] || "Gagal masuk. Coba lagi.");
+
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const email = $("email").value.trim();
+  const pass = $("password").value;
+  if (!email || !pass) return say("Isi email dan kata sandi.");
+
+  $("submit").disabled = true;
+  say("Memeriksa akun...", "ok");
+  try {
+    await signInWithEmailAndPassword(auth, email, pass);
+    location.replace("admin.html");
+  } catch (err) {
+    say(errorText(err.code));
+    $("submit").disabled = false;
+  }
+});
+
+$("reset").addEventListener("click", async () => {
+  const email = $("email").value.trim();
+  if (!email) return say("Isi email dulu, lalu klik Lupa kata sandi.");
+  try {
+    await sendPasswordResetEmail(auth, email);
+    say("Tautan atur ulang kata sandi sudah dikirim. Cek email kamu.", "ok");
+  } catch (err) {
+    say(errorText(err.code));
+  }
+});
+</script>
+</body>
+</html>
