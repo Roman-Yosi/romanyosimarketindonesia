@@ -247,7 +247,7 @@ const firebaseConfig = {
   measurementId: "G-RC24S1KB5W"
 };
 
-/* CLOUDINARY CONFIG (UNSIGNED UPLOAD PRESET) */
+/* CLOUDINARY CONFIG (WAJIB DIISI: CLOUD NAME & UNSIGNED UPLOAD PRESET) */
 
 const CLOUDINARY_CLOUD_NAME = "GANTI_CLOUD_NAME_ANDA";
 const CLOUDINARY_UPLOAD_PRESET = "GANTI_UNSIGNED_PRESET_ANDA";
@@ -361,9 +361,9 @@ function getErrorMessage(error) {
 
   const messages = {
     "permission-denied":
-      "Akses Firestore ditolak. Periksa Firestore Rules.",
+      "Akses Firestore ditolak. Periksa Firestore Rules untuk UID admin.",
     "cloudinary/config-missing":
-      "Konfigurasi Cloudinary belum lengkap (Cloud Name / Unsigned Upload Preset).",
+      "Konfigurasi Cloudinary belum diisi (Cloud Name / Unsigned Upload Preset).",
     "cloudinary/upload-failed":
       error?.message || "Gagal mengunggah foto ke Cloudinary.",
     "unavailable":
@@ -812,11 +812,14 @@ cancelEditBtn.addEventListener("click", () => {
 /* UPLOAD IMAGE TO CLOUDINARY */
 
 function assertCloudinaryConfigured() {
+  const cleanName = String(CLOUDINARY_CLOUD_NAME || "").trim();
+  const cleanPreset = String(CLOUDINARY_UPLOAD_PRESET || "").trim();
+
   if (
-    !CLOUDINARY_CLOUD_NAME ||
-    CLOUDINARY_CLOUD_NAME === "GANTI_CLOUD_NAME_ANDA" ||
-    !CLOUDINARY_UPLOAD_PRESET ||
-    CLOUDINARY_UPLOAD_PRESET === "GANTI_UNSIGNED_PRESET_ANDA"
+    !cleanName ||
+    cleanName === "GANTI_CLOUD_NAME_ANDA" ||
+    !cleanPreset ||
+    cleanPreset === "GANTI_UNSIGNED_PRESET_ANDA"
   ) {
     const err = new Error(
       "Isi CLOUDINARY_CLOUD_NAME dan CLOUDINARY_UPLOAD_PRESET terlebih dahulu."
@@ -834,15 +837,19 @@ async function uploadProductImage(file) {
     throw new Error(validationError);
   }
 
+  const cleanName = CLOUDINARY_CLOUD_NAME.trim();
+  const cleanPreset = CLOUDINARY_UPLOAD_PRESET.trim();
+  const cleanFolder = String(CLOUDINARY_FOLDER || "").trim();
+
   const endpoint =
-    `https://api.cloudinary.com/v1_1/${encodeURIComponent(CLOUDINARY_CLOUD_NAME)}/image/upload`;
+    `https://api.cloudinary.com/v1_1/${encodeURIComponent(cleanName)}/image/upload`;
 
   const formData = new FormData();
   formData.append("file", file);
-  formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+  formData.append("upload_preset", cleanPreset);
 
-  if (CLOUDINARY_FOLDER) {
-    formData.append("folder", CLOUDINARY_FOLDER);
+  if (cleanFolder) {
+    formData.append("folder", cleanFolder);
   }
 
   const response = await fetch(endpoint, {
