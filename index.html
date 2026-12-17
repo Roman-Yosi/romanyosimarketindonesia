@@ -11,6 +11,7 @@
   <meta name="keywords" content="Roman Yosi, Roman Yosi Market, toko online, marketplace Indonesia, musik Roman Yosi, YouTube Roman Yosi">
   <meta name="author" content="Roman Yosi">
   <meta name="robots" content="index,follow">
+
   <link rel="canonical" href="https://roman-yosi.github.io/romanyosimarketindonesia/">
 
   <link rel="alternate" type="application/rss+xml"
@@ -57,11 +58,13 @@
       --shadow: 0 10px 28px rgba(20,40,80,.07);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 90px;
+      scroll-padding-top: 100px;
     }
 
     body {
@@ -71,14 +74,18 @@
       background: var(--bg);
     }
 
-    button, input, select { font: inherit; }
+    button, input, select {
+      font: inherit;
+    }
 
     a {
       color: inherit;
       text-decoration: none;
     }
 
-    img { max-width: 100%; }
+    img {
+      max-width: 100%;
+    }
 
     .container {
       width: min(1120px, calc(100% - 32px));
@@ -142,13 +149,24 @@
       flex-wrap: wrap;
     }
 
-    .nav-links a:hover { color: var(--primary); }
+    .nav-links a {
+      transition: color .2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--primary);
+    }
 
     .admin-link {
       padding: 10px 14px;
       color: white !important;
       background: var(--primary);
       border-radius: 10px;
+    }
+
+    .admin-link:hover {
+      background: var(--primary-dark);
     }
 
     .hero {
@@ -167,7 +185,9 @@
       overflow: hidden;
     }
 
-    .hero-content { max-width: 650px; }
+    .hero-content {
+      max-width: 650px;
+    }
 
     .hero-label {
       display: inline-block;
@@ -211,7 +231,7 @@
 
     .section {
       margin-top: 40px;
-      scroll-margin-top: 95px;
+      scroll-margin-top: 100px;
     }
 
     .section-heading {
@@ -257,7 +277,8 @@
       margin-bottom: 22px;
     }
 
-    .search-box, .category-select {
+    .search-box,
+    .category-select {
       width: 100%;
       min-height: 48px;
       border: 1px solid var(--border);
@@ -268,7 +289,8 @@
       color: var(--text);
     }
 
-    .search-box:focus, .category-select:focus {
+    .search-box:focus,
+    .category-select:focus {
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(7,87,184,.09);
     }
@@ -286,7 +308,9 @@
       padding-bottom: 20px;
     }
 
-    .product-card, .article-card, .content-card {
+    .product-card,
+    .article-card,
+    .content-card {
       min-width: 0;
       background: white;
       border: 1px solid var(--border);
@@ -295,7 +319,9 @@
       transition: transform .2s, box-shadow .2s;
     }
 
-    .product-card:hover, .article-card:hover, .content-card:hover {
+    .product-card:hover,
+    .article-card:hover,
+    .content-card:hover {
       transform: translateY(-3px);
       box-shadow: var(--shadow);
     }
@@ -317,7 +343,9 @@
       font-size: 42px;
     }
 
-    .product-info { padding: 15px; }
+    .product-info {
+      padding: 15px;
+    }
 
     .product-category {
       display: inline-block;
@@ -359,6 +387,10 @@
       font-weight: 800;
     }
 
+    .buy-button:hover {
+      background: #078b50;
+    }
+
     .state-box {
       grid-column: 1 / -1;
       text-align: center;
@@ -368,9 +400,15 @@
       border: 1px solid var(--border);
     }
 
-    .state-icon { font-size: 38px; margin-bottom: 12px; }
+    .state-icon {
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
 
-    .state-box h3 { margin: 0 0 8px; font-size: 17px; }
+    .state-box h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
 
     .state-box p {
       margin: 0;
@@ -396,7 +434,9 @@
       gap: 16px;
     }
 
-    .content-card { padding: 19px; }
+    .content-card {
+      padding: 19px;
+    }
 
     .content-icon {
       width: 46px;
@@ -431,10 +471,13 @@
       font-weight: 800;
     }
 
-    .youtube-link { background: #e62117; }
-    .tiktok-link { background: #171717; }
-    .spotify-link { background: #168b49; }
-    .instagram-link { background: #a52a75; }
+    .youtube-link {
+      background: #e62117;
+    }
+
+    .tiktok-link {
+      background: #171717;
+    }
 
     .spotify-player {
       width: 100%;
@@ -458,7 +501,9 @@
       background: #edf1f7;
     }
 
-    .article-body { padding: 16px; }
+    .article-body {
+      padding: 16px;
+    }
 
     .article-category {
       color: var(--primary);
@@ -471,6 +516,7 @@
       margin: 9px 0;
       font-size: 15px;
       line-height: 1.5;
+      overflow-wrap: anywhere;
     }
 
     .article-body p {
@@ -490,6 +536,11 @@
       color: var(--primary);
       font-size: 12px;
       font-weight: 800;
+    }
+
+    .read-more:hover,
+    .section-link:hover {
+      text-decoration: underline;
     }
 
     .social-panel {
@@ -533,14 +584,37 @@
       transform: translateY(-2px);
     }
 
-    .social-youtube { background: #e62117; }
-    .social-tiktok { background: #171717; }
-    .social-instagram { background: #a52a75; }
-    .social-spotify { background: #168b49; }
-    .social-music { background: #344b70; }
-    .social-facebook { background: #1877f2; }
-    .social-x { background: #111; }
-    .social-website { background: var(--primary); }
+    .social-youtube {
+      background: #e62117;
+    }
+
+    .social-tiktok {
+      background: #171717;
+    }
+
+    .social-instagram {
+      background: #a52a75;
+    }
+
+    .social-spotify {
+      background: #168b49;
+    }
+
+    .social-music {
+      background: #344b70;
+    }
+
+    .social-facebook {
+      background: #1877f2;
+    }
+
+    .social-x {
+      background: #111;
+    }
+
+    .social-website {
+      background: var(--primary);
+    }
 
     .features {
       display: grid;
@@ -556,9 +630,14 @@
       border-radius: 15px;
     }
 
-    .feature-icon { font-size: 25px; }
+    .feature-icon {
+      font-size: 25px;
+    }
 
-    .feature h3 { margin: 10px 0 5px; font-size: 14px; }
+    .feature h3 {
+      margin: 10px 0 5px;
+      font-size: 14px;
+    }
 
     .feature p {
       margin: 0;
@@ -614,13 +693,24 @@
     }
 
     @media (max-width: 900px) {
-      .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .content-grid, .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .nav-links { gap: 10px; }
+      .products-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .content-grid,
+      .article-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nav-links {
+        gap: 10px;
+      }
     }
 
     @media (max-width: 620px) {
-      .container { width: min(100% - 24px, 1120px); }
+      .container {
+        width: min(100% - 24px, 1120px);
+      }
 
       .navbar {
         min-height: 64px;
@@ -630,8 +720,15 @@
         padding: 12px 0;
       }
 
-      .brand { font-size: 13px; gap: 8px; }
-      .brand-logo { width: 36px; height: 36px; }
+      .brand {
+        font-size: 13px;
+        gap: 8px;
+      }
+
+      .brand-logo {
+        width: 36px;
+        height: 36px;
+      }
 
       .nav-links {
         width: 100%;
@@ -644,8 +741,13 @@
         scrollbar-width: thin;
       }
 
-      .nav-links a { flex-shrink: 0; }
-      .admin-link { padding: 8px 11px; }
+      .nav-links a {
+        flex-shrink: 0;
+      }
+
+      .admin-link {
+        padding: 8px 11px;
+      }
 
       .hero {
         min-height: 215px;
@@ -653,28 +755,58 @@
         border-radius: 18px;
       }
 
-      .hero-icon { font-size: 54px; }
-      .hero p { font-size: 12px; }
+      .hero-icon {
+        font-size: 54px;
+      }
 
-      .section-heading h2 { font-size: 19px; }
-      .toolbar { grid-template-columns: 1fr; }
+      .hero p {
+        font-size: 12px;
+      }
+
+      .section-heading h2 {
+        font-size: 19px;
+      }
+
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
 
       .products-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 11px;
       }
 
-      .product-info { padding: 11px; }
-      .product-name { font-size: 12px; min-height: 38px; }
-      .product-price { font-size: 14px; }
-      .buy-button { min-height: 39px; font-size: 11px; }
+      .product-info {
+        padding: 11px;
+      }
 
-      .content-grid, .article-grid, .features {
+      .product-name {
+        font-size: 12px;
+        min-height: 38px;
+      }
+
+      .product-price {
+        font-size: 14px;
+      }
+
+      .buy-button {
+        min-height: 39px;
+        font-size: 11px;
+      }
+
+      .content-grid,
+      .article-grid,
+      .features {
         grid-template-columns: 1fr;
       }
 
-      .social-panel { padding: 15px; }
-      .social-btn { flex: 1 1 125px; }
+      .social-panel {
+        padding: 15px;
+      }
+
+      .social-btn {
+        flex: 1 1 125px;
+      }
 
       .footer-content {
         align-items: flex-start;
@@ -683,8 +815,13 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
         transition-duration: .01ms !important;
         animation-duration: .01ms !important;
       }
@@ -696,7 +833,8 @@
 
 <header>
   <div class="container navbar">
-    <a class="brand" href="./" aria-label="Roman Yosi Market Beranda">
+
+    <a class="brand" href="./index.html" aria-label="Roman Yosi Market Beranda">
       <span class="brand-logo">RY</span>
       <span>
         ROMAN YOSI MARKET
@@ -711,8 +849,9 @@
       <a href="#musik">Musik</a>
       <a href="#artikel">Artikel</a>
       <a href="#media-sosial">Media Sosial</a>
-      <a class="admin-link" href="login.html">Admin</a>
+      <a class="admin-link" href="./login.html">Admin</a>
     </nav>
+
   </div>
 </header>
 
@@ -722,56 +861,76 @@
   <section class="hero" id="beranda">
     <div class="hero-content">
       <span class="hero-label">SELAMAT DATANG</span>
+
       <h1>Roman Yosi Market Indonesia</h1>
+
       <p>
         Temukan berbagai pilihan produk elektronik, fashion, musik,
         dan kebutuhan lainnya. Nikmati juga video, artikel, serta
         karya musik Roman Yosi dalam satu website.
       </p>
-      <a class="hero-button" href="#produk">Jelajahi Produk</a>
+
+      <a class="hero-button" href="#produk">
+        Jelajahi Produk
+      </a>
     </div>
+
     <div class="hero-icon" aria-hidden="true">🛍️</div>
   </section>
 
   <!-- PRODUK -->
   <section class="section" id="produk">
+
     <div class="section-heading">
       <div>
         <span class="section-label">BELANJA ONLINE</span>
         <h2>Produk Pilihan</h2>
         <p>Temukan produk yang sedang Anda cari.</p>
       </div>
-      <span class="product-count" id="productCount">Memuat produk...</span>
+
+      <span class="product-count" id="productCount">
+        Memuat produk...
+      </span>
     </div>
 
     <div class="toolbar">
-      <input class="search-box" id="searchInput"
-             type="search"
-             placeholder="Cari nama produk..."
-             aria-label="Cari produk">
 
-      <select class="category-select" id="categoryFilter"
-              aria-label="Filter kategori">
+      <input
+        class="search-box"
+        id="searchInput"
+        type="search"
+        placeholder="Cari nama produk..."
+        aria-label="Cari produk">
+
+      <select
+        class="category-select"
+        id="categoryFilter"
+        aria-label="Filter kategori">
+
         <option value="">Semua Kategori</option>
         <option value="Elektronik">Elektronik</option>
         <option value="Fashion">Fashion</option>
         <option value="Musik">Musik</option>
         <option value="Digital Product">Digital Product</option>
         <option value="Lainnya">Lainnya</option>
+
       </select>
     </div>
 
     <div class="products-grid" id="productsGrid">
+
       <div class="state-box">
         <div class="state-icon">⏳</div>
         <h3>Memuat produk</h3>
         <p>Mohon tunggu sebentar...</p>
       </div>
+
     </div>
   </section>
 
   <!-- VIDEO YOUTUBE DAN TIKTOK -->
   <section class="section" id="video">
+
     <div class="section-heading">
       <div>
         <span class="section-label">VIDEO DAN HIBURAN</span>
@@ -781,10 +940,12 @@
     </div>
 
     <div class="content-grid">
+
       <article class="content-card">
         <div class="content-icon">▶️</div>
         <h3>YouTube Roman Yosi</h3>
         <p>Video, vlog, dan aktivitas Roman Yosi.</p>
+
         <a class="platform-link youtube-link"
            href="https://www.youtube.com/@romanyosi"
            target="_blank" rel="noopener noreferrer">
@@ -796,6 +957,7 @@
         <div class="content-icon">🎵</div>
         <h3>Roman Yosi Music</h3>
         <p>Musik dan karya lagu resmi Roman Yosi.</p>
+
         <a class="platform-link youtube-link"
            href="https://www.youtube.com/@romanyosimusic"
            target="_blank" rel="noopener noreferrer">
@@ -807,6 +969,7 @@
         <div class="content-icon">📺</div>
         <h3>K Roman TV</h3>
         <p>Konten video dan hiburan K Roman TV.</p>
+
         <a class="platform-link youtube-link"
            href="https://www.youtube.com/@kromantv"
            target="_blank" rel="noopener noreferrer">
@@ -818,6 +981,7 @@
         <div class="content-icon">🎬</div>
         <h3>TikTok Roman Yosi</h3>
         <p>Video pendek dan aktivitas Roman Yosi.</p>
+
         <a class="platform-link tiktok-link"
            href="https://www.tiktok.com/@romanyosi"
            target="_blank" rel="noopener noreferrer">
@@ -829,23 +993,27 @@
         <div class="content-icon">📱</div>
         <h3>TikTok K Roman TV</h3>
         <p>Video pendek dari akun K Roman TV.</p>
+
         <a class="platform-link tiktok-link"
            href="https://www.tiktok.com/@kromantv"
            target="_blank" rel="noopener noreferrer">
           Lihat TikTok
         </a>
       </article>
+
     </div>
   </section>
 
   <!-- MUSIK SPOTIFY -->
   <section class="section" id="musik">
+
     <div class="section-heading">
       <div>
         <span class="section-label">MUSIK RESMI</span>
         <h2>Dengarkan Roman Yosi</h2>
         <p>Putar musik Roman Yosi melalui Spotify.</p>
       </div>
+
       <a class="section-link"
          href="https://open.spotify.com/artist/3j2wzsjuf9JcBgRZxP44dJ"
          target="_blank" rel="noopener noreferrer">
@@ -860,30 +1028,38 @@
       loading="lazy"
       allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
     </iframe>
+
   </section>
 
   <!-- ARTIKEL -->
   <section class="section" id="artikel">
+
     <div class="section-heading">
       <div>
         <span class="section-label">INFORMASI TERBARU</span>
         <h2>Artikel dan Berita</h2>
         <p>Informasi musik, hiburan, teknologi, dan produk.</p>
       </div>
-      <a class="section-link" href="artikel.html">Semua Artikel →</a>
+
+      <a class="section-link" href="./artikel.html">
+        Semua Artikel →
+      </a>
     </div>
 
     <div class="article-grid" id="articlesGrid">
+
       <div class="state-box">
         <div class="state-icon">📰</div>
         <h3>Memuat artikel</h3>
         <p>Mohon tunggu sebentar...</p>
       </div>
+
     </div>
   </section>
 
-  <!-- MEDIA SOSIAL DAN PLATFORM MUSIK -->
+  <!-- MEDIA SOSIAL -->
   <section class="section" id="media-sosial">
+
     <div class="section-heading">
       <div>
         <span class="section-label">CONNECT WITH ROMAN YOSI</span>
@@ -896,36 +1072,121 @@
 
       <div class="social-group">
         <h3>🎬 YouTube dan TikTok</h3>
+
         <div class="social-buttons">
-          <a class="social-btn social-youtube" href="https://www.youtube.com/@romanyosi" target="_blank" rel="noopener noreferrer">YouTube Roman Yosi</a>
-          <a class="social-btn social-youtube" href="https://www.youtube.com/@romanyosimusic" target="_blank" rel="noopener noreferrer">Roman Yosi Music</a>
-          <a class="social-btn social-youtube" href="https://www.youtube.com/@kromantv" target="_blank" rel="noopener noreferrer">K Roman TV</a>
-          <a class="social-btn social-tiktok" href="https://www.tiktok.com/@romanyosi" target="_blank" rel="noopener noreferrer">TikTok Roman Yosi</a>
-          <a class="social-btn social-tiktok" href="https://www.tiktok.com/@kromantv" target="_blank" rel="noopener noreferrer">TikTok K Roman TV</a>
+          <a class="social-btn social-youtube"
+             href="https://www.youtube.com/@romanyosi"
+             target="_blank" rel="noopener noreferrer">
+            YouTube Roman Yosi
+          </a>
+
+          <a class="social-btn social-youtube"
+             href="https://www.youtube.com/@romanyosimusic"
+             target="_blank" rel="noopener noreferrer">
+            Roman Yosi Music
+          </a>
+
+          <a class="social-btn social-youtube"
+             href="https://www.youtube.com/@kromantv"
+             target="_blank" rel="noopener noreferrer">
+            K Roman TV
+          </a>
+
+          <a class="social-btn social-tiktok"
+             href="https://www.tiktok.com/@romanyosi"
+             target="_blank" rel="noopener noreferrer">
+            TikTok Roman Yosi
+          </a>
+
+          <a class="social-btn social-tiktok"
+             href="https://www.tiktok.com/@kromantv"
+             target="_blank" rel="noopener noreferrer">
+            TikTok K Roman TV
+          </a>
         </div>
       </div>
 
       <div class="social-group">
         <h3>🎧 Platform Musik</h3>
+
         <div class="social-buttons">
-          <a class="social-btn social-spotify" href="https://open.spotify.com/artist/3j2wzsjuf9JcBgRZxP44dJ" target="_blank" rel="noopener noreferrer">Spotify</a>
-          <a class="social-btn social-music" href="https://music.apple.com/us/artist/roman-yosi/1896488554" target="_blank" rel="noopener noreferrer">Apple Music</a>
-          <a class="social-btn social-music" href="https://www.deezer.com/en/artist/392401791" target="_blank" rel="noopener noreferrer">Deezer</a>
-          <a class="social-btn social-music" href="https://tidal.com/browse/artist/79979785" target="_blank" rel="noopener noreferrer">TIDAL</a>
-          <a class="social-btn social-music" href="https://music.amazon.com/artists/B0H2KWB2L3/roman-yosi" target="_blank" rel="noopener noreferrer">Amazon Music</a>
-          <a class="social-btn social-music" href="https://www.shazam.com/id-id/artist/roman-yosi/1896488554" target="_blank" rel="noopener noreferrer">Shazam</a>
+          <a class="social-btn social-spotify"
+             href="https://open.spotify.com/artist/3j2wzsjuf9JcBgRZxP44dJ"
+             target="_blank" rel="noopener noreferrer">
+            Spotify
+          </a>
+
+          <a class="social-btn social-music"
+             href="https://music.apple.com/us/artist/roman-yosi/1896488554"
+             target="_blank" rel="noopener noreferrer">
+            Apple Music
+          </a>
+
+          <a class="social-btn social-music"
+             href="https://www.deezer.com/en/artist/392401791"
+             target="_blank" rel="noopener noreferrer">
+            Deezer
+          </a>
+
+          <a class="social-btn social-music"
+             href="https://tidal.com/browse/artist/79979785"
+             target="_blank" rel="noopener noreferrer">
+            TIDAL
+          </a>
+
+          <a class="social-btn social-music"
+             href="https://music.amazon.com/artists/B0H2KWB2L3/roman-yosi"
+             target="_blank" rel="noopener noreferrer">
+            Amazon Music
+          </a>
+
+          <a class="social-btn social-music"
+             href="https://www.shazam.com/id-id/artist/roman-yosi/1896488554"
+             target="_blank" rel="noopener noreferrer">
+            Shazam
+          </a>
         </div>
       </div>
 
       <div class="social-group">
         <h3>📱 Media Sosial dan Website</h3>
+
         <div class="social-buttons">
-          <a class="social-btn social-instagram" href="https://www.instagram.com/roman.yosi?gwpx=MTF0eWQwamhobTN0Yw==" target="_blank" rel="noopener noreferrer">Instagram Roman Yosi</a>
-          <a class="social-btn social-instagram" href="https://www.instagram.com/kromantv1" target="_blank" rel="noopener noreferrer">Instagram K Roman TV</a>
-          <a class="social-btn social-x" href="https://twitter.com/roman_yosi" target="_blank" rel="noopener noreferrer">X / Twitter</a>
-          <a class="social-btn social-facebook" href="https://www.facebook.com/share/19xoPAHXgx/" target="_blank" rel="noopener noreferrer">Facebook</a>
-          <a class="social-btn social-website" href="https://roman-yosi.github.io/roman-yosi-music/" target="_blank" rel="noopener noreferrer">Website Roman Yosi</a>
-          <a class="social-btn social-spotify" href="https://promocards.byspotify.com/api/share/995168ec-f03d-4fc3-a139-6d34db8deafc" target="_blank" rel="noopener noreferrer">Spotify Promo Card</a>
+          <a class="social-btn social-instagram"
+             href="https://www.instagram.com/roman.yosi?gwpx=MTF0eWQwamhobTN0Yw=="
+             target="_blank" rel="noopener noreferrer">
+            Instagram Roman Yosi
+          </a>
+
+          <a class="social-btn social-instagram"
+             href="https://www.instagram.com/kromantv1"
+             target="_blank" rel="noopener noreferrer">
+            Instagram K Roman TV
+          </a>
+
+          <a class="social-btn social-x"
+             href="https://twitter.com/roman_yosi"
+             target="_blank" rel="noopener noreferrer">
+            X / Twitter
+          </a>
+
+          <a class="social-btn social-facebook"
+             href="https://www.facebook.com/share/19xoPAHXgx/"
+             target="_blank" rel="noopener noreferrer">
+            Facebook
+          </a>
+
+          <a class="social-btn social-website"
+             href="https://roman-yosi.github.io/roman-yosi-music/"
+             target="_blank" rel="noopener noreferrer">
+            Website Roman Yosi
+          </a>
+
+          <a class="social-btn social-spotify"
+             href="https://promocards.byspotify.com/api/share/995168ec-f03d-4fc3-a139-6d34db8deafc"
+             target="_blank" rel="noopener noreferrer">
+            Spotify Promo Card
+          </a>
         </div>
       </div>
 
@@ -934,6 +1195,7 @@
 
   <!-- KEUNGGULAN -->
   <section class="features">
+
     <div class="feature">
       <div class="feature-icon">🛒</div>
       <h3>Pilihan Produk</h3>
@@ -951,6 +1213,7 @@
       <h3>Ramah Perangkat</h3>
       <p>Tampilan dirancang agar nyaman digunakan melalui HP maupun komputer.</p>
     </div>
+
   </section>
 
 </main>
@@ -958,13 +1221,20 @@
 <!-- FOOTER -->
 <footer>
   <div class="container footer-content">
+
     <div>
       <strong>ROMAN YOSI MARKET INDONESIA</strong>
+
       <p>Marketplace, musik, video, dan informasi.</p>
-      <p>© <span id="currentYear"></span> Roman Yosi Market. Hak cipta dilindungi.</p>
+
       <p>
-        <a href="feed.xml">RSS Feed</a> ·
-        <a href="sitemap.xml">Sitemap</a>
+        © <span id="currentYear"></span>
+        Roman Yosi Market. Hak cipta dilindungi.
+      </p>
+
+      <p>
+        <a href="./feed.xml">RSS Feed</a> ·
+        <a href="./sitemap.xml">Sitemap</a>
       </p>
     </div>
 
@@ -973,6 +1243,7 @@
        target="_blank" rel="noopener noreferrer">
       Hubungi melalui WhatsApp
     </a>
+
   </div>
 </footer>
 
@@ -981,10 +1252,15 @@
    target="_blank"
    rel="noopener noreferrer"
    aria-label="Hubungi Roman Yosi Market melalui WhatsApp"
-   title="Hubungi WhatsApp">☏</a>
+   title="Hubungi WhatsApp">
+  ☏
+</a>
 
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
+  import {
+    initializeApp
+  } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 
   import {
     getFirestore,
@@ -992,7 +1268,11 @@
     onSnapshot
   } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-  // FIREBASE ROMAN YOSI MARKET
+
+  // ==========================================
+  // KONFIGURASI FIREBASE ROMAN YOSI MARKET
+  // ==========================================
+
   const firebaseConfig = {
     apiKey: "AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
     authDomain: "project-64e53280-0320-4925-817.firebaseapp.com",
@@ -1003,18 +1283,51 @@
     measurementId: "G-RC24S1KB5W"
   };
 
+
+  // ==========================================
+  // PENGATURAN WEBSITE
+  // ==========================================
+
   const WA_NUMBER = "6287770244884";
 
-  const productsGrid = document.getElementById("productsGrid");
-  const articlesGrid = document.getElementById("articlesGrid");
-  const searchInput = document.getElementById("searchInput");
-  const categoryFilter = document.getElementById("categoryFilter");
-  const productCount = document.getElementById("productCount");
+  const BASE_URL =
+    "https://roman-yosi.github.io/romanyosimarketindonesia/";
+
+
+  // ==========================================
+  // ELEMEN HTML
+  // ==========================================
+
+  const productsGrid =
+    document.getElementById("productsGrid");
+
+  const articlesGrid =
+    document.getElementById("articlesGrid");
+
+  const searchInput =
+    document.getElementById("searchInput");
+
+  const categoryFilter =
+    document.getElementById("categoryFilter");
+
+  const productCount =
+    document.getElementById("productCount");
+
 
   let allProducts = [];
 
+
+  // ==========================================
+  // TAHUN FOOTER
+  // ==========================================
+
   document.getElementById("currentYear").textContent =
     new Date().getFullYear();
+
+
+  // ==========================================
+  // FUNGSI KEAMANAN TEKS HTML
+  // ==========================================
 
   function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -1026,17 +1339,36 @@
     })[char]);
   }
 
+
+  // ==========================================
+  // VALIDASI URL GAMBAR
+  // ==========================================
+
   function safeImageURL(value) {
     try {
       const url = new URL(String(value || ""));
-      return url.protocol === "https:" ? url.href : "";
+
+      return url.protocol === "https:"
+        ? url.href
+        : "";
+
     } catch {
       return "";
     }
   }
 
+
+  // ==========================================
+  // FORMAT HARGA
+  // ==========================================
+
   function formatPrice(value) {
-    if (value === null || value === undefined || value === "") {
+
+    if (
+      value === null ||
+      value === undefined ||
+      value === ""
+    ) {
       return "Hubungi penjual";
     }
 
@@ -1044,14 +1376,23 @@
       ? value
       : Number(String(value).replace(/[^\d]/g, ""));
 
-    if (!Number.isFinite(number) || number < 0) {
+    if (
+      !Number.isFinite(number) ||
+      number < 0
+    ) {
       return "Hubungi penjual";
     }
 
     return "Rp" + number.toLocaleString("id-ID");
   }
 
+
+  // ==========================================
+  // LINK WHATSAPP PRODUK
+  // ==========================================
+
   function makeWhatsAppLink(product) {
+
     const message =
       "Halo Roman Yosi Market, saya ingin memesan produk berikut:\n\n" +
       "Nama produk: " + (product.name || "-") + "\n" +
@@ -1063,83 +1404,49 @@
       "?text=" + encodeURIComponent(message);
   }
 
-  function showState(container, icon, title, message, retry = false) {
+
+  // ==========================================
+  // TAMPILAN PESAN STATUS
+  // ==========================================
+
+  function showState(
+    container,
+    icon,
+    title,
+    message,
+    retry = false
+  ) {
+
     container.innerHTML = `
       <div class="state-box">
-        <div class="state-icon">${icon}</div>
+        <div class="state-icon">${escapeHTML(icon)}</div>
         <h3>${escapeHTML(title)}</h3>
         <p>${escapeHTML(message)}</p>
-        ${retry ? '<button class="retry-button" id="retry-' + container.id + '">Muat Ulang</button>' : ""}
+
+        ${
+          retry
+            ? '<button class="retry-button" type="button">Muat Ulang</button>'
+            : ''
+        }
       </div>
     `;
 
     if (retry) {
-      document.getElementById("retry-" + container.id)
-        ?.addEventListener("click", () => location.reload());
+      const button = container.querySelector(".retry-button");
+
+      button?.addEventListener("click", () => {
+        window.location.reload();
+      });
     }
   }
 
-  function renderProducts() {
-    const keyword = searchInput.value.trim().toLowerCase();
-    const selectedCategory = categoryFilter.value;
 
-    const filtered = allProducts.filter(product => {
-      const name = String(product.name || "").toLowerCase();
-      const category = String(product.category || "");
-
-      return name.includes(keyword) &&
-        (!selectedCategory || category === selectedCategory);
-    });
-
-    productCount.textContent = filtered.length + " produk";
-
-    if (filtered.length === 0) {
-      showState(
-        productsGrid,
-        "🔎",
-        "Produk tidak ditemukan",
-        allProducts.length === 0
-          ? "Belum ada produk yang ditambahkan."
-          : "Coba gunakan kata pencarian atau kategori berbeda."
-      );
-      return;
-    }
-
-    productsGrid.innerHTML = filtered.map(product => {
-      const name = escapeHTML(product.name || "Produk tanpa nama");
-      const category = escapeHTML(product.category || "Lainnya");
-      const price = escapeHTML(formatPrice(product.price));
-      const image = safeImageURL(product.image);
-      const waLink = makeWhatsAppLink(product);
-
-      const imageHTML = image
-        ? `<img class="product-image"
-                src="${escapeHTML(image)}"
-                alt="${name}"
-                loading="lazy"
-                onerror="this.outerHTML='<div class=&quot;image-placeholder&quot;>📦</div>'">`
-        : `<div class="image-placeholder">📦</div>`;
-
-      return `
-        <article class="product-card">
-          ${imageHTML}
-          <div class="product-info">
-            <span class="product-category">${category}</span>
-            <h3 class="product-name">${name}</h3>
-            <div class="product-price">${price}</div>
-            <a class="buy-button"
-               href="${waLink}"
-               target="_blank"
-               rel="noopener noreferrer">
-              ☏ Pesan Sekarang
-            </a>
-          </div>
-        </article>
-      `;
-    }).join("");
-  }
+  // ==========================================
+  // WAKTU / TANGGAL FIREBASE
+  // ==========================================
 
   function getTime(value) {
+
     if (value && typeof value.toMillis === "function") {
       return value.toMillis();
     }
@@ -1148,46 +1455,223 @@
       return value.toDate().getTime();
     }
 
-    if (typeof value === "string" || typeof value === "number") {
+    if (
+      typeof value === "string" ||
+      typeof value === "number"
+    ) {
       const result = new Date(value).getTime();
-      return Number.isNaN(result) ? 0 : result;
+
+      return Number.isNaN(result)
+        ? 0
+        : result;
     }
 
     return 0;
   }
 
+
+  // ==========================================
+  // MENAMPILKAN PRODUK
+  // ==========================================
+
+  function renderProducts() {
+
+    const keyword =
+      searchInput.value.trim().toLowerCase();
+
+    const selectedCategory =
+      categoryFilter.value;
+
+    const filtered = allProducts.filter(product => {
+
+      const name =
+        String(product.name || "").toLowerCase();
+
+      const category =
+        String(product.category || "");
+
+      return (
+        name.includes(keyword) &&
+        (
+          !selectedCategory ||
+          category === selectedCategory
+        )
+      );
+    });
+
+
+    productCount.textContent =
+      filtered.length + " produk";
+
+
+    if (filtered.length === 0) {
+
+      showState(
+        productsGrid,
+        "🔎",
+        "Produk tidak ditemukan",
+
+        allProducts.length === 0
+          ? "Belum ada produk yang ditambahkan."
+          : "Coba gunakan kata pencarian atau kategori berbeda."
+      );
+
+      return;
+    }
+
+
+    productsGrid.innerHTML = filtered.map(product => {
+
+      const name = escapeHTML(
+        product.name || "Produk tanpa nama"
+      );
+
+      const category = escapeHTML(
+        product.category || "Lainnya"
+      );
+
+      const price = escapeHTML(
+        formatPrice(product.price)
+      );
+
+      const image = safeImageURL(product.image);
+
+      const waLink = makeWhatsAppLink(product);
+
+
+      const imageHTML = image
+        ? `
+          <img
+            class="product-image"
+            src="${escapeHTML(image)}"
+            alt="${name}"
+            loading="lazy"
+            onerror="this.onerror=null;this.outerHTML='<div class=&quot;image-placeholder&quot;>📦</div>'">
+        `
+        : `
+          <div class="image-placeholder">📦</div>
+        `;
+
+
+      return `
+        <article class="product-card">
+
+          ${imageHTML}
+
+          <div class="product-info">
+
+            <span class="product-category">
+              ${category}
+            </span>
+
+            <h3 class="product-name">
+              ${name}
+            </h3>
+
+            <div class="product-price">
+              ${price}
+            </div>
+
+            <a
+              class="buy-button"
+              href="${escapeHTML(waLink)}"
+              target="_blank"
+              rel="noopener noreferrer">
+
+              ☏ Pesan Sekarang
+
+            </a>
+
+          </div>
+
+        </article>
+      `;
+
+    }).join("");
+  }
+
+
+  // ==========================================
+  // URL HALAMAN DETAIL ARTIKEL
+  // ==========================================
+
+  function getArticleDetailURL(articleId) {
+
+    const url = new URL(
+      "./artikel-detail.html",
+      window.location.href
+    );
+
+    url.searchParams.set("id", articleId);
+
+    return url.href;
+  }
+
+
+  // ==========================================
+  // MENAMPILKAN ARTIKEL TERBARU
+  // ==========================================
+
   function renderArticles(snapshot) {
+
     const articles = snapshot.docs
-      .map(doc => ({ id: doc.id, ...doc.data() }))
+
+      .map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }))
+
       .filter(article =>
         article.published === true ||
         article.status === "published"
       )
+
       .sort((a, b) =>
         getTime(b.publishedAt || b.createdAt) -
         getTime(a.publishedAt || a.createdAt)
       )
+
       .slice(0, 6);
 
+
     if (articles.length === 0) {
+
       showState(
         articlesGrid,
         "📰",
         "Artikel segera hadir",
         "Artikel terbaru Roman Yosi Market akan ditampilkan di bagian ini."
       );
+
       return;
     }
 
+
     articlesGrid.innerHTML = articles.map(article => {
-      const title = escapeHTML(article.title || "Artikel tanpa judul");
-      const excerpt = escapeHTML(
-        article.excerpt || article.description || "Baca informasi selengkapnya."
+
+      const title = escapeHTML(
+        article.title || "Artikel tanpa judul"
       );
-      const category = escapeHTML(article.category || "Informasi");
-      const image = safeImageURL(article.image || article.coverImage);
-      const dateValue = article.publishedAt || article.createdAt;
+
+      const excerpt = escapeHTML(
+        article.excerpt ||
+        article.description ||
+        "Baca informasi selengkapnya."
+      );
+
+      const category = escapeHTML(
+        article.category || "Informasi"
+      );
+
+      const image = safeImageURL(
+        article.image || article.coverImage
+      );
+
+      const dateValue =
+        article.publishedAt || article.createdAt;
+
       const timestamp = getTime(dateValue);
+
 
       const date = timestamp
         ? new Date(timestamp).toLocaleDateString("id-ID", {
@@ -1197,98 +1681,191 @@
           })
         : "";
 
-      const imageHTML = image
-        ? `<img class="article-image"
-                src="${escapeHTML(image)}"
-                alt="${title}"
-                loading="lazy"
-                onerror="this.outerHTML='<div class=&quot;image-placeholder&quot;>📰</div>'">`
-        : `<div class="image-placeholder">📰</div>`;
 
-      const detailURL = "detail-artikel.html?id=" +
-        encodeURIComponent(article.id);
+      const imageHTML = image
+        ? `
+          <img
+            class="article-image"
+            src="${escapeHTML(image)}"
+            alt="${title}"
+            loading="lazy"
+            onerror="this.onerror=null;this.outerHTML='<div class=&quot;image-placeholder&quot;>📰</div>'">
+        `
+        : `
+          <div class="image-placeholder">📰</div>
+        `;
+
+
+      // PENTING:
+      // Tautan diarahkan ke artikel-detail.html
+      // ID dokumen Firestore dikirim melalui parameter ?id=
+
+      const detailURL =
+        getArticleDetailURL(article.id);
+
 
       return `
         <article class="article-card">
+
           ${imageHTML}
+
           <div class="article-body">
-            <span class="article-category">${category}</span>
+
+            <span class="article-category">
+              ${category}
+            </span>
+
             <h3>${title}</h3>
+
             <p>${excerpt}</p>
-            <span class="article-date">${escapeHTML(date)}</span><br>
-            <a class="read-more" href="${detailURL}">
+
+            <span class="article-date">
+              ${escapeHTML(date)}
+            </span>
+
+            <br>
+
+            <a
+              class="read-more"
+              href="${escapeHTML(detailURL)}">
+
               Baca selengkapnya →
+
             </a>
+
           </div>
+
         </article>
       `;
+
     }).join("");
   }
 
-  searchInput.addEventListener("input", renderProducts);
-  categoryFilter.addEventListener("change", renderProducts);
 
-  // INISIALISASI DAN KONEKSI FIREBASE
+  // ==========================================
+  // PENCARIAN DAN FILTER PRODUK
+  // ==========================================
+
+  searchInput.addEventListener(
+    "input",
+    renderProducts
+  );
+
+  categoryFilter.addEventListener(
+    "change",
+    renderProducts
+  );
+
+
+  // ==========================================
+  // INISIALISASI FIREBASE
+  // ==========================================
+
   try {
+
     const app = initializeApp(firebaseConfig);
+
     const db = getFirestore(app);
 
-    // MEMUAT PRODUK
+
+    // ========================================
+    // MEMUAT DATA PRODUK
+    // ========================================
+
     onSnapshot(
+
       collection(db, "products"),
+
       snapshot => {
+
         allProducts = snapshot.docs.map(document => ({
           id: document.id,
           ...document.data()
         }));
 
+
         allProducts.sort((a, b) =>
-          getTime(b.createdAt) - getTime(a.createdAt)
+          getTime(b.createdAt) -
+          getTime(a.createdAt)
         );
+
 
         renderProducts();
       },
+
       error => {
-        console.error("Kesalahan Firestore produk:", error);
-        productCount.textContent = "Gagal memuat";
+
+        console.error(
+          "Kesalahan Firestore produk:",
+          error
+        );
+
+        productCount.textContent =
+          "Gagal memuat";
+
 
         showState(
           productsGrid,
           "⚠️",
           "Produk gagal dimuat",
+
           error.code === "permission-denied"
             ? "Akses baca ditolak. Periksa Firestore Rules untuk koleksi products."
             : "Periksa koneksi internet dan konfigurasi Firebase.",
+
           true
         );
       }
     );
 
-    // MEMUAT ARTIKEL
+
+    // ========================================
+    // MEMUAT DATA ARTIKEL
+    // ========================================
+
     onSnapshot(
+
       collection(db, "articles"),
+
       snapshot => {
+
         renderArticles(snapshot);
       },
+
       error => {
-        console.error("Kesalahan Firestore artikel:", error);
+
+        console.error(
+          "Kesalahan Firestore artikel:",
+          error
+        );
+
 
         showState(
           articlesGrid,
           "⚠️",
           "Artikel belum dapat dimuat",
+
           error.code === "permission-denied"
             ? "Akses baca artikel belum diizinkan di Firestore Rules."
-            : "Artikel akan ditampilkan setelah layanan tersedia.",
+            : "Artikel belum dapat ditampilkan. Periksa koneksi dan konfigurasi Firebase.",
+
           true
         );
       }
     );
 
-  } catch (error) {
-    console.error("Firebase gagal diinisialisasi:", error);
 
-    productCount.textContent = "Gagal memuat";
+  } catch (error) {
+
+    console.error(
+      "Firebase gagal diinisialisasi:",
+      error
+    );
+
+
+    productCount.textContent =
+      "Gagal memuat";
+
 
     showState(
       productsGrid,
@@ -1298,13 +1875,16 @@
       true
     );
 
+
     showState(
       articlesGrid,
       "⚠️",
       "Artikel belum dapat dimuat",
-      "Periksa koneksi layanan dan coba kembali."
+      "Periksa koneksi layanan dan coba kembali.",
+      true
     );
   }
+
 </script>
 
 </body>
