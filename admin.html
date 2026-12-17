@@ -184,6 +184,7 @@ input[type=file] {padding:10px;background:#f8fbff}
 
 <section class="panel">
   <h2 id="formTitle">Tambah Produk</h2>
+
   <form id="productForm">
     <div class="full">
       <label for="name">Nama Produk</label>
@@ -212,6 +213,7 @@ input[type=file] {padding:10px;background:#f8fbff}
       <label for="image">Foto Produk</label>
       <input id="image" type="file" accept="image/jpeg,image/png,image/webp">
       <p class="hint">JPG, PNG, atau WebP. Maksimal 5 MB. Foto lama tetap digunakan saat mengedit jika tidak memilih foto baru.</p>
+
       <div class="preview-wrap" id="previewWrap" hidden>
         <p class="preview-label">Pratinjau foto:</p>
         <img id="imagePreview" alt="Pratinjau foto produk">
@@ -222,20 +224,24 @@ input[type=file] {padding:10px;background:#f8fbff}
       <button class="btn" type="submit" id="saveBtn">Simpan Produk</button>
       <button class="btn btn-secondary" type="button" id="cancelEdit" hidden>Batal Edit</button>
     </div>
+
     <p class="msg full" id="formMsg" role="status" aria-live="polite"></p>
   </form>
 </section>
 
 <section class="panel">
   <h2>Daftar Produk</h2>
+
   <div class="list-tools">
     <input type="search" id="search"
       placeholder="Cari nama atau kategori produk..." aria-label="Cari produk">
     <span class="count" id="count">0 produk</span>
   </div>
+
   <div class="list" id="list" aria-live="polite">
     <p class="empty">Memuat produk...</p>
   </div>
+
   <p class="msg" id="listMsg" role="status" aria-live="polite"></p>
 </section>
 
@@ -273,6 +279,7 @@ input[type=file] {padding:10px;background:#f8fbff}
       <label for="articleImage">Foto Sampul Artikel</label>
       <input id="articleImage" type="file" accept="image/jpeg,image/png,image/webp">
       <p class="hint">JPG, PNG, atau WebP. Maksimal 5 MB. Foto lama tetap digunakan saat mengedit jika tidak memilih foto baru.</p>
+
       <div class="preview-wrap" id="articlePreviewWrap" hidden>
         <p class="preview-label">Pratinjau foto artikel:</p>
         <img id="articleImagePreview" alt="Pratinjau foto artikel">
@@ -296,20 +303,24 @@ input[type=file] {padding:10px;background:#f8fbff}
       <button class="btn" type="submit" id="saveArticleBtn">Simpan Artikel</button>
       <button class="btn btn-secondary" type="button" id="cancelArticleEdit" hidden>Batal Edit</button>
     </div>
+
     <p class="msg full" id="articleMsg" role="status" aria-live="polite"></p>
   </form>
 </section>
 
 <section class="panel">
   <h2>Daftar Artikel</h2>
+
   <div class="list-tools">
     <input type="search" id="articleSearch"
       placeholder="Cari judul atau kategori artikel..." aria-label="Cari artikel">
     <span class="count" id="articleCount">0 artikel</span>
   </div>
+
   <div class="list" id="articleList" aria-live="polite">
     <p class="empty">Memuat artikel...</p>
   </div>
+
   <p class="msg" id="articleListMsg" role="status" aria-live="polite"></p>
 </section>
 
@@ -320,17 +331,28 @@ input[type=file] {padding:10px;background:#f8fbff}
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+
 import {
-  getAuth, onAuthStateChanged, signOut
+  getAuth,
+  onAuthStateChanged,
+  signOut
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
 import {
-  getFirestore, collection, getDocs, addDoc, updateDoc,
-  deleteDoc, deleteField, doc, serverTimestamp
+  getFirestore,
+  collection,
+  getDocs,
+  addDoc,
+  updateDoc,
+  deleteDoc,
+  deleteField,
+  doc,
+  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-/* ==============================
+/* =================================
    KONFIGURASI FIREBASE
-============================== */
+================================= */
 const firebaseConfig = {
   apiKey: "AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
   authDomain: "project-64e53280-0320-4925-817.firebaseapp.com",
@@ -341,17 +363,18 @@ const firebaseConfig = {
   measurementId: "G-RC24S1KB5W"
 };
 
-/* ==============================
+/* =================================
    KONFIGURASI ADMIN
-============================== */
+================================= */
 const ADMIN_UID = "Rbkr4qSTleR5NrSkV6QRSYKkWu13";
 
-/* ==============================
+/* =================================
    KONFIGURASI CLOUDINARY
-   Pastikan preset bertipe Unsigned.
-============================== */
+   Upload preset harus Unsigned.
+================================= */
 const CLOUDINARY_CLOUD_NAME = "nusulrbr";
 const CLOUDINARY_UPLOAD_PRESET = "roman_yosi_products";
+
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 const UPLOAD_TIMEOUT = 60000;
 
@@ -381,9 +404,9 @@ const $ = id => document.getElementById(id);
 
 $("year").textContent = new Date().getFullYear();
 
-/* ==============================
-   STATE
-============================== */
+/* =================================
+   STATE APLIKASI
+================================= */
 let auth = null;
 let db = null;
 let productsRef = null;
@@ -405,17 +428,14 @@ let savingArticle = false;
 let loadingProducts = false;
 let loadingArticles = false;
 
-let reloadProductsRequested = false;
-let reloadArticlesRequested = false;
-
 let signingOut = false;
 let productPreviewUrl = null;
 let articlePreviewUrl = null;
 let authCheckId = 0;
 
-/* ==============================
-   FUNGSI BANTUAN
-============================== */
+/* =================================
+   FUNGSI UMUM
+================================= */
 function isAdmin(user) {
   return Boolean(user && user.uid === ADMIN_UID);
 }
@@ -487,14 +507,20 @@ function getErrorMessage(error) {
     "auth/invalid-api-key":
       "API Key Firebase tidak valid. Periksa konfigurasi Firebase.",
 
-    "auth/api-key-not-valid.-please-pass-a-valid-api-key.":
-      "API Key Firebase tidak valid. Periksa konfigurasi Firebase.",
-
     "auth/invalid-credential":
       "Email atau kata sandi tidak valid.",
 
-    "storage/unauthorized":
-      "Akses penyimpanan tidak diizinkan."
+    "auth/too-many-requests":
+      "Terlalu banyak percobaan. Tunggu beberapa saat lalu coba kembali.",
+
+    "auth/user-disabled":
+      "Akun ini telah dinonaktifkan.",
+
+    "auth/user-not-found":
+      "Akun tidak ditemukan.",
+
+    "auth/wrong-password":
+      "Kata sandi tidak benar."
   };
 
   if (messages[code]) return messages[code];
@@ -518,9 +544,17 @@ function validateImage(file) {
   return "";
 }
 
-/* ==============================
+function formatPrice(price) {
+  const number = Number(price);
+
+  if (!Number.isFinite(number)) return "Rp0";
+
+  return "Rp" + number.toLocaleString("id-ID");
+}
+
+/* =================================
    PREVIEW FOTO PRODUK
-============================== */
+================================= */
 function releaseProductPreview() {
   if (productPreviewUrl) {
     URL.revokeObjectURL(productPreviewUrl);
@@ -545,9 +579,9 @@ function showProductPreview(file) {
   }
 }
 
-/* ==============================
+/* =================================
    PREVIEW FOTO ARTIKEL
-============================== */
+================================= */
 function releaseArticlePreview() {
   if (articlePreviewUrl) {
     URL.revokeObjectURL(articlePreviewUrl);
@@ -572,9 +606,9 @@ function showArticlePreview(file) {
   }
 }
 
-/* ==============================
+/* =================================
    PILIH FOTO PRODUK
-============================== */
+================================= */
 $("image").addEventListener("change", () => {
   const file = $("image").files?.[0];
 
@@ -596,9 +630,9 @@ $("image").addEventListener("change", () => {
   showMessage("formMsg", "Foto produk siap diunggah.", "info");
 });
 
-/* ==============================
+/* =================================
    PILIH FOTO ARTIKEL
-============================== */
+================================= */
 $("articleImage").addEventListener("change", () => {
   const file = $("articleImage").files?.[0];
 
@@ -620,9 +654,9 @@ $("articleImage").addEventListener("change", () => {
   showMessage("articleMsg", "Foto artikel siap diunggah.", "info");
 });
 
-/* ==============================
+/* =================================
    INISIALISASI FIREBASE
-============================== */
+================================= */
 try {
   const app = initializeApp(firebaseConfig);
 
@@ -642,9 +676,9 @@ try {
   );
 }
 
-/* ==============================
-   UNGGAH FOTO CLOUDINARY
-============================== */
+/* =================================
+   UPLOAD FOTO CLOUDINARY
+================================= */
 async function uploadImage(file) {
   const validationError = validateImage(file);
 
@@ -669,81 +703,81 @@ async function uploadImage(file) {
   formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
 
   const controller = new AbortController();
-  const timeoutId = setTimeout(
-    () => controller.abort(),
-    UPLOAD_TIMEOUT
-  );
 
-  let response;
+  const timeoutId = setTimeout(() => {
+    controller.abort();
+  }, UPLOAD_TIMEOUT);
 
   try {
-    response = await fetch(endpoint, {
-      method: "POST",
-      body: formData,
-      signal: controller.signal
-    });
+    let response;
 
-  } catch (error) {
-    console.error("Cloudinary connection error:", error);
+    try {
+      response = await fetch(endpoint, {
+        method: "POST",
+        body: formData,
+        signal: controller.signal
+      });
+    } catch (error) {
+      console.error("Cloudinary network error:", error);
 
-    if (error.name === "AbortError") {
+      if (error.name === "AbortError") {
+        throw new Error(
+          "Unggahan foto melewati batas waktu 60 detik. Periksa koneksi internet lalu coba kembali."
+        );
+      }
+
       throw new Error(
-        "Unggahan foto terlalu lama dan dihentikan. Periksa koneksi internet lalu coba lagi."
+        "Tidak dapat menghubungi Cloudinary. Periksa internet, jaringan, atau pemblokiran browser. Detail: " +
+        (error.message || "Koneksi gagal.")
       );
     }
 
-    throw new Error(
-      "Tidak dapat menghubungi Cloudinary. Periksa koneksi internet, jaringan, atau pemblokiran browser. Detail: " +
-      (error.message || "Koneksi gagal.")
-    );
+    let result;
+
+    try {
+      result = await response.json();
+    } catch (error) {
+      console.error("Cloudinary response parsing error:", error);
+
+      throw new Error(
+        `Respons Cloudinary tidak dapat dibaca. Kode HTTP: ${response.status}.`
+      );
+    }
+
+    if (!response.ok) {
+      console.error("Cloudinary rejected upload:", result);
+
+      const cloudinaryMessage =
+        result?.error?.message ||
+        `Cloudinary menolak unggahan. Kode HTTP: ${response.status}.`;
+
+      throw new Error(cloudinaryMessage);
+    }
+
+    const imageUrl = safeImageUrl(result?.secure_url);
+
+    if (!imageUrl) {
+      throw new Error(
+        "Cloudinary tidak memberikan alamat foto HTTPS yang valid."
+      );
+    }
+
+    if (!requireAdmin()) {
+      throw new Error(
+        "Sesi administrator sudah berakhir. Silakan login kembali."
+      );
+    }
+
+    return imageUrl;
 
   } finally {
     clearTimeout(timeoutId);
   }
-
-  let result;
-
-  try {
-    result = await response.json();
-
-  } catch (error) {
-    console.error("Cloudinary response error:", error);
-
-    throw new Error(
-      `Respons Cloudinary tidak dapat dibaca. Kode HTTP: ${response.status}.`
-    );
-  }
-
-  if (!response.ok) {
-    console.error("Cloudinary upload rejected:", result);
-
-    const cloudinaryMessage =
-      result?.error?.message ||
-      `Cloudinary menolak unggahan. Kode HTTP: ${response.status}.`;
-
-    throw new Error(cloudinaryMessage);
-  }
-
-  const imageUrl = safeImageUrl(result?.secure_url);
-
-  if (!imageUrl) {
-    throw new Error(
-      "Cloudinary tidak memberikan alamat foto HTTPS yang valid."
-    );
-  }
-
-  if (!requireAdmin()) {
-    throw new Error(
-      "Sesi administrator sudah berakhir. Silakan login kembali."
-    );
-  }
-
-  return imageUrl;
 }
 
-/* ==============================
+/* =================================
    AUTENTIKASI DAN PEMERIKSAAN ADMIN
-============================== */
+================================= */
 if (auth && db) {
   onAuthStateChanged(auth, async user => {
     const checkId = ++authCheckId;
@@ -804,6 +838,7 @@ if (auth && db) {
       loadProducts(),
       loadArticles()
     ]);
+
   }, error => {
     console.error("Auth state error:", error);
 
@@ -817,9 +852,9 @@ if (auth && db) {
   });
 }
 
-/* ==============================
+/* =================================
    KELUAR DARI ADMIN
-============================== */
+================================= */
 $("logout").addEventListener("click", async () => {
   if (signingOut || !auth) return;
 
@@ -847,45 +882,43 @@ $("logout").addEventListener("click", async () => {
   }
 });
 
-/* ==============================
+/* =================================
    MEMUAT PRODUK
-============================== */
+================================= */
 async function loadProducts() {
   if (!requireAdmin()) return;
 
-  if (loadingProducts) {
-    reloadProductsRequested = true;
-    return;
-  }
+  const snapshot = awaitLoadProducts();
+
+  return snapshot;
+}
+
+async function awaitLoadProducts() {
+  if (loadingProducts) return;
 
   loadingProducts = true;
 
   try {
-    do {
-      reloadProductsRequested = false;
+    $("list").replaceChildren(
+      makeElement("p", "empty", "Memuat produk...")
+    );
 
-      $("list").replaceChildren(
-        makeElement("p", "empty", "Memuat produk...")
-      );
+    const snapshot = await getDocs(productsRef);
 
-      const snapshot = await getDocs(productsRef);
+    if (!requireAdmin()) return;
 
-      if (!requireAdmin()) return;
+    products = snapshot.docs.map(item => ({
+      id: item.id,
+      ...item.data()
+    }));
 
-      products = snapshot.docs.map(item => ({
-        id: item.id,
-        ...item.data()
-      }));
+    products.sort((a, b) =>
+      (b.createdAt?.toMillis?.() || 0) -
+      (a.createdAt?.toMillis?.() || 0)
+    );
 
-      products.sort((a, b) =>
-        (b.createdAt?.toMillis?.() || 0) -
-        (a.createdAt?.toMillis?.() || 0)
-      );
-
-      renderProducts();
-      showMessage("listMsg", "");
-
-    } while (reloadProductsRequested && requireAdmin());
+    renderProducts();
+    showMessage("listMsg", "");
 
   } catch (error) {
     console.error("Load products:", error);
@@ -901,9 +934,9 @@ async function loadProducts() {
   }
 }
 
-/* ==============================
+/* =================================
    TAMPILKAN DAFTAR PRODUK
-============================== */
+================================= */
 function renderProducts() {
   const keyword = $("search").value.trim().toLowerCase();
 
@@ -971,11 +1004,7 @@ function createProductRow(product) {
   );
 
   description.append(
-    makeElement(
-      "span",
-      "price",
-      "Rp" + Number(product.price || 0).toLocaleString("id-ID")
-    )
+    makeElement("span", "price", formatPrice(product.price))
   );
 
   details.append(description);
@@ -986,11 +1015,7 @@ function createProductRow(product) {
   edit.type = "button";
 
   edit.addEventListener("click", () => {
-    if (
-      !savingProduct &&
-      !savingArticle &&
-      requireAdmin()
-    ) {
+    if (!savingProduct && !savingArticle && requireAdmin()) {
       editProduct(product);
     }
   });
@@ -999,11 +1024,7 @@ function createProductRow(product) {
   del.type = "button";
 
   del.addEventListener("click", async () => {
-    if (
-      savingProduct ||
-      savingArticle ||
-      !requireAdmin()
-    ) return;
+    if (savingProduct || savingArticle || !requireAdmin()) return;
 
     if (!confirm(`Hapus produk "${product.name || "ini"}"?`)) {
       return;
@@ -1020,28 +1041,17 @@ function createProductRow(product) {
         resetProductForm();
       }
 
-      products = products.filter(
-        item => item.id !== product.id
-      );
-
+      products = products.filter(item => item.id !== product.id);
       renderProducts();
 
-      showMessage(
-        "listMsg",
-        "Produk berhasil dihapus.",
-        "ok"
-      );
+      showMessage("listMsg", "Produk berhasil dihapus.", "ok");
 
       await loadProducts();
 
     } catch (error) {
       console.error("Delete product:", error);
 
-      showMessage(
-        "listMsg",
-        getErrorMessage(error),
-        "err"
-      );
+      showMessage("listMsg", getErrorMessage(error), "err");
 
     } finally {
       del.disabled = false;
@@ -1056,9 +1066,9 @@ function createProductRow(product) {
   return row;
 }
 
-/* ==============================
+/* =================================
    EDIT PRODUK
-============================== */
+================================= */
 function editProduct(product) {
   editingId = product.id;
   editingImageUrl = safeImageUrl(product.image);
@@ -1091,9 +1101,9 @@ function editProduct(product) {
   });
 }
 
-/* ==============================
+/* =================================
    RESET FORM PRODUK
-============================== */
+================================= */
 function resetProductForm(clearMessage = true) {
   $("productForm").reset();
 
@@ -1115,14 +1125,12 @@ function resetProductForm(clearMessage = true) {
 }
 
 $("cancelEdit").addEventListener("click", () => {
-  if (!savingProduct) {
-    resetProductForm();
-  }
+  if (!savingProduct) resetProductForm();
 });
 
-/* ==============================
+/* =================================
    SIMPAN PRODUK
-============================== */
+================================= */
 $("productForm").addEventListener("submit", async event => {
   event.preventDefault();
 
@@ -1178,11 +1186,7 @@ $("productForm").addEventListener("submit", async event => {
   }
 
   if (!file && !editingImageUrl) {
-    return showMessage(
-      "formMsg",
-      "Silakan pilih foto produk.",
-      "err"
-    );
+    return showMessage("formMsg", "Silakan pilih foto produk.", "err");
   }
 
   savingProduct = true;
@@ -1229,10 +1233,7 @@ $("productForm").addEventListener("submit", async event => {
     };
 
     if (wasEditing) {
-      await updateDoc(
-        doc(db, "products", targetId),
-        data
-      );
+      await updateDoc(doc(db, "products", targetId), data);
     } else {
       await addDoc(productsRef, {
         ...data,
@@ -1255,11 +1256,7 @@ $("productForm").addEventListener("submit", async event => {
   } catch (error) {
     console.error("Save product:", error);
 
-    showMessage(
-      "formMsg",
-      getErrorMessage(error),
-      "err"
-    );
+    showMessage("formMsg", getErrorMessage(error), "err");
 
   } finally {
     savingProduct = false;
@@ -1274,45 +1271,36 @@ $("productForm").addEventListener("submit", async event => {
 
 $("search").addEventListener("input", renderProducts);
 
-/* ==============================
+/* =================================
    MEMUAT ARTIKEL
-============================== */
+================================= */
 async function loadArticles() {
   if (!requireAdmin()) return;
-
-  if (loadingArticles) {
-    reloadArticlesRequested = true;
-    return;
-  }
+  if (loadingArticles) return;
 
   loadingArticles = true;
 
   try {
-    do {
-      reloadArticlesRequested = false;
+    $("articleList").replaceChildren(
+      makeElement("p", "empty", "Memuat artikel...")
+    );
 
-      $("articleList").replaceChildren(
-        makeElement("p", "empty", "Memuat artikel...")
-      );
+    const snapshot = await getDocs(articlesRef);
 
-      const snapshot = await getDocs(articlesRef);
+    if (!requireAdmin()) return;
 
-      if (!requireAdmin()) return;
+    articles = snapshot.docs.map(item => ({
+      id: item.id,
+      ...item.data()
+    }));
 
-      articles = snapshot.docs.map(item => ({
-        id: item.id,
-        ...item.data()
-      }));
+    articles.sort((a, b) =>
+      (b.createdAt?.toMillis?.() || 0) -
+      (a.createdAt?.toMillis?.() || 0)
+    );
 
-      articles.sort((a, b) =>
-        (b.createdAt?.toMillis?.() || 0) -
-        (a.createdAt?.toMillis?.() || 0)
-      );
-
-      renderArticles();
-      showMessage("articleListMsg", "");
-
-    } while (reloadArticlesRequested && requireAdmin());
+    renderArticles();
+    showMessage("articleListMsg", "");
 
   } catch (error) {
     console.error("Load articles:", error);
@@ -1321,20 +1309,16 @@ async function loadArticles() {
       makeElement("p", "empty", "Artikel gagal dimuat.")
     );
 
-    showMessage(
-      "articleListMsg",
-      getErrorMessage(error),
-      "err"
-    );
+    showMessage("articleListMsg", getErrorMessage(error), "err");
 
   } finally {
     loadingArticles = false;
   }
 }
 
-/* ==============================
+/* =================================
    STATUS ARTIKEL
-============================== */
+================================= */
 function isPublished(article) {
   return (
     article.published === true ||
@@ -1342,12 +1326,11 @@ function isPublished(article) {
   );
 }
 
-/* ==============================
+/* =================================
    TAMPILKAN DAFTAR ARTIKEL
-============================== */
+================================= */
 function renderArticles() {
-  const keyword =
-    $("articleSearch").value.trim().toLowerCase();
+  const keyword = $("articleSearch").value.trim().toLowerCase();
 
   const filtered = articles.filter(item =>
     String(item.title || "").toLowerCase().includes(keyword) ||
@@ -1386,9 +1369,7 @@ function createArticleRow(article) {
   image.alt = "Sampul " + (article.title || "artikel");
   image.loading = "lazy";
 
-  const url = safeImageUrl(
-    article.image || article.coverImage
-  );
+  const url = safeImageUrl(article.image || article.coverImage);
 
   if (url) {
     image.src = url;
@@ -1430,11 +1411,7 @@ function createArticleRow(article) {
   edit.type = "button";
 
   edit.addEventListener("click", () => {
-    if (
-      !savingProduct &&
-      !savingArticle &&
-      requireAdmin()
-    ) {
+    if (!savingProduct && !savingArticle && requireAdmin()) {
       editArticle(article);
     }
   });
@@ -1443,11 +1420,7 @@ function createArticleRow(article) {
   del.type = "button";
 
   del.addEventListener("click", async () => {
-    if (
-      savingProduct ||
-      savingArticle ||
-      !requireAdmin()
-    ) return;
+    if (savingProduct || savingArticle || !requireAdmin()) return;
 
     if (!confirm(`Hapus artikel "${article.title || "ini"}"?`)) {
       return;
@@ -1464,28 +1437,17 @@ function createArticleRow(article) {
         resetArticleForm();
       }
 
-      articles = articles.filter(
-        item => item.id !== article.id
-      );
-
+      articles = articles.filter(item => item.id !== article.id);
       renderArticles();
 
-      showMessage(
-        "articleListMsg",
-        "Artikel berhasil dihapus.",
-        "ok"
-      );
+      showMessage("articleListMsg", "Artikel berhasil dihapus.", "ok");
 
       await loadArticles();
 
     } catch (error) {
       console.error("Delete article:", error);
 
-      showMessage(
-        "articleListMsg",
-        getErrorMessage(error),
-        "err"
-      );
+      showMessage("articleListMsg", getErrorMessage(error), "err");
 
     } finally {
       del.disabled = false;
@@ -1500,9 +1462,9 @@ function createArticleRow(article) {
   return row;
 }
 
-/* ==============================
+/* =================================
    EDIT ARTIKEL
-============================== */
+================================= */
 function editArticle(article) {
   editingArticleId = article.id;
 
@@ -1522,8 +1484,7 @@ function editArticle(article) {
 
   $("articleContent").value = article.content || "";
 
-  $("articlePublished").value =
-    String(isPublished(article));
+  $("articlePublished").value = String(isPublished(article));
 
   $("articleImage").value = "";
 
@@ -1545,9 +1506,9 @@ function editArticle(article) {
   });
 }
 
-/* ==============================
+/* =================================
    RESET FORM ARTIKEL
-============================== */
+================================= */
 function resetArticleForm(clearMessage = true) {
   $("articleForm").reset();
 
@@ -1569,14 +1530,12 @@ function resetArticleForm(clearMessage = true) {
 }
 
 $("cancelArticleEdit").addEventListener("click", () => {
-  if (!savingArticle) {
-    resetArticleForm();
-  }
+  if (!savingArticle) resetArticleForm();
 });
 
-/* ==============================
+/* =================================
    SIMPAN ARTIKEL
-============================== */
+================================= */
 $("articleForm").addEventListener("submit", async event => {
   event.preventDefault();
 
@@ -1596,11 +1555,8 @@ $("articleForm").addEventListener("submit", async event => {
   const excerpt = $("articleExcerpt").value.trim();
   const content = $("articleContent").value.trim();
 
-  const published =
-    $("articlePublished").value === "true";
-
-  const file =
-    $("articleImage").files?.[0] || null;
+  const published = $("articlePublished").value === "true";
+  const file = $("articleImage").files?.[0] || null;
 
   if (!title || title.length > 160) {
     return showMessage(
@@ -1702,18 +1658,10 @@ $("articleForm").addEventListener("submit", async event => {
       updatedAt: serverTimestamp()
     };
 
-    /*
-      Jika artikel baru diterbitkan, buat publishedAt.
-      Jika artikel sudah terbit dan diedit, tanggal lama dipertahankan.
-    */
     if (published && !previouslyPublished) {
       articleData.publishedAt = serverTimestamp();
     }
 
-    /*
-      Jika artikel yang sudah ada diubah menjadi draf,
-      hapus tanggal publikasinya.
-    */
     if (!published && wasEditing) {
       articleData.publishedAt = deleteField();
     }
@@ -1760,11 +1708,7 @@ $("articleForm").addEventListener("submit", async event => {
   } catch (error) {
     console.error("Save article:", error);
 
-    showMessage(
-      "articleMsg",
-      getErrorMessage(error),
-      "err"
-    );
+    showMessage("articleMsg", getErrorMessage(error), "err");
 
   } finally {
     savingArticle = false;
@@ -1773,25 +1717,17 @@ $("articleForm").addEventListener("submit", async event => {
     $("cancelArticleEdit").disabled = false;
 
     $("saveArticleBtn").textContent =
-      editingArticleId
-        ? "Simpan Perubahan"
-        : "Simpan Artikel";
+      editingArticleId ? "Simpan Perubahan" : "Simpan Artikel";
   }
 });
 
-$("articleSearch").addEventListener(
-  "input",
-  renderArticles
-);
+$("articleSearch").addEventListener("input", renderArticles);
 
-/* ==============================
-   MENANGKAP ERROR JAVASCRIPT
-============================== */
+/* =================================
+   PENANGANAN ERROR JAVASCRIPT
+================================= */
 window.addEventListener("unhandledrejection", event => {
-  console.error(
-    "Unhandled promise rejection:",
-    event.reason
-  );
+  console.error("Unhandled promise rejection:", event.reason);
 });
 
 window.addEventListener("error", event => {
@@ -1803,5 +1739,6 @@ window.addEventListener("error", event => {
   );
 });
 </script>
+
 </body>
 </html>
