@@ -1,403 +1,856 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Roman Yosi Market Indonesia</title>
-<meta name="description" content="Roman Yosi Market Indonesia: marketplace untuk jual beli elektronik, fashion, musik, dan produk digital.">
-<meta name="theme-color" content="#0057b8">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0757b8">
+  <meta name="description" content="Roman Yosi Market — Temukan berbagai produk elektronik, fashion, musik, dan produk lainnya.">
+  <meta name="robots" content="index,follow">
 
-<style>
-:root{
-  --blue:#0057b8;
-  --blue-dark:#003f87;
-  --sky:#e6f1fd;
-  --ink:#14213d;
-  --muted:#5b6b82;
-  --line:#dbe3ee;
-  --bg:#f4f7fb;
-  --card:#ffffff;
-  --price:#d62828;
-  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.5}
-a{color:inherit}
-:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+  <title>Roman Yosi Market | Belanja Mudah</title>
 
-/* HEADER */
-header{
-  position:sticky;top:0;z-index:50;
-  background:var(--blue);color:#fff;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:12px 20px;
-}
-.logo{font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.3px}
-.menu{display:flex;align-items:center;gap:4px}
-.menu a{
-  color:#fff;text-decoration:none;font-weight:700;font-size:15px;
-  padding:8px 12px;border-radius:8px;
-}
-.menu a:hover{background:rgba(255,255,255,.16)}
-.menu a[hidden]{display:none}
-.menu .pill{background:#fff;color:var(--blue)}
-.menu .pill:hover{background:var(--sky)}
-.burger{
-  display:none;background:none;border:0;color:#fff;cursor:pointer;
-  width:44px;height:44px;border-radius:8px;
-}
-.burger svg{display:block;margin:auto}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-/* HERO */
-.hero{
-  background:var(--blue);color:#fff;
-  padding:56px 20px 72px;
-}
-.hero-inner{max-width:1000px;margin:auto}
-.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.15;font-weight:800;letter-spacing:-1px;max-width:16ch}
-.hero p{margin-top:14px;font-size:18px;max-width:46ch;color:#d6e6fb}
-.search{
-  margin-top:28px;display:flex;max-width:560px;
-  background:#fff;border-radius:12px;overflow:hidden;
-  box-shadow:0 8px 24px rgba(0,30,80,.25);
-}
-.search input{
-  flex:1;min-width:0;border:0;padding:15px 16px;font:inherit;font-size:16px;color:var(--ink);
-}
-.search input:focus{outline:none}
-.search:focus-within{outline:3px solid #ffb703}
-.search button{
-  border:0;background:#ffb703;color:#14213d;font:inherit;font-weight:800;
-  padding:0 22px;cursor:pointer;
-}
-.search button:hover{background:#ffc83d}
+  <style>
+    :root {
+      --primary: #0757b8;
+      --primary-dark: #06458f;
+      --bg: #f5f7fb;
+      --text: #172033;
+      --muted: #718096;
+      --border: #e7ebf2;
+      --white: #ffffff;
+      --radius: 18px;
+    }
 
-/* SECTIONS */
-.section{padding:48px 20px;max-width:1000px;margin:auto}
-.section h2{font-size:26px;font-weight:800;letter-spacing:-.4px}
-.sub{color:var(--muted);margin-top:4px}
+    * {
+      box-sizing: border-box;
+    }
 
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.chip{
-  border:1.5px solid var(--line);background:#fff;color:var(--ink);
-  font:inherit;font-weight:700;font-size:14px;
-  padding:8px 16px;border-radius:999px;cursor:pointer;
-}
-.chip:hover{border-color:var(--blue)}
-.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+    html {
+      scroll-behavior: smooth;
+    }
 
-.status{margin-top:14px;color:var(--muted);font-size:14px;min-height:21px}
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
 
-/* PRODUCTS */
-.products{
-  display:grid;gap:18px;margin-top:12px;
-  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
-}
-.card{
-  background:var(--card);border:1px solid var(--line);border-radius:12px;
-  overflow:hidden;display:flex;flex-direction:column;
-}
-.thumb{aspect-ratio:4/3;background:var(--sky);overflow:hidden}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
-.body h3{font-size:16px;font-weight:700;line-height:1.3}
-.cat{font-size:13px;color:var(--muted)}
-.price{color:var(--price);font-weight:800;font-size:18px;margin-top:auto;padding-top:6px}
-.buy{
-  display:block;text-align:center;margin-top:8px;
-  padding:11px;background:var(--blue);color:#fff;text-decoration:none;
-  border-radius:8px;font-weight:700;
-}
-.buy:hover{background:var(--blue-dark)}
+    button, input, select {
+      font: inherit;
+    }
 
-/* Skeleton & empty state */
-.skel .thumb{animation:pulse 1.2s ease-in-out infinite}
-.skel .line{height:14px;border-radius:6px;background:var(--sky);animation:pulse 1.2s ease-in-out infinite}
-.skel .line.short{width:50%}
-@keyframes pulse{50%{opacity:.45}}
-.empty{
-  grid-column:1/-1;text-align:center;padding:40px 16px;
-  background:#fff;border:1px dashed var(--line);border-radius:12px;color:var(--muted);
-}
-.empty strong{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-/* FOOTER */
-footer{background:var(--ink);color:#c9d4e6;padding:28px 20px;text-align:center;font-size:14px}
-footer a{color:#fff;font-weight:700}
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: auto;
+    }
 
-/* MOBILE */
-@media (max-width:720px){
-  .burger{display:block}
-  .menu{
-    display:none;position:absolute;top:100%;left:0;right:0;
-    flex-direction:column;align-items:stretch;gap:0;
-    background:var(--blue-dark);padding:8px 12px 14px;
-  }
-  .menu.open{display:flex}
-  .menu a{padding:12px}
-  .hero{padding:40px 20px 56px}
-  .search button{padding:0 16px}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .skel .thumb,.skel .line{animation:none}
-}
-</style>
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      color: white;
+      background: linear-gradient(135deg, #0875e8, #06458f);
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .admin-link {
+      padding: 10px 15px;
+      color: white;
+      background: var(--primary);
+      border-radius: 10px;
+    }
+
+    .hero {
+      margin-top: 26px;
+      padding: 45px;
+      min-height: 245px;
+      border-radius: 24px;
+      color: white;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(255,255,255,.18), transparent 28%),
+        linear-gradient(120deg, #06458f, #0875e8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 600px;
+    }
+
+    .hero-label {
+      display: inline-block;
+      padding: 7px 12px;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .hero h1 {
+      margin: 17px 0 10px;
+      font-size: clamp(27px, 5vw, 43px);
+      line-height: 1.2;
+    }
+
+    .hero p {
+      max-width: 490px;
+      margin: 0;
+      color: rgba(255,255,255,.85);
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .hero-icon {
+      font-size: 100px;
+      opacity: .9;
+      padding-right: 25px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 15px;
+      margin: 38px 0 18px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 23px;
+    }
+
+    .section-heading p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .product-count {
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .search-box,
+    .category-select {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: white;
+      padding: 0 15px;
+      outline: none;
+      color: var(--text);
+    }
+
+    .search-box:focus,
+    .category-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(7,87,184,.09);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      padding-bottom: 45px;
+    }
+
+    .product-card {
+      min-width: 0;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(20,40,80,.08);
+    }
+
+    .product-image {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      background: #edf1f7;
+    }
+
+    .image-placeholder {
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      background: #edf1f7;
+      color: #9aa8bb;
+      font-size: 42px;
+    }
+
+    .product-info {
+      padding: 15px;
+    }
+
+    .product-category {
+      display: inline-block;
+      color: var(--primary);
+      background: #edf5ff;
+      padding: 5px 9px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .product-name {
+      margin: 11px 0 8px;
+      font-size: 14px;
+      line-height: 1.5;
+      font-weight: 700;
+      min-height: 42px;
+      overflow-wrap: anywhere;
+    }
+
+    .product-price {
+      color: var(--primary);
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .buy-button {
+      display: flex;
+      width: 100%;
+      min-height: 42px;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      background: #0aaf65;
+      color: white;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      transition: background .2s;
+    }
+
+    .buy-button:hover {
+      background: #078b50;
+    }
+
+    .state-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 55px 20px;
+      border-radius: var(--radius);
+      background: white;
+      border: 1px solid var(--border);
+    }
+
+    .state-icon {
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .state-box h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .state-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .retry-button {
+      margin-top: 16px;
+      padding: 10px 18px;
+      color: white;
+      background: var(--primary);
+      border: 0;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin: 10px 0 45px;
+    }
+
+    .feature {
+      padding: 20px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+    }
+
+    .feature-icon {
+      font-size: 25px;
+    }
+
+    .feature h3 {
+      margin: 10px 0 5px;
+      font-size: 14px;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    footer {
+      background: #101d32;
+      color: white;
+      padding: 30px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-content p {
+      margin: 5px 0 0;
+      color: #aab6c8;
+      font-size: 11px;
+    }
+
+    .footer-contact {
+      color: #b8d9ff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .floating-wa {
+      position: fixed;
+      z-index: 30;
+      right: 20px;
+      bottom: 20px;
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #0aaf65;
+      color: white;
+      font-size: 27px;
+      box-shadow: 0 5px 20px rgba(0,0,0,.2);
+    }
+
+    @media (max-width: 900px) {
+      .products-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .container {
+        width: min(100% - 24px, 1120px);
+      }
+
+      .navbar {
+        min-height: 64px;
+      }
+
+      .brand {
+        font-size: 15px;
+      }
+
+      .brand-logo {
+        width: 38px;
+        height: 38px;
+      }
+
+      .nav-links {
+        gap: 10px;
+        font-size: 11px;
+      }
+
+      .nav-links a:first-child {
+        display: none;
+      }
+
+      .admin-link {
+        padding: 9px 11px;
+      }
+
+      .hero {
+        min-height: 220px;
+        padding: 27px 22px;
+        border-radius: 18px;
+      }
+
+      .hero-icon {
+        font-size: 55px;
+        padding: 0;
+      }
+
+      .hero p {
+        font-size: 12px;
+      }
+
+      .section-heading h2 {
+        font-size: 19px;
+      }
+
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+      }
+
+      .product-info {
+        padding: 11px;
+      }
+
+      .product-name {
+        font-size: 12px;
+        min-height: 38px;
+      }
+
+      .product-price {
+        font-size: 14px;
+      }
+
+      .buy-button {
+        min-height: 39px;
+        font-size: 11px;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-content {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
 <header>
-  <a class="logo" href="#home">RomanYosi Market</a>
-  <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-  </button>
-  <nav class="menu" id="menu" aria-label="Menu utama">
-    <a href="#home">Beranda</a>
-    <a href="#kategori">Kategori</a>
-    <a href="#toko">Produk</a>
-    <a href="login.html" id="loginLink" class="pill">Masuk</a>
-    <a href="admin.html" id="adminLink" class="pill" hidden>Admin</a>
-    <a href="https://instagram.com/kromantv1" target="_blank" rel="noopener noreferrer">Kontak</a>
-  </nav>
+  <div class="container navbar">
+    <a class="brand" href="./">
+      <span class="brand-logo">RY</span>
+      <span>
+        ROMAN YOSI MARKET
+        <small>OFFICIAL STORE</small>
+      </span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#beranda">Beranda</a>
+      <a href="#produk">Produk</a>
+      <a class="admin-link" href="login.html">Admin</a>
+    </nav>
+  </div>
 </header>
 
-<section id="home" class="hero">
-  <div class="hero-inner">
-    <h1>Jual beli produk, langsung dari Indonesia.</h1>
-    <p>Cari elektronik, fashion, musik, dan produk digital dari penjual lokal.</p>
-    <form class="search" id="searchForm" role="search">
-      <input type="search" id="searchInput" placeholder="Cari nama produk" aria-label="Cari produk" autocomplete="off">
-      <button type="submit">Cari</button>
-    </form>
-  </div>
-</section>
+<main class="container">
 
-<section id="kategori" class="section" style="padding-bottom:0">
-  <h2>Kategori</h2>
-  <p class="sub">Pilih kategori untuk menyaring produk.</p>
-  <div class="chips" id="chips" role="group" aria-label="Filter kategori"></div>
-</section>
+  <section class="hero" id="beranda">
+    <div class="hero-content">
+      <span class="hero-label">SELAMAT DATANG</span>
+      <h1>Belanja Mudah di Roman Yosi Market</h1>
+      <p>
+        Temukan berbagai pilihan produk elektronik, fashion, musik,
+        dan kebutuhan lainnya. Pilih produk dan pesan langsung melalui WhatsApp.
+      </p>
+    </div>
+    <div class="hero-icon" aria-hidden="true">🛍️</div>
+  </section>
 
-<section id="toko" class="section">
-  <h2>Produk terbaru</h2>
-  <p class="status" id="status" role="status" aria-live="polite"></p>
-  <div class="products" id="productList"></div>
-</section>
+  <section id="produk">
+    <div class="section-heading">
+      <div>
+        <h2>Produk Pilihan</h2>
+        <p>Temukan produk yang sedang Anda cari.</p>
+      </div>
+      <span class="product-count" id="productCount">Memuat produk...</span>
+    </div>
+
+    <div class="toolbar">
+      <input
+        class="search-box"
+        id="searchInput"
+        type="search"
+        placeholder="Cari nama produk..."
+        aria-label="Cari produk"
+      >
+
+      <select
+        class="category-select"
+        id="categoryFilter"
+        aria-label="Filter kategori"
+      >
+        <option value="">Semua Kategori</option>
+        <option value="Elektronik">Elektronik</option>
+        <option value="Fashion">Fashion</option>
+        <option value="Musik">Musik</option>
+        <option value="Digital Product">Digital Product</option>
+        <option value="Lainnya">Lainnya</option>
+      </select>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+      <div class="state-box">
+        <div class="state-icon">⏳</div>
+        <h3>Memuat produk</h3>
+        <p>Mohon tunggu sebentar...</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature">
+      <div class="feature-icon">🛒</div>
+      <h3>Pilihan Produk</h3>
+      <p>Berbagai kategori produk tersedia dalam satu tempat.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">💬</div>
+      <h3>Pemesanan WhatsApp</h3>
+      <p>Hubungi penjual secara langsung untuk melakukan pemesanan.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">📱</div>
+      <h3>Ramah Perangkat</h3>
+      <p>Tampilan dirancang agar nyaman digunakan melalui HP maupun komputer.</p>
+    </div>
+  </section>
+
+</main>
 
 <footer>
-  <p>&copy; <span id="year"></span> Roman Yosi Market Indonesia. Hubungi kami di
-    <a href="https://instagram.com/kromantv1" target="_blank" rel="noopener noreferrer">Instagram @kromantv1</a>.</p>
+  <div class="container footer-content">
+    <div>
+      <strong>ROMAN YOSI MARKET</strong>
+      <p>© <span id="currentYear"></span> Roman Yosi Market. Hak cipta dilindungi.</p>
+    </div>
+    <a class="footer-contact"
+       href="https://wa.me/6287770244884"
+       target="_blank"
+       rel="noopener">
+      Hubungi melalui WhatsApp
+    </a>
+  </div>
 </footer>
 
+<a
+  class="floating-wa"
+  href="https://wa.me/6287770244884"
+  target="_blank"
+  rel="noopener"
+  aria-label="Hubungi Roman Yosi Market melalui WhatsApp"
+  title="Hubungi WhatsApp"
+>☏</a>
+
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+  import {
+    getFirestore,
+    collection,
+    onSnapshot
+  } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-/* ========== PENGATURAN ========== */
-// Ganti dengan nomor WhatsApp penjual (format internasional, tanpa + atau 0 di depan)
-const WA_NUMBER = "62XXXXXXXXXXX";
-const DEFAULT_CATEGORIES = ["Elektronik", "Fashion", "Musik", "Digital Product"];
-const PLACEHOLDER_IMG =
-  "data:image/svg+xml;utf8," + encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="#e6f1fd"/>' +
-    '<text x="200" y="158" font-family="Arial" font-size="18" fill="#5b6b82" text-anchor="middle">Tanpa gambar</text></svg>'
-  );
+  // KONFIGURASI FIREBASE ROMAN YOSI MARKET
+  const firebaseConfig = {
+    apiKey: "AIzaSyDRfPta0F2jt8YZ5R0Z0uMel_CfJcDh8vFQ",
+    authDomain: "project-64e53280-0320-4925-817.firebaseapp.com",
+    projectId: "project-64e53280-0320-4925-817",
+    storageBucket: "project-64e53280-0320-4925-817.firebasestorage.app",
+    messagingSenderId: "96614795621",
+    appId: "1:96614795621:web:6a9ef68200dfb1ee75798c",
+    measurementId: "G-RC24S1KB5W"
+  };
 
-const firebaseConfig = {
-  apiKey: "AIzaSyCBTjk3eRMO356ADYTX3sbpY4xDSjJzqK0",
-  authDomain: "musicos-studio.firebaseapp.com",
-  projectId: "musicos-studio",
-  storageBucket: "musicos-studio.appspot.com",
-  messagingSenderId: "1025793334771",
-  appId: "1:1025793334771:web:b1be41ed205ee0aec80686"
-};
+  // NOMOR WHATSAPP TOKO
+  const WA_NUMBER = "6287770244884";
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const auth = getAuth(app);
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
 
-/* ========== ELEMEN ========== */
-const $ = (id) => document.getElementById(id);
-const productList = $("productList");
-const statusEl = $("status");
-const chipsEl = $("chips");
-const searchInput = $("searchInput");
+  const productsGrid = document.getElementById("productsGrid");
+  const searchInput = document.getElementById("searchInput");
+  const categoryFilter = document.getElementById("categoryFilter");
+  const productCount = document.getElementById("productCount");
 
-let products = [];
-let activeCategory = "Semua";
-let query = "";
+  let allProducts = [];
 
-/* ========== MENU MOBILE ========== */
-const burger = $("burger");
-const menu = $("menu");
-burger.addEventListener("click", () => {
-  const open = menu.classList.toggle("open");
-  burger.setAttribute("aria-expanded", String(open));
-});
-menu.addEventListener("click", (e) => {
-  if (e.target.closest("a")) {
-    menu.classList.remove("open");
-    burger.setAttribute("aria-expanded", "false");
-  }
-});
-$("year").textContent = new Date().getFullYear();
+  document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
 
-/* ========== STATUS LOGIN: tampilkan link Admin hanya jika sudah masuk ========== */
-onAuthStateChanged(auth, (user) => {
-  $("adminLink").hidden = !user;
-  $("loginLink").hidden = !!user;
-});
-
-/* ========== UTIL ========== */
-const rupiah = (n) => {
-  const num = Number(n);
-  return Number.isFinite(num) ? "Rp" + num.toLocaleString("id-ID") : "Harga belum tersedia";
-};
-
-// Hanya izinkan gambar http(s) agar tidak ada skema berbahaya (javascript:, dll.)
-const safeImg = (url) => {
-  try {
-    const u = new URL(url);
-    return u.protocol === "https:" || u.protocol === "http:" ? u.href : PLACEHOLDER_IMG;
-  } catch {
-    return PLACEHOLDER_IMG;
-  }
-};
-
-function el(tag, props = {}, ...children) {
-  const node = document.createElement(tag);
-  Object.assign(node, props);
-  node.append(...children);
-  return node;
-}
-
-/* ========== TAMPILAN ========== */
-function showSkeleton() {
-  productList.replaceChildren();
-  for (let i = 0; i < 4; i++) {
-    productList.append(
-      el("div", { className: "card skel", ariaHidden: "true" },
-        el("div", { className: "thumb" }),
-        el("div", { className: "body" },
-          el("div", { className: "line" }),
-          el("div", { className: "line short" })
-        )
-      )
+  function formatPrice(value) {
+    const number = Number(
+      String(value ?? "").replace(/[^\d]/g, "")
     );
-  }
-}
 
-function buildCard(p) {
-  const img = el("img", {
-    src: safeImg(p.image),
-    alt: p.name || "Produk",
-    loading: "lazy",
-    decoding: "async"
-  });
-  img.addEventListener("error", () => { img.src = PLACEHOLDER_IMG; }, { once: true });
+    if (!Number.isFinite(number)) {
+      return "Hubungi penjual";
+    }
 
-  const waText = `Halo, saya mau beli ${p.name || "produk ini"} (${rupiah(p.price)}).`;
-  const buy = el("a", {
-    className: "buy",
-    href: `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waText)}`,
-    target: "_blank",
-    rel: "noopener noreferrer"
-  }, "Beli lewat WhatsApp");
-
-  return el("article", { className: "card" },
-    el("div", { className: "thumb" }, img),
-    el("div", { className: "body" },
-      el("h3", {}, p.name || "Tanpa nama"),
-      el("p", { className: "cat" }, p.category || "Lainnya"),
-      el("p", { className: "price" }, rupiah(p.price)),
-      buy
-    )
-  );
-}
-
-function render() {
-  const q = query.trim().toLowerCase();
-  const list = products.filter((p) =>
-    (activeCategory === "Semua" || p.category === activeCategory) &&
-    (!q || String(p.name || "").toLowerCase().includes(q))
-  );
-
-  productList.replaceChildren();
-
-  if (list.length === 0) {
-    productList.append(
-      el("div", { className: "empty" },
-        el("strong", {}, products.length ? "Produk tidak ditemukan" : "Belum ada produk"),
-        products.length
-          ? "Coba kata kunci lain atau pilih kategori Semua."
-          : "Produk baru akan muncul di sini setelah penjual menambahkannya."
-      )
-    );
-    statusEl.textContent = "";
-    return;
+    return "Rp" + number.toLocaleString("id-ID");
   }
 
-  list.forEach((p) => productList.append(buildCard(p)));
-  statusEl.textContent = `${list.length} produk ditampilkan`;
-}
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
+  }
 
-function renderChips() {
-  const fromData = products.map((p) => p.category).filter(Boolean);
-  const cats = ["Semua", ...new Set([...DEFAULT_CATEGORIES, ...fromData])];
+  function makeWhatsAppLink(product) {
+    const message =
+      "Halo Roman Yosi Market, saya ingin memesan produk berikut:\n\n" +
+      "Nama produk: " + (product.name || "-") + "\n" +
+      "Kategori: " + (product.category || "-") + "\n" +
+      "Harga: " + formatPrice(product.price) + "\n\n" +
+      "Mohon informasi lebih lanjut. Terima kasih.";
 
-  chipsEl.replaceChildren();
-  cats.forEach((c) => {
-    const b = el("button", { type: "button", className: "chip" }, c);
-    b.setAttribute("aria-pressed", String(c === activeCategory));
-    b.addEventListener("click", () => {
-      activeCategory = c;
-      chipsEl.querySelectorAll(".chip").forEach((x) =>
-        x.setAttribute("aria-pressed", String(x.textContent === c))
-      );
-      render();
+    return "https://wa.me/" + WA_NUMBER +
+      "?text=" + encodeURIComponent(message);
+  }
+
+  function showState(icon, title, message, retry = false) {
+    productsGrid.innerHTML = `
+      <div class="state-box">
+        <div class="state-icon">${icon}</div>
+        <h3>${escapeHTML(title)}</h3>
+        <p>${escapeHTML(message)}</p>
+        ${retry ? '<button class="retry-button" id="retryButton">Muat Ulang</button>' : ""}
+      </div>
+    `;
+
+    if (retry) {
+      document.getElementById("retryButton")
+        ?.addEventListener("click", () => location.reload());
+    }
+  }
+
+  function renderProducts() {
+    const keyword = searchInput.value.trim().toLowerCase();
+    const selectedCategory = categoryFilter.value;
+
+    const filtered = allProducts.filter(product => {
+      const name = String(product.name || "").toLowerCase();
+      const category = String(product.category || "");
+
+      const matchesName = name.includes(keyword);
+      const matchesCategory =
+        !selectedCategory || category === selectedCategory;
+
+      return matchesName && matchesCategory;
     });
-    chipsEl.append(b);
-  });
-}
 
-/* ========== PENCARIAN ========== */
-searchInput.addEventListener("input", (e) => { query = e.target.value; render(); });
-$("searchForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  query = searchInput.value;
-  render();
-  $("toko").scrollIntoView();
-});
+    productCount.textContent =
+      filtered.length + " produk";
 
-/* ========== MUAT DATA ========== */
-async function load() {
-  showSkeleton();
-  renderChips();
-  try {
-    const snap = await getDocs(collection(db, "products"));
-    products = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-    renderChips();
-    render();
-  } catch (err) {
-    console.error(err);
-    productList.replaceChildren(
-      el("div", { className: "empty" },
-        el("strong", {}, "Produk gagal dimuat"),
-        "Periksa koneksi internet lalu muat ulang halaman."
-      )
-    );
-    statusEl.textContent = "";
+    if (filtered.length === 0) {
+      showState(
+        "🔎",
+        "Produk tidak ditemukan",
+        allProducts.length === 0
+          ? "Belum ada produk yang ditambahkan oleh administrator."
+          : "Coba gunakan kata pencarian atau kategori yang berbeda."
+      );
+      return;
+    }
+
+    productsGrid.innerHTML = filtered.map(product => {
+      const name = escapeHTML(product.name || "Produk tanpa nama");
+      const category = escapeHTML(product.category || "Lainnya");
+      const price = escapeHTML(formatPrice(product.price));
+      const image = typeof product.image === "string"
+        ? product.image.trim()
+        : "";
+
+      const imageHTML = image
+        ? `<img
+             class="product-image"
+             src="${escapeHTML(image)}"
+             alt="${name}"
+             loading="lazy"
+             onerror="this.outerHTML='<div class=&quot;image-placeholder&quot;>📦</div>'"
+           >`
+        : `<div class="image-placeholder">📦</div>`;
+
+      const waLink = makeWhatsAppLink(product);
+
+      return `
+        <article class="product-card">
+          ${imageHTML}
+          <div class="product-info">
+            <span class="product-category">${category}</span>
+            <h3 class="product-name">${name}</h3>
+            <div class="product-price">${price}</div>
+            <a
+              class="buy-button"
+              href="${waLink}"
+              target="_blank"
+              rel="noopener"
+            >
+              <span>☏</span> Pesan Sekarang
+            </a>
+          </div>
+        </article>
+      `;
+    }).join("");
   }
-}
 
-load();
+  searchInput.addEventListener("input", renderProducts);
+  categoryFilter.addEventListener("change", renderProducts);
+
+  // Mengambil data produk dan memperbarui tampilan secara otomatis.
+  try {
+    onSnapshot(
+      collection(db, "products"),
+      snapshot => {
+        allProducts = snapshot.docs.map(document => ({
+          id: document.id,
+          ...document.data()
+        }));
+
+        // Produk terbaru ditampilkan lebih dahulu jika memiliki createdAt.
+        allProducts.sort((a, b) => {
+          const getTime = value => {
+            if (value?.toMillis) return value.toMillis();
+            if (typeof value === "string" || typeof value === "number") {
+              const parsed = new Date(value).getTime();
+              return Number.isNaN(parsed) ? 0 : parsed;
+            }
+            return 0;
+          };
+
+          return getTime(b.createdAt) - getTime(a.createdAt);
+        });
+
+        renderProducts();
+      },
+      error => {
+        console.error("Kesalahan Firestore:", error);
+
+        productCount.textContent = "Gagal memuat";
+
+        let message =
+          "Terjadi kesalahan saat mengambil data produk.";
+
+        if (error.code === "permission-denied") {
+          message =
+            "Akses baca Firestore ditolak. Periksa Firestore Rules dan pastikan pengunjung diizinkan membaca koleksi products.";
+        } else if (error.code === "unavailable") {
+          message =
+            "Layanan Firebase tidak tersedia atau koneksi internet terputus. Silakan coba lagi.";
+        } else if (error.code === "not-found") {
+          message =
+            "Database Firestore tidak ditemukan. Periksa proyek Firebase dan pastikan database sudah dibuat.";
+        } else {
+          message += " Kode: " + (error.code || "tidak diketahui");
+        }
+
+        showState("⚠️", "Produk gagal dimuat", message, true);
+      }
+    );
+  } catch (error) {
+    console.error("Kesalahan aplikasi:", error);
+    productCount.textContent = "Gagal memuat";
+
+    showState(
+      "⚠️",
+      "Terjadi kesalahan",
+      "Halaman tidak dapat terhubung ke layanan produk. Silakan muat ulang.",
+      true
+    );
+  }
 </script>
 
 </body>
 </html>
+```
