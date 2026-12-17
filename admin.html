@@ -14,10 +14,17 @@
 
 <style>
 :root {
-  --blue:#0057b8; --dark:#003f87; --sky:#e6f1fd;
-  --ink:#14213d; --muted:#5b6b82; --line:#dbe3ee;
-  --bg:#f4f7fb; --err:#b00020; --success:#17713a;
-  --price:#d62828; --font:"Plus Jakarta Sans",system-ui,sans-serif;
+  --blue:#0057b8;
+  --dark:#003f87;
+  --sky:#e6f1fd;
+  --ink:#14213d;
+  --muted:#5b6b82;
+  --line:#dbe3ee;
+  --bg:#f4f7fb;
+  --err:#b00020;
+  --success:#17713a;
+  --price:#d62828;
+  --font:"Plus Jakarta Sans",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.5}
@@ -47,7 +54,9 @@ input[type=file]{padding:10px;background:#f8fbff}
 .btn-secondary{background:#e9eef5;color:var(--ink)}
 .btn-secondary:hover{background:#dce5ef}
 .msg{min-height:20px;font-size:13px;font-weight:600;overflow-wrap:anywhere}
-.msg.err{color:var(--err)} .msg.ok{color:var(--success)} .msg.info{color:var(--blue)}
+.msg.err{color:var(--err)}
+.msg.ok{color:var(--success)}
+.msg.info{color:var(--blue)}
 .preview-wrap{margin-top:12px}
 .preview-wrap img{width:180px;height:180px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--sky)}
 .preview-label{font-size:12px;color:var(--muted);margin-bottom:6px}
@@ -62,8 +71,10 @@ input[type=file]{padding:10px;background:#f8fbff}
 .row .price{color:var(--price);font-weight:800}
 .row-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
 .small-btn{padding:8px 11px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid var(--line);background:white}
-.edit{color:var(--blue);border-color:#b7d3f5}.edit:hover{background:var(--sky)}
-.del{color:var(--err);border-color:#f0b4bc}.del:hover{background:#fdecee}
+.edit{color:var(--blue);border-color:#b7d3f5}
+.edit:hover{background:var(--sky)}
+.del{color:var(--err);border-color:#f0b4bc}
+.del:hover{background:#fdecee}
 .small-btn:disabled{opacity:.5;cursor:wait}
 .empty{text-align:center;color:var(--muted);padding:26px 12px;font-size:14px}
 #gate{min-height:70vh;display:grid;place-items:center;padding:20px;text-align:center;color:var(--muted);font-size:14px}
@@ -72,21 +83,27 @@ input[type=file]{padding:10px;background:#f8fbff}
 @keyframes spin{to{transform:rotate(360deg)}}
 .footer{text-align:center;color:var(--muted);font-size:11px;padding:0 15px 25px}
 @media(max-width:640px){
-  header{padding:13px 15px}.logo{font-size:17px}.who{width:100%}
+  header{padding:13px 15px}
+  .logo{font-size:17px}
+  .who{width:100%}
   .who a,.who button{flex:1;text-align:center}
   main{padding:18px 12px 40px;gap:17px}
-  .panel{padding:17px 14px} form{grid-template-columns:1fr}
-  .full{grid-column:1}.list-tools{align-items:stretch}
+  .panel{padding:17px 14px}
+  form{grid-template-columns:1fr}
+  .full{grid-column:1}
+  .list-tools{align-items:stretch}
   .list-tools input{max-width:none}
   .row{grid-template-columns:58px minmax(0,1fr);gap:10px}
   .row img{width:58px;height:54px}
   .row-actions{grid-column:1/-1;justify-content:flex-start}
-  .small-btn{flex:1} h2{font-size:19px}
+  .small-btn{flex:1}
+  h2{font-size:19px}
 }
 </style>
 </head>
 
 <body>
+
 <div id="gate" role="status" aria-live="polite">
   <div class="gate-inner">
     <div class="spinner" id="gateSpinner"></div>
@@ -96,6 +113,7 @@ input[type=file]{padding:10px;background:#f8fbff}
 </div>
 
 <div id="app" hidden>
+
 <header>
   <div class="logo">Roman Yosi Market</div>
   <div class="who">
@@ -106,9 +124,12 @@ input[type=file]{padding:10px;background:#f8fbff}
 </header>
 
 <main>
+
 <section class="panel">
   <h2 id="formTitle">Tambah Produk</h2>
+
   <form id="productForm">
+
     <div class="full">
       <label for="name">Nama Produk</label>
       <input id="name" type="text" maxlength="120" placeholder="Masukkan nama produk" required>
@@ -133,7 +154,12 @@ input[type=file]{padding:10px;background:#f8fbff}
     <div class="full">
       <label for="image">Foto Produk</label>
       <input id="image" type="file" accept="image/jpeg,image/png,image/webp">
-      <p class="hint">JPG, PNG, atau WebP. Maksimal 5 MB. Saat mengedit, foto lama tetap digunakan jika tidak memilih foto baru.</p>
+
+      <p class="hint">
+        JPG, PNG, atau WebP. Maksimal 5 MB.
+        Saat mengedit, foto lama tetap digunakan jika tidak memilih foto baru.
+      </p>
+
       <div class="preview-wrap" id="previewWrap" hidden>
         <p class="preview-label">Pratinjau foto:</p>
         <img id="imagePreview" alt="Pratinjau foto produk">
@@ -144,36 +170,59 @@ input[type=file]{padding:10px;background:#f8fbff}
       <button class="btn" type="submit" id="saveBtn">Simpan Produk</button>
       <button class="btn btn-secondary" type="button" id="cancelEdit" hidden>Batal Edit</button>
     </div>
+
     <p class="msg full" id="formMsg" role="status" aria-live="polite"></p>
+
   </form>
 </section>
 
 <section class="panel">
   <h2>Daftar Produk</h2>
+
   <div class="list-tools">
     <input type="search" id="search" placeholder="Cari nama atau kategori produk..." aria-label="Cari produk">
     <span class="count" id="count">0 produk</span>
   </div>
+
   <div class="list" id="list" aria-live="polite">
     <p class="empty">Memuat produk...</p>
   </div>
+
   <p class="msg" id="listMsg" role="status" aria-live="polite"></p>
 </section>
+
 </main>
 
-<div class="footer">© <span id="year"></span> Roman Yosi Market. Hak cipta dilindungi.</div>
+<div class="footer">
+  © <span id="year"></span> Roman Yosi Market. Hak cipta dilindungi.
+</div>
+
 </div>
 
 <script type="module">
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
 import {
-  getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc,
-  doc, serverTimestamp
+  getAuth,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  addDoc,
+  updateDoc,
+  deleteDoc,
+  doc,
+  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-import {
-  getStorage, ref as storageRef, uploadBytes, getDownloadURL
-} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
+
+/* =====================================
+   KONFIGURASI FIREBASE
+===================================== */
 
 const firebaseConfig = {
   apiKey: "AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
@@ -185,17 +234,51 @@ const firebaseConfig = {
   measurementId: "G-RC24S1KB5W"
 };
 
+/* =====================================
+   KONFIGURASI ADMINISTRATOR
+===================================== */
+
 const ADMIN_UID = "Rbkr4qSTleR5NrSkV6QRSYKkWu13";
+
+/* =====================================
+   KONFIGURASI CLOUDINARY
+===================================== */
+
+const CLOUDINARY_CLOUD_NAME = "nusulrbr";
+const CLOUDINARY_UPLOAD_PRESET = "roman_yosi_products";
+
+/* =====================================
+   PENGATURAN PRODUK
+===================================== */
+
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
-const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
-const ALLOWED_CATEGORIES = new Set(["Elektronik", "Fashion", "Musik", "Digital Product", "Lainnya"]);
+
+const ALLOWED_TYPES = new Set([
+  "image/jpeg",
+  "image/png",
+  "image/webp"
+]);
+
+const ALLOWED_CATEGORIES = new Set([
+  "Elektronik",
+  "Fashion",
+  "Musik",
+  "Digital Product",
+  "Lainnya"
+]);
+
 const $ = id => document.getElementById(id);
+
+/* =====================================
+   ELEMEN HALAMAN
+===================================== */
 
 const gate = $("gate");
 const gateMessage = $("gateMessage");
 const gateDetail = $("gateDetail");
 const gateSpinner = $("gateSpinner");
 const appElement = $("app");
+
 const form = $("productForm");
 const nameInput = $("name");
 const priceInput = $("price");
@@ -203,29 +286,53 @@ const categoryInput = $("category");
 const imageInput = $("image");
 const imagePreview = $("imagePreview");
 const previewWrap = $("previewWrap");
+
 const saveBtn = $("saveBtn");
 const cancelEditBtn = $("cancelEdit");
 const logoutBtn = $("logout");
+
 const list = $("list");
 const searchInput = $("search");
 
 $("year").textContent = new Date().getFullYear();
 
-let auth, db, storage, productsRef;
+/* =====================================
+   STATUS APLIKASI
+===================================== */
+
+let auth;
+let db;
+let productsRef;
+
 let currentUser = null;
 let products = [];
+
 let editingId = null;
 let editingImageUrl = "";
+
 let saving = false;
 let loadingProducts = false;
 let reloadProductsRequested = false;
 let signingOut = false;
+
 let authCheckId = 0;
 let previewObjectUrl = null;
+
+/* =====================================
+   FUNGSI ADMINISTRATOR
+===================================== */
 
 function isAdmin(user) {
   return Boolean(user && user.uid === ADMIN_UID);
 }
+
+function requireAdmin() {
+  return !signingOut && isAdmin(currentUser);
+}
+
+/* =====================================
+   PESAN DAN TAMPILAN
+===================================== */
 
 function showMessage(id, message, type = "") {
   const target = $(id);
@@ -242,26 +349,51 @@ function showGate(title, detail = "", loading = true) {
 
 function makeElement(tag, className = "", text) {
   const element = document.createElement(tag);
-  if (className) element.className = className;
-  if (text !== undefined) element.textContent = text;
+
+  if (className) {
+    element.className = className;
+  }
+
+  if (text !== undefined) {
+    element.textContent = text;
+  }
+
   return element;
 }
 
+/* =====================================
+   PENANGANAN KESALAHAN
+===================================== */
+
 function getErrorMessage(error) {
   const code = error?.code || "";
+
   const messages = {
-    "permission-denied": "Akses ditolak. Periksa Firestore Rules.",
-    "storage/unauthorized": "Unggahan ditolak. Periksa Storage Rules.",
-    "storage/canceled": "Pengunggahan foto dibatalkan.",
-    "storage/retry-limit-exceeded": "Batas percobaan unggah tercapai. Periksa koneksi.",
-    "storage/bucket-not-found": "Bucket Storage tidak ditemukan. Periksa konfigurasi Firebase.",
-    "unavailable": "Layanan Firebase sementara tidak tersedia.",
-    "unauthenticated": "Sesi login tidak valid. Silakan login kembali.",
-    "network-request-failed": "Koneksi internet ke Firebase gagal.",
-    "auth/unauthorized-domain": "Domain website belum diizinkan di Firebase."
+    "permission-denied":
+      "Akses ditolak. Periksa Firestore Rules.",
+
+    "unavailable":
+      "Layanan Firebase sementara tidak tersedia.",
+
+    "unauthenticated":
+      "Sesi login tidak valid. Silakan login kembali.",
+
+    "network-request-failed":
+      "Koneksi internet gagal.",
+
+    "auth/unauthorized-domain":
+      "Domain website belum diizinkan di Firebase.",
+
+    "auth/api-key-not-valid.-please-pass-a-valid-api-key.":
+      "API Key Firebase tidak valid. Periksa konfigurasi Firebase."
   };
+
   return messages[code] || error?.message || "Terjadi kesalahan.";
 }
+
+/* =====================================
+   PRATINJAU FOTO
+===================================== */
 
 function releasePreview() {
   if (previewObjectUrl) {
@@ -272,6 +404,7 @@ function releasePreview() {
 
 function showPreview(file) {
   releasePreview();
+
   if (!file) {
     if (editingImageUrl && /^https:\/\//i.test(editingImageUrl)) {
       imagePreview.src = editingImageUrl;
@@ -280,324 +413,723 @@ function showPreview(file) {
       imagePreview.removeAttribute("src");
       previewWrap.hidden = true;
     }
+
     return;
   }
+
   previewObjectUrl = URL.createObjectURL(file);
   imagePreview.src = previewObjectUrl;
   previewWrap.hidden = false;
 }
 
+/* =====================================
+   VALIDASI FOTO
+===================================== */
+
 function validateImage(file) {
-  if (!file) return "Pilih foto terlebih dahulu.";
-  if (!ALLOWED_TYPES.has(file.type)) return "Format foto harus JPG, PNG, atau WebP.";
-  if (!file.size || file.size > MAX_IMAGE_SIZE) return "Ukuran foto harus lebih dari 0 dan maksimal 5 MB.";
+  if (!file) {
+    return "Pilih foto terlebih dahulu.";
+  }
+
+  if (!ALLOWED_TYPES.has(file.type)) {
+    return "Format foto harus JPG, PNG, atau WebP.";
+  }
+
+  if (!file.size || file.size > MAX_IMAGE_SIZE) {
+    return "Ukuran foto harus lebih dari 0 dan maksimal 5 MB.";
+  }
+
   return "";
 }
 
-function requireAdmin() {
-  return !signingOut && isAdmin(currentUser);
-}
+/* =====================================
+   INISIALISASI FIREBASE
+===================================== */
 
 try {
   const firebaseApp = initializeApp(firebaseConfig);
+
   auth = getAuth(firebaseApp);
   db = getFirestore(firebaseApp);
-  storage = getStorage(firebaseApp);
+
   productsRef = collection(db, "products");
+
 } catch (error) {
   console.error("Firebase initialization error:", error);
-  showGate("Firebase gagal diinisialisasi", getErrorMessage(error), false);
+
+  showGate(
+    "Firebase gagal diinisialisasi",
+    getErrorMessage(error),
+    false
+  );
 }
 
+/* =====================================
+   UNGGAH FOTO KE CLOUDINARY
+===================================== */
+
+async function uploadProductImage(file) {
+
+  const validationError = validateImage(file);
+
+  if (validationError) {
+    throw new Error(validationError);
+  }
+
+  if (!requireAdmin()) {
+    throw new Error("Sesi administrator tidak valid.");
+  }
+
+  const formData = new FormData();
+
+  formData.append("file", file);
+  formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+  const uploadUrl =
+    `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
+
+  let response;
+
+  try {
+    response = await fetch(uploadUrl, {
+      method: "POST",
+      body: formData
+    });
+
+  } catch (error) {
+    console.error("Cloudinary connection error:", error);
+
+    throw new Error(
+      "Tidak dapat menghubungi Cloudinary. Periksa koneksi internet."
+    );
+  }
+
+  let result;
+
+  try {
+    result = await response.json();
+
+  } catch (error) {
+    throw new Error(
+      "Cloudinary memberikan respons yang tidak valid."
+    );
+  }
+
+  if (!response.ok) {
+    console.error("Cloudinary upload error:", result);
+
+    throw new Error(
+      result?.error?.message ||
+      "Foto gagal diunggah ke Cloudinary."
+    );
+  }
+
+  if (
+    typeof result.secure_url !== "string" ||
+    !result.secure_url.startsWith("https://")
+  ) {
+    throw new Error("URL foto dari Cloudinary tidak valid.");
+  }
+
+  if (!requireAdmin()) {
+    throw new Error("Sesi administrator sudah tidak aktif.");
+  }
+
+  return result.secure_url;
+}
+
+/* =====================================
+   PILIH FOTO PRODUK
+===================================== */
+
 imageInput.addEventListener("change", () => {
+
   const file = imageInput.files?.[0];
+
   if (!file) {
     showPreview(null);
     return;
   }
 
   const error = validateImage(file);
+
   if (error) {
     imageInput.value = "";
     showPreview(null);
+
     showMessage("formMsg", error, "err");
     return;
   }
 
   showPreview(file);
-  showMessage("formMsg", "Foto siap diunggah.", "info");
+
+  showMessage(
+    "formMsg",
+    "Foto siap diunggah ke Cloudinary.",
+    "info"
+  );
 });
 
-if (auth && db && storage) {
+/* =====================================
+   PEMERIKSAAN LOGIN ADMIN
+===================================== */
+
+if (auth && db) {
+
   onAuthStateChanged(auth, async user => {
+
     const checkId = ++authCheckId;
+
     if (signingOut) return;
 
     if (!user) {
       currentUser = null;
-      showGate("Sesi login tidak ditemukan", "Mengarahkan ke halaman login...", false);
+
+      showGate(
+        "Sesi login tidak ditemukan",
+        "Mengarahkan ke halaman login...",
+        false
+      );
+
       location.replace("login.html");
       return;
     }
 
-    showGate("Memeriksa administrator...", "Memvalidasi identitas akun Anda.");
+    showGate(
+      "Memeriksa administrator...",
+      "Memvalidasi identitas akun Anda."
+    );
+
     if (!isAdmin(user)) {
+
       currentUser = null;
-      showGate("Akses administrator ditolak", "Akun ini tidak memiliki akses admin.", false);
-      try { await signOut(auth); } catch (error) { console.error(error); }
-      if (checkId === authCheckId) location.replace("login.html");
+
+      showGate(
+        "Akses administrator ditolak",
+        "Akun ini tidak memiliki akses admin.",
+        false
+      );
+
+      try {
+        await signOut(auth);
+      } catch (error) {
+        console.error(error);
+      }
+
+      if (checkId === authCheckId) {
+        location.replace("login.html");
+      }
+
       return;
     }
 
-    if (checkId !== authCheckId || signingOut) return;
+    if (checkId !== authCheckId || signingOut) {
+      return;
+    }
 
     currentUser = user;
-    $("userEmail").textContent = user.email || "Administrator";
+
+    $("userEmail").textContent =
+      user.email || "Administrator";
+
     gate.hidden = true;
     appElement.hidden = false;
+
     await loadProducts();
+
   }, error => {
+
     console.error("Auth state error:", error);
+
     currentUser = null;
-    showGate("Firebase Authentication Error", getErrorMessage(error), false);
+
+    showGate(
+      "Firebase Authentication Error",
+      getErrorMessage(error),
+      false
+    );
+
   });
+
 }
 
+/* =====================================
+   KELUAR DARI ADMIN
+===================================== */
+
 logoutBtn.addEventListener("click", async () => {
+
   if (signingOut || !auth) return;
-  if (!confirm("Apakah Anda yakin ingin keluar?")) return;
+
+  if (!confirm("Apakah Anda yakin ingin keluar?")) {
+    return;
+  }
 
   signingOut = true;
   currentUser = null;
+
   logoutBtn.disabled = true;
   logoutBtn.textContent = "Keluar...";
 
   try {
+
     await signOut(auth);
+
     location.replace("login.html");
+
   } catch (error) {
+
     console.error("Logout error:", error);
+
     signingOut = false;
+
     logoutBtn.disabled = false;
     logoutBtn.textContent = "Keluar";
+
     alert("Gagal keluar: " + getErrorMessage(error));
+
   }
+
 });
 
+/* =====================================
+   MEMUAT PRODUK FIRESTORE
+===================================== */
+
 async function loadProducts() {
+
   if (!requireAdmin()) return;
+
   if (loadingProducts) {
     reloadProductsRequested = true;
     return;
   }
 
   loadingProducts = true;
+
   try {
+
     do {
+
       reloadProductsRequested = false;
-      list.replaceChildren(makeElement("p", "empty", "Memuat produk..."));
+
+      list.replaceChildren(
+        makeElement("p", "empty", "Memuat produk...")
+      );
+
       showMessage("listMsg", "");
 
       const snapshot = await getDocs(productsRef);
+
       if (!requireAdmin()) return;
 
-      products = snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
-      products.sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+      products = snapshot.docs.map(item => ({
+        id: item.id,
+        ...item.data()
+      }));
+
+      products.sort((a, b) =>
+        (b.createdAt?.toMillis?.() || 0) -
+        (a.createdAt?.toMillis?.() || 0)
+      );
+
       renderProducts();
+
     } while (reloadProductsRequested && requireAdmin());
+
   } catch (error) {
+
     console.error("Load products error:", error);
-    list.replaceChildren(makeElement("p", "empty", "Produk gagal dimuat."));
-    showMessage("listMsg", `${getErrorMessage(error)} (${error?.code || "unknown"})`, "err");
+
+    list.replaceChildren(
+      makeElement("p", "empty", "Produk gagal dimuat.")
+    );
+
+    showMessage(
+      "listMsg",
+      `${getErrorMessage(error)} (${error?.code || "unknown"})`,
+      "err"
+    );
+
   } finally {
+
     loadingProducts = false;
+
   }
+
 }
 
+/* =====================================
+   MENAMPILKAN DAFTAR PRODUK
+===================================== */
+
 function renderProducts() {
+
   const keyword = searchInput.value.trim().toLowerCase();
+
   const filtered = products.filter(product =>
     String(product.name || "").toLowerCase().includes(keyword) ||
     String(product.category || "").toLowerCase().includes(keyword)
   );
 
-  $("count").textContent = `${filtered.length} dari ${products.length} produk`;
+  $("count").textContent =
+    `${filtered.length} dari ${products.length} produk`;
+
   list.replaceChildren();
 
   if (!filtered.length) {
-    list.append(makeElement("p", "empty", products.length
-      ? "Produk yang dicari tidak ditemukan."
-      : "Belum ada produk. Tambahkan produk pertama."));
+
+    list.append(
+      makeElement(
+        "p",
+        "empty",
+        products.length
+          ? "Produk yang dicari tidak ditemukan."
+          : "Belum ada produk. Tambahkan produk pertama."
+      )
+    );
+
     return;
   }
 
-  filtered.forEach(product => list.append(createProductRow(product)));
+  filtered.forEach(product => {
+    list.append(createProductRow(product));
+  });
+
 }
 
+/* =====================================
+   KARTU PRODUK
+===================================== */
+
 function createProductRow(product) {
+
   const row = makeElement("article", "row");
+
   const image = document.createElement("img");
+
   image.alt = "Foto " + (product.name || "produk");
   image.loading = "lazy";
 
-  if (typeof product.image === "string" && /^https:\/\//i.test(product.image)) {
+  if (
+    typeof product.image === "string" &&
+    /^https:\/\//i.test(product.image)
+  ) {
     image.src = product.image;
   } else {
     image.hidden = true;
   }
-  image.addEventListener("error", () => { image.hidden = true; });
+
+  image.addEventListener("error", () => {
+    image.hidden = true;
+  });
 
   const details = makeElement("div");
+
   details.append(
     makeElement("h3", "", product.name || "Tanpa nama")
   );
 
   const description = makeElement("p");
-  description.append(document.createTextNode((product.category || "Lainnya") + " · "));
-  description.append(makeElement("span", "price", "Rp" + Number(product.price || 0).toLocaleString("id-ID")));
+
+  description.append(
+    document.createTextNode(
+      (product.category || "Lainnya") + " · "
+    )
+  );
+
+  description.append(
+    makeElement(
+      "span",
+      "price",
+      "Rp" + Number(product.price || 0).toLocaleString("id-ID")
+    )
+  );
+
   details.append(description);
 
   const actions = makeElement("div", "row-actions");
-  const editBtn = makeElement("button", "small-btn edit", "Edit");
+
+  const editBtn = makeElement(
+    "button",
+    "small-btn edit",
+    "Edit"
+  );
+
   editBtn.type = "button";
+
   editBtn.addEventListener("click", () => {
+
     if (saving || !requireAdmin()) return;
+
     editProduct(product);
+
   });
 
-  const deleteBtn = makeElement("button", "small-btn del", "Hapus");
+  const deleteBtn = makeElement(
+    "button",
+    "small-btn del",
+    "Hapus"
+  );
+
   deleteBtn.type = "button";
+
   deleteBtn.addEventListener("click", async () => {
+
     if (saving || !requireAdmin()) return;
-    if (!confirm(`Hapus produk "${product.name || "ini"}"? Tindakan ini tidak dapat dibatalkan.`)) return;
+
+    if (
+      !confirm(
+        `Hapus produk "${product.name || "ini"}"? Tindakan ini tidak dapat dibatalkan.`
+      )
+    ) {
+      return;
+    }
 
     deleteBtn.disabled = true;
     editBtn.disabled = true;
     deleteBtn.textContent = "Menghapus...";
 
     try {
+
       await deleteDoc(doc(db, "products", product.id));
-      if (editingId === product.id) resetForm();
-      products = products.filter(item => item.id !== product.id);
+
+      if (editingId === product.id) {
+        resetForm();
+      }
+
+      products = products.filter(
+        item => item.id !== product.id
+      );
+
       renderProducts();
-      showMessage("listMsg", "Produk berhasil dihapus.", "ok");
+
+      showMessage(
+        "listMsg",
+        "Produk berhasil dihapus.",
+        "ok"
+      );
+
       await loadProducts();
+
     } catch (error) {
+
       console.error("Delete product error:", error);
-      showMessage("listMsg", `${getErrorMessage(error)} (${error?.code || "unknown"})`, "err");
+
+      showMessage(
+        "listMsg",
+        `${getErrorMessage(error)} (${error?.code || "unknown"})`,
+        "err"
+      );
+
     } finally {
+
       deleteBtn.disabled = false;
       editBtn.disabled = false;
       deleteBtn.textContent = "Hapus";
+
     }
+
   });
 
   actions.append(editBtn, deleteBtn);
+
   row.append(image, details, actions);
+
   return row;
 }
 
+/* =====================================
+   EDIT PRODUK
+===================================== */
+
 function editProduct(product) {
+
   editingId = product.id;
-  editingImageUrl = typeof product.image === "string" ? product.image : "";
+
+  editingImageUrl =
+    typeof product.image === "string"
+      ? product.image
+      : "";
+
   nameInput.value = product.name || "";
   priceInput.value = product.price ?? "";
-  categoryInput.value = ALLOWED_CATEGORIES.has(product.category) ? product.category : "Lainnya";
+
+  categoryInput.value =
+    ALLOWED_CATEGORIES.has(product.category)
+      ? product.category
+      : "Lainnya";
+
   imageInput.value = "";
+
   showPreview(null);
 
   $("formTitle").textContent = "Edit Produk";
+
   saveBtn.textContent = "Simpan Perubahan";
+
   cancelEditBtn.hidden = false;
-  showMessage("formMsg", "Sedang mengedit: " + (product.name || "Produk"), "info");
-  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  showMessage(
+    "formMsg",
+    "Sedang mengedit: " + (product.name || "Produk"),
+    "info"
+  );
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
 }
 
+/* =====================================
+   RESET FORM
+===================================== */
+
 function resetForm(clearMessage = true) {
+
   form.reset();
+
   releasePreview();
+
   imagePreview.removeAttribute("src");
   previewWrap.hidden = true;
+
   editingId = null;
   editingImageUrl = "";
+
   $("formTitle").textContent = "Tambah Produk";
+
   saveBtn.textContent = "Simpan Produk";
+
   cancelEditBtn.hidden = true;
-  if (clearMessage) showMessage("formMsg", "");
+
+  if (clearMessage) {
+    showMessage("formMsg", "");
+  }
+
 }
 
 cancelEditBtn.addEventListener("click", () => {
-  if (!saving) resetForm();
+
+  if (!saving) {
+    resetForm();
+  }
+
 });
 
-async function uploadProductImage(file) {
-  const validationError = validateImage(file);
-  if (validationError) throw new Error(validationError);
-  if (!requireAdmin()) throw new Error("Sesi administrator tidak valid.");
-
-  const extension = {
-    "image/jpeg": "jpg",
-    "image/png": "png",
-    "image/webp": "webp"
-  }[file.type];
-
-  const path = `products/${Date.now()}-${crypto.randomUUID()}.${extension}`;
-  const imageReference = storageRef(storage, path);
-  const uploaded = await uploadBytes(imageReference, file, {
-    contentType: file.type,
-    customMetadata: { uploadedBy: currentUser.uid }
-  });
-
-  return getDownloadURL(uploaded.ref);
-}
+/* =====================================
+   SIMPAN PRODUK
+===================================== */
 
 form.addEventListener("submit", async event => {
+
   event.preventDefault();
+
   if (saving) return;
 
   if (!requireAdmin()) {
-    showMessage("formMsg", "Sesi admin tidak valid. Silakan login kembali.", "err");
+
+    showMessage(
+      "formMsg",
+      "Sesi admin tidak valid. Silakan login kembali.",
+      "err"
+    );
+
     return;
   }
 
   const name = nameInput.value.trim();
+
   const priceText = priceInput.value.trim();
+
   const price = Number(priceText);
+
   const category = categoryInput.value;
+
   const file = imageInput.files?.[0] || null;
 
+  /* Validasi nama */
+
   if (!name || name.length > 120) {
-    showMessage("formMsg", "Nama produk wajib diisi dan maksimal 120 karakter.", "err");
+
+    showMessage(
+      "formMsg",
+      "Nama produk wajib diisi dan maksimal 120 karakter.",
+      "err"
+    );
+
     nameInput.focus();
+
     return;
   }
 
-  if (!priceText || !Number.isSafeInteger(price) || price < 0 || price > 1000000000000) {
-    showMessage("formMsg", "Masukkan harga berupa angka bulat yang valid.", "err");
+  /* Validasi harga */
+
+  if (
+    !priceText ||
+    !Number.isSafeInteger(price) ||
+    price < 0 ||
+    price > 1000000000000
+  ) {
+
+    showMessage(
+      "formMsg",
+      "Masukkan harga berupa angka bulat yang valid.",
+      "err"
+    );
+
     priceInput.focus();
+
     return;
   }
+
+  /* Validasi kategori */
 
   if (!ALLOWED_CATEGORIES.has(category)) {
-    showMessage("formMsg", "Kategori tidak valid.", "err");
+
+    showMessage(
+      "formMsg",
+      "Kategori tidak valid.",
+      "err"
+    );
+
     categoryInput.focus();
+
     return;
   }
 
+  /* Validasi foto */
+
   if (file) {
+
     const imageError = validateImage(file);
+
     if (imageError) {
+
       showMessage("formMsg", imageError, "err");
+
       imageInput.focus();
+
       return;
     }
+
   } else if (!editingImageUrl) {
-    showMessage("formMsg", "Silakan pilih foto produk terlebih dahulu.", "err");
+
+    showMessage(
+      "formMsg",
+      "Silakan pilih foto produk terlebih dahulu.",
+      "err"
+    );
+
     imageInput.focus();
+
     return;
   }
 
   saving = true;
+
   saveBtn.disabled = true;
   cancelEditBtn.disabled = true;
 
@@ -605,18 +1137,38 @@ form.addEventListener("submit", async event => {
   const targetId = editingId;
 
   try {
+
     let imageUrl = editingImageUrl;
 
+    /* Unggah foto baru jika dipilih */
+
     if (file) {
+
       saveBtn.textContent = "Mengunggah foto...";
-      showMessage("formMsg", "Sedang mengunggah foto ke Firebase Storage...", "info");
+
+      showMessage(
+        "formMsg",
+        "Sedang mengunggah foto ke Cloudinary...",
+        "info"
+      );
+
       imageUrl = await uploadProductImage(file);
+
     }
 
-    if (!requireAdmin()) throw new Error("Sesi administrator sudah tidak aktif.");
+    if (!requireAdmin()) {
+      throw new Error("Sesi administrator sudah tidak aktif.");
+    }
+
+    /* Simpan data produk ke Firestore */
 
     saveBtn.textContent = "Menyimpan produk...";
-    showMessage("formMsg", "Sedang menyimpan data produk...", "info");
+
+    showMessage(
+      "formMsg",
+      "Sedang menyimpan data produk...",
+      "info"
+    );
 
     const productData = {
       name,
@@ -627,30 +1179,77 @@ form.addEventListener("submit", async event => {
     };
 
     if (wasEditing) {
-      await updateDoc(doc(db, "products", targetId), productData);
+
+      await updateDoc(
+        doc(db, "products", targetId),
+        productData
+      );
+
     } else {
-      await addDoc(productsRef, { ...productData, createdAt: serverTimestamp() });
+
+      await addDoc(productsRef, {
+        ...productData,
+        createdAt: serverTimestamp()
+      });
+
     }
 
     resetForm(false);
-    showMessage("formMsg", wasEditing ? "Produk berhasil diperbarui." : "Produk berhasil ditambahkan.", "ok");
+
+    showMessage(
+      "formMsg",
+      wasEditing
+        ? "Produk berhasil diperbarui."
+        : "Produk berhasil ditambahkan.",
+      "ok"
+    );
+
     await loadProducts();
+
   } catch (error) {
+
     console.error("Save product error:", error);
-    showMessage("formMsg", `${getErrorMessage(error)} (${error?.code || "unknown"})`, "err");
+
+    showMessage(
+      "formMsg",
+      `${getErrorMessage(error)} (${error?.code || "unknown"})`,
+      "err"
+    );
+
   } finally {
+
     saving = false;
+
     saveBtn.disabled = false;
     cancelEditBtn.disabled = false;
-    saveBtn.textContent = editingId ? "Simpan Perubahan" : "Simpan Produk";
+
+    saveBtn.textContent =
+      editingId ? "Simpan Perubahan" : "Simpan Produk";
+
   }
+
 });
+
+/* =====================================
+   PENCARIAN PRODUK
+===================================== */
 
 searchInput.addEventListener("input", renderProducts);
 
+/* =====================================
+   PENANGANAN PROMISE
+===================================== */
+
 window.addEventListener("unhandledrejection", event => {
-  console.error("Unhandled promise:", event.reason);
+
+  console.error(
+    "Unhandled promise:",
+    event.reason
+  );
+
 });
+
 </script>
+
 </body>
 </html>
