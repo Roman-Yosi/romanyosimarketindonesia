@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0057b8">
-
 <title>Admin | Roman Yosi Market</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,21 +26,21 @@
   --font:"Plus Jakarta Sans",system-ui,sans-serif;
 }
 
-* {box-sizing:border-box;margin:0;padding:0}
-[hidden] {display:none!important}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 
-body {
+body{
   font-family:var(--font);
   background:var(--bg);
   color:var(--ink);
   line-height:1.5;
 }
 
-button,input,select,textarea {font:inherit}
-button {touch-action:manipulation}
-:focus-visible {outline:3px solid #ffb703;outline-offset:3px}
+button,input,select,textarea{font:inherit}
+button{touch-action:manipulation}
+:focus-visible{outline:3px solid #ffb703;outline-offset:3px}
 
-header {
+header{
   background:var(--blue);
   color:white;
   padding:14px 20px;
@@ -52,9 +51,9 @@ header {
   flex-wrap:wrap;
 }
 
-.logo {font-size:19px;font-weight:800}
+.logo{font-size:19px;font-weight:800}
 
-.who {
+.who{
   display:flex;
   align-items:center;
   gap:10px;
@@ -62,7 +61,7 @@ header {
   font-size:13px;
 }
 
-.who a,.who button {
+.who a,.who button{
   color:white;
   font:inherit;
   font-weight:700;
@@ -74,10 +73,10 @@ header {
   cursor:pointer;
 }
 
-.who a:hover,.who button:hover {background:#ffffff40}
-.who button:disabled {opacity:.6;cursor:wait}
+.who a:hover,.who button:hover{background:#ffffff40}
+.who button:disabled{opacity:.6;cursor:wait}
 
-main {
+main{
   max-width:1000px;
   margin:auto;
   padding:28px 20px 56px;
@@ -85,7 +84,7 @@ main {
   gap:24px;
 }
 
-.panel {
+.panel{
   background:white;
   border:1px solid var(--line);
   border-radius:14px;
@@ -93,24 +92,24 @@ main {
   box-shadow:0 3px 15px #14213d09;
 }
 
-h2 {font-size:21px;font-weight:800;margin-bottom:16px}
+h2{font-size:21px;font-weight:800;margin-bottom:16px}
 
-form {
+form{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:14px 16px;
 }
 
-.full {grid-column:1/-1}
+.full{grid-column:1/-1}
 
-label {
+label{
   display:block;
   font-weight:700;
   font-size:14px;
   margin-bottom:6px;
 }
 
-input,select,textarea {
+input,select,textarea{
   width:100%;
   padding:12px 13px;
   border:1.5px solid var(--line);
@@ -120,25 +119,25 @@ input,select,textarea {
   color:var(--ink);
 }
 
-textarea {resize:vertical;min-height:150px;line-height:1.7}
+textarea{resize:vertical;min-height:150px;line-height:1.7}
 
-input:focus,select:focus,textarea:focus {
+input:focus,select:focus,textarea:focus{
   outline:none;
   border-color:var(--blue);
   box-shadow:0 0 0 3px var(--sky);
 }
 
-input[type=file] {padding:10px;background:#f8fbff}
+input[type=file]{padding:10px;background:#f8fbff}
 
-.hint {
+.hint{
   font-size:12px;
   color:var(--muted);
   margin-top:6px;
 }
 
-.actions {display:flex;gap:10px;flex-wrap:wrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
 
-.btn {
+.btn{
   padding:12px 20px;
   border:0;
   border-radius:10px;
@@ -148,13 +147,13 @@ input[type=file] {padding:10px;background:#f8fbff}
   cursor:pointer;
 }
 
-.btn:hover {background:var(--dark)}
-.btn:disabled {opacity:.6;cursor:wait}
+.btn:hover{background:var(--dark)}
+.btn:disabled{opacity:.6;cursor:wait}
 
-.btn-secondary {background:#e9eef5;color:var(--ink)}
-.btn-secondary:hover {background:#dce5ef}
+.btn-secondary{background:#e9eef5;color:var(--ink)}
+.btn-secondary:hover{background:#dce5ef}
 
-.msg {
+.msg{
   min-height:20px;
   font-size:13px;
   font-weight:600;
@@ -162,13 +161,13 @@ input[type=file] {padding:10px;background:#f8fbff}
   white-space:pre-wrap;
 }
 
-.msg.err {color:var(--err)}
-.msg.ok {color:var(--success)}
-.msg.info {color:var(--blue)}
+.msg.err{color:var(--err)}
+.msg.ok{color:var(--success)}
+.msg.info{color:var(--blue)}
 
-.preview-wrap {margin-top:12px}
+.preview-wrap{margin-top:12px}
 
-.preview-wrap img {
+.preview-wrap img{
   width:180px;
   height:180px;
   object-fit:cover;
@@ -177,13 +176,13 @@ input[type=file] {padding:10px;background:#f8fbff}
   background:var(--sky);
 }
 
-.preview-label {
+.preview-label{
   font-size:12px;
   color:var(--muted);
   margin-bottom:6px;
 }
 
-.list-tools {
+.list-tools{
   display:flex;
   gap:12px;
   align-items:center;
@@ -192,17 +191,17 @@ input[type=file] {padding:10px;background:#f8fbff}
   flex-wrap:wrap;
 }
 
-.list-tools input {max-width:350px}
+.list-tools input{max-width:350px}
 
-.count {
+.count{
   color:var(--muted);
   font-size:13px;
   font-weight:600;
 }
 
-.list {display:grid;gap:11px}
+.list{display:grid;gap:11px}
 
-.row {
+.row{
   display:grid;
   grid-template-columns:76px minmax(0,1fr) auto;
   gap:14px;
@@ -213,7 +212,7 @@ input[type=file] {padding:10px;background:#f8fbff}
   min-width:0;
 }
 
-.row img {
+.row img{
   width:76px;
   height:65px;
   object-fit:cover;
@@ -221,29 +220,29 @@ input[type=file] {padding:10px;background:#f8fbff}
   background:var(--sky);
 }
 
-.row h3 {
+.row h3{
   font-size:14px;
   font-weight:800;
   overflow-wrap:anywhere;
 }
 
-.row p {
+.row p{
   font-size:12px;
   color:var(--muted);
   margin-top:3px;
   overflow-wrap:anywhere;
 }
 
-.row .price {color:var(--price);font-weight:800}
+.row .price{color:var(--price);font-weight:800}
 
-.row-actions {
+.row-actions{
   display:flex;
   gap:7px;
   flex-wrap:wrap;
   justify-content:flex-end;
 }
 
-.small-btn {
+.small-btn{
   padding:8px 11px;
   border-radius:8px;
   font-size:12px;
@@ -257,35 +256,33 @@ input[type=file] {padding:10px;background:#f8fbff}
   justify-content:center;
 }
 
-.edit,.view {color:var(--blue);border-color:#b7d3f5}
-.edit:hover,.view:hover {background:var(--sky)}
+.edit,.view{color:var(--blue);border-color:#b7d3f5}
+.edit:hover,.view:hover{background:var(--sky)}
+.del{color:var(--err);border-color:#f0b4bc}
+.del:hover{background:#fdecee}
+.small-btn:disabled{opacity:.5;cursor:wait}
 
-.del {color:var(--err);border-color:#f0b4bc}
-.del:hover {background:#fdecee}
-
-.small-btn:disabled {opacity:.5;cursor:wait}
-
-.empty {
+.empty{
   text-align:center;
   color:var(--muted);
   padding:26px 12px;
   font-size:14px;
 }
 
-.status {
+.status{
   display:inline-block;
   font-size:11px;
   font-weight:800;
   padding:3px 8px;
   border-radius:20px;
   background:#e5f6eb;
-  color:#17713a;
+  color:var(--success);
   margin-top:5px;
 }
 
-.status.draft {background:#fff2d8;color:#8a5a00}
+.status.draft{background:#fff2d8;color:#8a5a00}
 
-#gate {
+#gate{
   min-height:70vh;
   display:grid;
   place-items:center;
@@ -295,14 +292,14 @@ input[type=file] {padding:10px;background:#f8fbff}
   font-size:14px;
 }
 
-.gate-inner {
+.gate-inner{
   display:grid;
   justify-items:center;
   gap:12px;
   max-width:380px;
 }
 
-.spinner {
+.spinner{
   width:32px;
   height:32px;
   border:3px solid var(--line);
@@ -311,44 +308,44 @@ input[type=file] {padding:10px;background:#f8fbff}
   animation:spin .8s linear infinite;
 }
 
-@keyframes spin {to{transform:rotate(360deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
 
-.footer {
+.footer{
   text-align:center;
   color:var(--muted);
   font-size:11px;
   padding:0 15px 25px;
 }
 
-.section-note {
+.section-note{
   font-size:13px;
   color:var(--muted);
   margin-top:-9px;
   margin-bottom:16px;
 }
 
-@media(max-width:640px) {
-  header {padding:13px 15px}
-  .logo {font-size:17px}
-  .who {width:100%}
-  .who a,.who button {flex:1;text-align:center}
-  main {padding:18px 12px 40px;gap:17px}
-  .panel {padding:17px 14px}
-  form {grid-template-columns:1fr}
-  .full {grid-column:1}
-  .list-tools {align-items:stretch}
-  .list-tools input {max-width:none}
-  .row {
+@media(max-width:640px){
+  header{padding:13px 15px}
+  .logo{font-size:17px}
+  .who{width:100%}
+  .who a,.who button{flex:1;text-align:center}
+  main{padding:18px 12px 40px;gap:17px}
+  .panel{padding:17px 14px}
+  form{grid-template-columns:1fr}
+  .full{grid-column:1}
+  .list-tools{align-items:stretch}
+  .list-tools input{max-width:none}
+  .row{
     grid-template-columns:58px minmax(0,1fr);
     gap:10px;
   }
-  .row img {width:58px;height:54px}
-  .row-actions {
+  .row img{width:58px;height:54px}
+  .row-actions{
     grid-column:1/-1;
     justify-content:flex-start;
   }
-  .small-btn {flex:1}
-  h2 {font-size:19px}
+  .small-btn{flex:1}
+  h2{font-size:19px}
 }
 </style>
 </head>
@@ -367,7 +364,6 @@ input[type=file] {padding:10px;background:#f8fbff}
 
 <header>
   <div class="logo">Roman Yosi Market</div>
-
   <div class="who">
     <span id="userEmail"></span>
     <a href="./index.html">Lihat Toko</a>
@@ -382,7 +378,6 @@ input[type=file] {padding:10px;background:#f8fbff}
   <h2 id="formTitle">Tambah Produk</h2>
 
   <form id="productForm">
-
     <div class="full">
       <label for="name">Nama Produk</label>
       <input id="name" type="text" maxlength="120"
@@ -411,7 +406,6 @@ input[type=file] {padding:10px;background:#f8fbff}
       <label for="image">Foto Produk</label>
       <input id="image" type="file"
         accept="image/jpeg,image/png,image/webp">
-
       <p class="hint">
         JPG, PNG, atau WebP. Maksimal 5 MB.
         Foto lama tetap digunakan saat mengedit jika tidak memilih foto baru.
@@ -430,36 +424,30 @@ input[type=file] {padding:10px;background:#f8fbff}
     </div>
 
     <p class="msg full" id="formMsg" role="status" aria-live="polite"></p>
-
   </form>
 </section>
 
 <section class="panel">
   <h2>Daftar Produk</h2>
-
   <div class="list-tools">
     <input type="search" id="search"
       placeholder="Cari nama atau kategori produk..."
       aria-label="Cari produk">
     <span class="count" id="count">0 produk</span>
   </div>
-
   <div class="list" id="list" aria-live="polite">
     <p class="empty">Memuat produk...</p>
   </div>
-
   <p class="msg" id="listMsg" role="status" aria-live="polite"></p>
 </section>
 
 <section class="panel">
   <h2 id="articleFormTitle">Buat Artikel dan Berita</h2>
-
   <p class="section-note">
     Tulis artikel untuk ditampilkan di halaman Artikel Roman Yosi Market.
   </p>
 
   <form id="articleForm">
-
     <div class="full">
       <label for="articleTitle">Judul Artikel</label>
       <input id="articleTitle" type="text" maxlength="160"
@@ -489,7 +477,6 @@ input[type=file] {padding:10px;background:#f8fbff}
       <label for="articleImage">Foto Sampul Artikel</label>
       <input id="articleImage" type="file"
         accept="image/jpeg,image/png,image/webp">
-
       <p class="hint">
         JPG, PNG, atau WebP. Maksimal 5 MB.
         Foto lama tetap digunakan saat mengedit jika tidak memilih foto baru.
@@ -521,24 +508,20 @@ input[type=file] {padding:10px;background:#f8fbff}
     </div>
 
     <p class="msg full" id="articleMsg" role="status" aria-live="polite"></p>
-
   </form>
 </section>
 
 <section class="panel">
   <h2>Daftar Artikel</h2>
-
   <div class="list-tools">
     <input type="search" id="articleSearch"
       placeholder="Cari judul atau kategori artikel..."
       aria-label="Cari artikel">
     <span class="count" id="articleCount">0 artikel</span>
   </div>
-
   <div class="list" id="articleList" aria-live="polite">
     <p class="empty">Memuat artikel...</p>
   </div>
-
   <p class="msg" id="articleListMsg" role="status" aria-live="polite"></p>
 </section>
 
@@ -551,7 +534,6 @@ input[type=file] {padding:10px;background:#f8fbff}
 </div>
 
 <script type="module">
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 
 import {
@@ -574,7 +556,6 @@ import {
 
 /* =================================
    KONFIGURASI FIREBASE
-   Gunakan konfigurasi dari Firebase Console.
 ================================= */
 
 const firebaseConfig = {
@@ -595,7 +576,7 @@ const ADMIN_UID = "Rbkr4qSTleR5NrSkV6QRSYKkWu13";
 
 /* =================================
    KONFIGURASI CLOUDINARY
-   Upload preset wajib Unsigned.
+   Upload preset harus Unsigned.
 ================================= */
 
 const CLOUDINARY_CLOUD_NAME = "nusulrbr";
@@ -690,10 +671,8 @@ function showGate(title, detail = "", loading = true) {
 
 function makeElement(tag, className = "", text) {
   const el = document.createElement(tag);
-
   if (className) el.className = className;
   if (text !== undefined) el.textContent = text;
-
   return el;
 }
 
@@ -702,9 +681,7 @@ function safeImageUrl(value) {
 
   try {
     const url = new URL(value);
-
     if (url.protocol !== "https:") return "";
-
     return url.href;
   } catch {
     return "";
@@ -717,46 +694,32 @@ function getErrorMessage(error) {
   const messages = {
     "permission-denied":
       "Akses ditolak. Periksa Firestore Rules.",
-
     "unavailable":
       "Layanan Firebase sementara tidak tersedia. Coba lagi nanti.",
-
     "unauthenticated":
       "Sesi login tidak valid. Silakan login kembali.",
-
     "network-request-failed":
       "Koneksi internet gagal. Periksa jaringan Anda.",
-
     "auth/network-request-failed":
       "Koneksi internet gagal. Periksa jaringan Anda.",
-
     "auth/unauthorized-domain":
       "Domain website belum diizinkan di Firebase Authentication.",
-
     "auth/invalid-api-key":
       "API Key Firebase tidak valid. Periksa konfigurasi Firebase.",
-
     "auth/invalid-credential":
       "Email atau kata sandi tidak valid.",
-
     "auth/too-many-requests":
       "Terlalu banyak percobaan. Tunggu beberapa saat lalu coba kembali.",
-
     "auth/user-disabled":
       "Akun ini telah dinonaktifkan.",
-
     "auth/user-not-found":
       "Akun tidak ditemukan.",
-
     "auth/wrong-password":
       "Kata sandi tidak benar."
   };
 
-  if (messages[code]) return messages[code];
-
-  if (error?.message) return error.message;
-
-  return "Terjadi kesalahan. Silakan coba kembali.";
+  return messages[code] || error?.message ||
+    "Terjadi kesalahan. Silakan coba kembali.";
 }
 
 function validateImage(file) {
@@ -775,23 +738,19 @@ function validateImage(file) {
 
 function formatPrice(price) {
   const number = Number(price);
-
   if (!Number.isFinite(number)) return "Rp0";
-
   return "Rp" + number.toLocaleString("id-ID");
 }
 
-/* =================================
-   URL HALAMAN DETAIL ARTIKEL
-   Penting untuk GitHub Pages project site.
-================================= */
-
 function getArticleDetailUrl(articleId) {
   const url = new URL("./artikel-detail.html", window.location.href);
-
   url.searchParams.set("id", articleId);
-
   return url.href;
+}
+
+function isPublished(article) {
+  return article.published === true ||
+    article.status === "published";
 }
 
 /* =================================
@@ -802,7 +761,6 @@ function releaseProductPreview() {
   if (productPreviewUrl) {
     URL.revokeObjectURL(productPreviewUrl);
   }
-
   productPreviewUrl = null;
 }
 
@@ -813,11 +771,9 @@ function showProductPreview(file) {
     productPreviewUrl = URL.createObjectURL(file);
     $("imagePreview").src = productPreviewUrl;
     $("previewWrap").hidden = false;
-
   } else if (editingImageUrl) {
     $("imagePreview").src = editingImageUrl;
     $("previewWrap").hidden = false;
-
   } else {
     $("imagePreview").removeAttribute("src");
     $("previewWrap").hidden = true;
@@ -832,7 +788,6 @@ function releaseArticlePreview() {
   if (articlePreviewUrl) {
     URL.revokeObjectURL(articlePreviewUrl);
   }
-
   articlePreviewUrl = null;
 }
 
@@ -843,11 +798,9 @@ function showArticlePreview(file) {
     articlePreviewUrl = URL.createObjectURL(file);
     $("articleImagePreview").src = articlePreviewUrl;
     $("articlePreviewWrap").hidden = false;
-
   } else if (editingArticleImageUrl) {
     $("articleImagePreview").src = editingArticleImageUrl;
     $("articlePreviewWrap").hidden = false;
-
   } else {
     $("articleImagePreview").removeAttribute("src");
     $("articlePreviewWrap").hidden = true;
@@ -855,7 +808,7 @@ function showArticlePreview(file) {
 }
 
 /* =================================
-   PILIH FOTO PRODUK
+   PILIH FOTO
 ================================= */
 
 $("image").addEventListener("change", () => {
@@ -878,10 +831,6 @@ $("image").addEventListener("change", () => {
   showProductPreview(file);
   showMessage("formMsg", "Foto produk siap diunggah.", "info");
 });
-
-/* =================================
-   PILIH FOTO ARTIKEL
-================================= */
 
 $("articleImage").addEventListener("change", () => {
   const file = $("articleImage").files?.[0];
@@ -910,7 +859,6 @@ $("articleImage").addEventListener("change", () => {
 
 try {
   const app = initializeApp(firebaseConfig);
-
   auth = getAuth(app);
   db = getFirestore(app);
 
@@ -933,10 +881,7 @@ try {
 
 async function uploadImage(file) {
   const validationError = validateImage(file);
-
-  if (validationError) {
-    throw new Error(validationError);
-  }
+  if (validationError) throw new Error(validationError);
 
   if (!requireAdmin()) {
     throw new Error("Sesi administrator tidak valid. Silakan login kembali.");
@@ -950,7 +895,6 @@ async function uploadImage(file) {
     `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
 
   const formData = new FormData();
-
   formData.append("file", file);
   formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
 
@@ -969,17 +913,17 @@ async function uploadImage(file) {
         body: formData,
         signal: controller.signal
       });
-
     } catch (error) {
       if (error.name === "AbortError") {
         throw new Error(
-          "Unggahan foto melewati batas waktu 60 detik. Periksa koneksi internet."
+          "Unggahan melewati batas waktu 60 detik. Periksa koneksi internet."
         );
       }
 
+      console.error("Cloudinary network error:", error);
+
       throw new Error(
-        "Tidak dapat menghubungi Cloudinary. Periksa koneksi internet. " +
-        (error.message || "")
+        "Tidak dapat menghubungi Cloudinary. Periksa koneksi internet, pemblokir jaringan, atau pengaturan browser."
       );
     }
 
@@ -987,7 +931,6 @@ async function uploadImage(file) {
 
     try {
       result = await response.json();
-
     } catch {
       throw new Error(
         `Respons Cloudinary tidak dapat dibaca. Kode HTTP: ${response.status}.`
@@ -995,7 +938,7 @@ async function uploadImage(file) {
     }
 
     if (!response.ok) {
-      console.error("Cloudinary error:", result);
+      console.error("Cloudinary response:", result);
 
       throw new Error(
         result?.error?.message ||
@@ -1029,7 +972,6 @@ async function uploadImage(file) {
 ================================= */
 
 if (auth && db) {
-
   onAuthStateChanged(auth, async user => {
     const checkId = ++authCheckId;
 
@@ -1078,9 +1020,7 @@ if (auth && db) {
     if (checkId !== authCheckId || signingOut) return;
 
     currentUser = user;
-
-    $("userEmail").textContent =
-      user.email || "Administrator";
+    $("userEmail").textContent = user.email || "Administrator";
 
     $("gate").hidden = true;
     $("app").hidden = false;
@@ -1092,7 +1032,6 @@ if (auth && db) {
 
   }, error => {
     console.error("Auth state error:", error);
-
     currentUser = null;
 
     showGate(
@@ -1109,7 +1048,6 @@ if (auth && db) {
 
 $("logout").addEventListener("click", async () => {
   if (signingOut || !auth) return;
-
   if (!confirm("Apakah Anda yakin ingin keluar?")) return;
 
   signingOut = true;
@@ -1121,12 +1059,10 @@ $("logout").addEventListener("click", async () => {
   try {
     await signOut(auth);
     location.replace("./login.html");
-
   } catch (error) {
     console.error("Logout error:", error);
 
     signingOut = false;
-
     $("logout").disabled = false;
     $("logout").textContent = "Keluar";
 
@@ -1149,7 +1085,6 @@ async function loadProducts() {
     );
 
     const snapshot = await getDocs(productsRef);
-
     if (!requireAdmin()) return;
 
     products = snapshot.docs.map(item => ({
@@ -1180,7 +1115,7 @@ async function loadProducts() {
 }
 
 /* =================================
-   TAMPILKAN DAFTAR PRODUK
+   DAFTAR PRODUK
 ================================= */
 
 function renderProducts() {
@@ -1201,12 +1136,9 @@ function renderProducts() {
       makeElement(
         "p",
         "empty",
-        products.length
-          ? "Produk tidak ditemukan."
-          : "Belum ada produk."
+        products.length ? "Produk tidak ditemukan." : "Belum ada produk."
       )
     );
-
     return;
   }
 
@@ -1217,7 +1149,6 @@ function renderProducts() {
 
 function createProductRow(product) {
   const row = makeElement("article", "row");
-
   const image = document.createElement("img");
 
   image.alt = "Foto " + (product.name || "produk");
@@ -1244,9 +1175,7 @@ function createProductRow(product) {
   const description = makeElement("p");
 
   description.append(
-    document.createTextNode(
-      (product.category || "Lainnya") + " · "
-    )
+    document.createTextNode((product.category || "Lainnya") + " · ")
   );
 
   description.append(
@@ -1272,9 +1201,7 @@ function createProductRow(product) {
   del.addEventListener("click", async () => {
     if (savingProduct || savingArticle || !requireAdmin()) return;
 
-    if (!confirm(`Hapus produk "${product.name || "ini"}"?`)) {
-      return;
-    }
+    if (!confirm(`Hapus produk "${product.name || "ini"}"?`)) return;
 
     del.disabled = true;
     edit.disabled = true;
@@ -1283,9 +1210,7 @@ function createProductRow(product) {
     try {
       await deleteDoc(doc(db, "products", product.id));
 
-      if (editingId === product.id) {
-        resetProductForm();
-      }
+      if (editingId === product.id) resetProductForm();
 
       products = products.filter(item => item.id !== product.id);
       renderProducts();
@@ -1326,7 +1251,6 @@ function editProduct(product) {
       : "Lainnya";
 
   $("image").value = "";
-
   showProductPreview(null);
 
   $("formTitle").textContent = "Edit Produk";
@@ -1364,9 +1288,7 @@ function resetProductForm(clearMessage = true) {
   $("saveBtn").textContent = "Simpan Produk";
   $("cancelEdit").hidden = true;
 
-  if (clearMessage) {
-    showMessage("formMsg", "");
-  }
+  if (clearMessage) showMessage("formMsg", "");
 }
 
 $("cancelEdit").addEventListener("click", () => {
@@ -1398,11 +1320,12 @@ $("productForm").addEventListener("submit", async event => {
   const file = $("image").files?.[0] || null;
 
   if (!name || name.length > 120) {
-    return showMessage(
+    showMessage(
       "formMsg",
       "Nama produk wajib diisi dan maksimal 120 karakter.",
       "err"
     );
+    return;
   }
 
   if (
@@ -1411,32 +1334,30 @@ $("productForm").addEventListener("submit", async event => {
     price < 0 ||
     price > 1000000000000
   ) {
-    return showMessage(
+    showMessage(
       "formMsg",
       "Masukkan harga berupa angka bulat yang valid.",
       "err"
     );
+    return;
   }
 
   if (!PRODUCT_CATEGORIES.has(category)) {
-    return showMessage(
-      "formMsg",
-      "Kategori produk tidak valid.",
-      "err"
-    );
+    showMessage("formMsg", "Kategori produk tidak valid.", "err");
+    return;
   }
 
   if (file) {
     const error = validateImage(file);
-    if (error) return showMessage("formMsg", error, "err");
+    if (error) {
+      showMessage("formMsg", error, "err");
+      return;
+    }
   }
 
   if (!file && !editingImageUrl) {
-    return showMessage(
-      "formMsg",
-      "Silakan pilih foto produk.",
-      "err"
-    );
+    showMessage("formMsg", "Silakan pilih foto produk.", "err");
+    return;
   }
 
   savingProduct = true;
@@ -1452,7 +1373,6 @@ $("productForm").addEventListener("submit", async event => {
 
     if (file) {
       $("saveBtn").textContent = "Mengunggah foto...";
-
       showMessage(
         "formMsg",
         "Mengunggah foto ke Cloudinary. Mohon tunggu...",
@@ -1467,12 +1387,7 @@ $("productForm").addEventListener("submit", async event => {
     }
 
     $("saveBtn").textContent = "Menyimpan produk...";
-
-    showMessage(
-      "formMsg",
-      "Menyimpan produk ke Firebase...",
-      "info"
-    );
+    showMessage("formMsg", "Menyimpan produk ke Firebase...", "info");
 
     const data = {
       name,
@@ -1484,7 +1399,6 @@ $("productForm").addEventListener("submit", async event => {
 
     if (wasEditing) {
       await updateDoc(doc(db, "products", targetId), data);
-
     } else {
       await addDoc(productsRef, {
         ...data,
@@ -1506,7 +1420,6 @@ $("productForm").addEventListener("submit", async event => {
 
   } catch (error) {
     console.error("Save product:", error);
-
     showMessage("formMsg", getErrorMessage(error), "err");
 
   } finally {
@@ -1537,7 +1450,6 @@ async function loadArticles() {
     );
 
     const snapshot = await getDocs(articlesRef);
-
     if (!requireAdmin()) return;
 
     articles = snapshot.docs.map(item => ({
@@ -1568,18 +1480,7 @@ async function loadArticles() {
 }
 
 /* =================================
-   STATUS ARTIKEL
-================================= */
-
-function isPublished(article) {
-  return (
-    article.published === true ||
-    article.status === "published"
-  );
-}
-
-/* =================================
-   TAMPILKAN DAFTAR ARTIKEL
+   DAFTAR ARTIKEL
 ================================= */
 
 function renderArticles() {
@@ -1600,12 +1501,9 @@ function renderArticles() {
       makeElement(
         "p",
         "empty",
-        articles.length
-          ? "Artikel tidak ditemukan."
-          : "Belum ada artikel."
+        articles.length ? "Artikel tidak ditemukan." : "Belum ada artikel."
       )
     );
-
     return;
   }
 
@@ -1616,20 +1514,16 @@ function renderArticles() {
 
 /* =================================
    BARIS ARTIKEL
-   Tombol Lihat menggunakan URL relatif.
 ================================= */
 
 function createArticleRow(article) {
   const row = makeElement("article", "row");
-
   const image = document.createElement("img");
 
   image.alt = "Sampul " + (article.title || "artikel");
   image.loading = "lazy";
 
-  const imageUrl = safeImageUrl(
-    article.image || article.coverImage
-  );
+  const imageUrl = safeImageUrl(article.image || article.coverImage);
 
   if (imageUrl) {
     image.src = imageUrl;
@@ -1642,7 +1536,6 @@ function createArticleRow(article) {
   });
 
   const details = makeElement("div");
-
   const detailUrl = getArticleDetailUrl(article.id);
 
   const titleLink = document.createElement("a");
@@ -1699,30 +1592,21 @@ function createArticleRow(article) {
   del.addEventListener("click", async () => {
     if (savingProduct || savingArticle || !requireAdmin()) return;
 
-    if (!confirm(`Hapus artikel "${article.title || "ini"}"?`)) {
-      return;
-    }
+    if (!confirm(`Hapus artikel "${article.title || "ini"}"?`)) return;
 
     del.disabled = true;
     edit.disabled = true;
-    view.setAttribute("aria-disabled", "true");
     del.textContent = "Menghapus...";
 
     try {
       await deleteDoc(doc(db, "articles", article.id));
 
-      if (editingArticleId === article.id) {
-        resetArticleForm();
-      }
+      if (editingArticleId === article.id) resetArticleForm();
 
       articles = articles.filter(item => item.id !== article.id);
       renderArticles();
 
-      showMessage(
-        "articleListMsg",
-        "Artikel berhasil dihapus.",
-        "ok"
-      );
+      showMessage("articleListMsg", "Artikel berhasil dihapus.", "ok");
 
     } catch (error) {
       console.error("Delete article:", error);
@@ -1735,7 +1619,6 @@ function createArticleRow(article) {
 
       del.disabled = false;
       edit.disabled = false;
-      view.removeAttribute("aria-disabled");
       del.textContent = "Hapus";
     }
   });
@@ -1772,7 +1655,6 @@ function editArticle(article) {
   $("articlePublished").value = String(isPublished(article));
 
   $("articleImage").value = "";
-
   showArticlePreview(null);
 
   $("articleFormTitle").textContent = "Edit Artikel";
@@ -1810,9 +1692,7 @@ function resetArticleForm(clearMessage = true) {
   $("saveArticleBtn").textContent = "Simpan Artikel";
   $("cancelArticleEdit").hidden = true;
 
-  if (clearMessage) {
-    showMessage("articleMsg", "");
-  }
+  if (clearMessage) showMessage("articleMsg", "");
 }
 
 $("cancelArticleEdit").addEventListener("click", () => {
@@ -1841,56 +1721,56 @@ $("articleForm").addEventListener("submit", async event => {
   const category = $("articleCategory").value;
   const excerpt = $("articleExcerpt").value.trim();
   const content = $("articleContent").value.trim();
-
   const published = $("articlePublished").value === "true";
   const file = $("articleImage").files?.[0] || null;
 
   if (!title || title.length > 160) {
-    return showMessage(
+    showMessage(
       "articleMsg",
       "Judul wajib diisi dan maksimal 160 karakter.",
       "err"
     );
+    return;
   }
 
   if (!ARTICLE_CATEGORIES.has(category)) {
-    return showMessage(
-      "articleMsg",
-      "Kategori artikel tidak valid.",
-      "err"
-    );
+    showMessage("articleMsg", "Kategori artikel tidak valid.", "err");
+    return;
   }
 
   if (!excerpt || excerpt.length > 250) {
-    return showMessage(
+    showMessage(
       "articleMsg",
       "Ringkasan wajib diisi dan maksimal 250 karakter.",
       "err"
     );
+    return;
   }
 
   if (!content || content.length > 30000) {
-    return showMessage(
+    showMessage(
       "articleMsg",
       "Isi artikel wajib diisi dan maksimal 30.000 karakter.",
       "err"
     );
+    return;
   }
 
   if (file) {
     const error = validateImage(file);
-
     if (error) {
-      return showMessage("articleMsg", error, "err");
+      showMessage("articleMsg", error, "err");
+      return;
     }
   }
 
   if (!file && !editingArticleImageUrl) {
-    return showMessage(
+    showMessage(
       "articleMsg",
       "Pilih foto sampul artikel terlebih dahulu.",
       "err"
     );
+    return;
   }
 
   savingArticle = true;
@@ -1961,7 +1841,6 @@ $("articleForm").addEventListener("submit", async event => {
         doc(db, "articles", targetId),
         articleData
       );
-
     } else {
       const newArticle = {
         ...articleData,
@@ -2033,7 +1912,6 @@ window.addEventListener("error", event => {
     event.lineno
   );
 });
-
 </script>
 
 </body>
