@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0757b8">
+<meta name="description" content="Berita dan artikel musik, hiburan, teknologi, dan informasi terbaru dari Roman Yosi Market.">
+<title>Artikel dan Berita | Roman Yosi Market</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fb;color:#172033;font-family:'Plus Jakarta Sans',sans-serif}
+header{background:#0757b8;color:white;padding:24px 18px}
+.wrap{max-width:1100px;margin:auto}
+header h1{font-size:25px;margin:0 0 8px}
+header p{margin:0;color:#dbeafe;font-size:14px}
+nav{background:white;padding:13px 18px;border-bottom:1px solid #e5eaf1}
+nav a{color:#0757b8;text-decoration:none;font-weight:700;font-size:14px}
+main{max-width:1100px;margin:28px auto;padding:0 16px}
+.heading{margin-bottom:20px}
+.heading h2{font-size:22px;margin:0 0 7px}
+.heading p{font-size:13px;color:#64748b;margin:0}
+.search{width:100%;padding:14px 16px;border:1px solid #dbe2ea;border-radius:12px;font:inherit;margin-bottom:22px;background:white;outline:none}
+.search:focus{border-color:#0757b8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{background:white;border:1px solid #e7edf5;border-radius:15px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 25px #0f172a12}
+.cover{width:100%;height:190px;object-fit:cover;background:#e2e8f0;display:block}
+.card-body{padding:17px}
+.category{font-size:11px;color:#0757b8;font-weight:800;text-transform:uppercase}
+.card h3{font-size:17px;line-height:1.5;margin:9px 0}
+.card h3 a{color:#172033;text-decoration:none}
+.card h3 a:hover{color:#0757b8}
+.desc{font-size:13px;color:#64748b;line-height:1.7}
+.meta{font-size:11px;color:#94a3b8;margin-top:14px}
+.read{display:inline-block;margin-top:14px;background:#0757b8;color:white;text-decoration:none;padding:10px 15px;border-radius:8px;font-size:12px;font-weight:700}
+.state{background:white;border-radius:12px;padding:25px;text-align:center;color:#64748b;font-size:14px}
+footer{text-align:center;padding:28px 15px;color:#94a3b8;font-size:12px}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="wrap">
+<h1>Roman Yosi Market</h1>
+<p>Musik, hiburan, teknologi, dan informasi terbaru.</p>
+</div>
+</header>
+
+<nav>
+<div class="wrap">
+<a href="index.html">← Kembali ke Beranda</a>
+</div>
+</nav>
+
+<main>
+<div class="heading">
+<h2>Artikel dan Berita</h2>
+<p>Temukan informasi dan artikel terbaru.</p>
+</div>
+
+<input id="search" class="search" type="search" placeholder="Cari judul artikel...">
+
+<div id="status" class="state">Memuat artikel...</div>
+<div id="articles" class="grid"></div>
+</main>
+
+<footer>© <span id="year"></span> Roman Yosi Market. Semua hak dilindungi.</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import {
+ getFirestore, collection, getDocs
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
+ authDomain: "project-64e53280-0320-4925-817.firebaseapp.com",
+ projectId: "project-64e53280-0320-4925-817",
+ storageBucket: "project-64e53280-0320-4925-817.firebasestorage.app",
+ messagingSenderId: "96614795621",
+ appId: "1:96614795621:web:6a9ef68200dfb1ee75798c",
+ measurementId: "G-RC24S1KB5W"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const statusBox = document.getElementById("status");
+const articlesBox = document.getElementById("articles");
+const searchBox = document.getElementById("search");
+
+let allArticles = [];
+
+function getField(data, names, fallback = "") {
+ for (const name of names) {
+   if (data[name] !== undefined && data[name] !== null && data[name] !== "") {
+     return data[name];
+   }
+ }
+ return fallback;
+}
+
+function getDate(data) {
+ const value = getField(data, ["createdAt", "publishedAt", "updatedAt", "date"]);
+ if (!value) return "";
+ try {
+   const date = value.toDate ? value.toDate() : new Date(value);
+   if (isNaN(date.getTime())) return "";
+   return date.toLocaleDateString("id-ID", {
+     day:"numeric", month:"long", year:"numeric"
+   });
+ } catch {
+   return "";
+ }
+}
+
+function isPublished(data) {
+ const value = String(getField(data, ["status", "publicationStatus"], "")).toLowerCase();
+ if (["draft", "unpublished", "drafted"].includes(value)) return false;
+ if (data.published === false || data.isPublished === false) return false;
+ return true;
+}
+
+function renderArticles(list) {
+ articlesBox.innerHTML = "";
+
+ if (!list.length) {
+   statusBox.style.display = "block";
+   statusBox.textContent = "Belum ada artikel yang diterbitkan.";
+   return;
+ }
+
+ statusBox.style.display = "none";
+
+ list.forEach(article => {
+   const data = article.data;
+   const title = getField(data, ["title", "judul", "name"], "Tanpa Judul");
+   const category = getField(data, ["category", "kategori"], "Artikel");
+   const image = getField(data, ["image", "cover", "imageUrl", "thumbnail", "photo"]);
+   const description = getField(data, ["excerpt", "description", "summary", "ringkasan"], "");
+   const date = getDate(data);
+
+   const card = document.createElement("article");
+   card.className = "card";
+
+   if (image) {
+     const img = document.createElement("img");
+     img.className = "cover";
+     img.src = image;
+     img.alt = title;
+     img.loading = "lazy";
+     img.onerror = () => {
+       img.style.display = "none";
+     };
+     card.appendChild(img);
+   }
+
+   const body = document.createElement("div");
+   body.className = "card-body";
+
+   const cat = document.createElement("div");
+   cat.className = "category";
+   cat.textContent = category;
+
+   const heading = document.createElement("h3");
+   const link = document.createElement("a");
+   link.href = "artikel-detail.html?id=" + encodeURIComponent(article.id);
+   link.textContent = title;
+   heading.appendChild(link);
+
+   const desc = document.createElement("p");
+   desc.className = "desc";
+   desc.textContent = description || "Baca artikel selengkapnya.";
+
+   const meta = document.createElement("div");
+   meta.className = "meta";
+   meta.textContent = date ? "Terbit · " + date : "Artikel terbaru";
+
+   const button = document.createElement("a");
+   button.className = "read";
+   button.href = link.href;
+   button.textContent = "Baca Selengkapnya →";
+
+   body.append(cat, heading, desc, meta, button);
+   card.appendChild(body);
+   articlesBox.appendChild(card);
+ });
+}
+
+async function loadArticles() {
+ statusBox.style.display = "block";
+ statusBox.textContent = "Memuat artikel...";
+
+ try {
+   const snapshot = await getDocs(collection(db, "articles"));
+
+   allArticles = snapshot.docs
+     .map(doc => ({id:doc.id, data:doc.data()}))
+     .filter(article => isPublished(article.data))
+     .sort((a,b) => {
+       const dateA = getField(a.data, ["createdAt", "publishedAt"]);
+       const dateB = getField(b.data, ["createdAt", "publishedAt"]);
+       const timeA = dateA?.toMillis ? dateA.toMillis() : new Date(dateA || 0).getTime();
+       const timeB = dateB?.toMillis ? dateB.toMillis() : new Date(dateB || 0).getTime();
+       return timeB - timeA;
+     });
+
+   renderArticles(allArticles);
+ } catch(error) {
+   console.error(error);
+   statusBox.textContent =
+     "Artikel belum dapat dimuat. Periksa Firestore Rules dan nama koleksi articles.";
+ }
+}
+
+searchBox.addEventListener("input", () => {
+ const keyword = searchBox.value.toLowerCase().trim();
+ const filtered = allArticles.filter(article => {
+   const title = getField(article.data, ["title", "judul", "name"], "");
+   return String(title).toLowerCase().includes(keyword);
+ });
+ renderArticles(filtered);
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+loadArticles();
+</script>
+
+</body>
+</html>
