@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0757b8">
+<meta name="description" content="Baca artikel lengkap Roman Yosi Market.">
+<title>Detail Artikel | Roman Yosi Market</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fb;color:#172033;font-family:'Plus Jakarta Sans',sans-serif}
+header{background:#0757b8;color:white;padding:24px 18px}
+.wrap{max-width:850px;margin:auto}
+header h1{font-size:23px;margin:0 0 7px}
+header p{font-size:13px;color:#dbeafe;margin:0}
+nav{background:white;padding:14px 18px;border-bottom:1px solid #e5eaf1}
+nav a{color:#0757b8;text-decoration:none;font-size:13px;font-weight:700}
+main{max-width:850px;margin:28px auto;padding:0 16px}
+.article{background:white;border-radius:16px;padding:25px;border:1px solid #e7edf5}
+.category{font-size:12px;font-weight:800;color:#0757b8;text-transform:uppercase}
+h2{font-size:29px;line-height:1.4;margin:12px 0}
+.meta{font-size:12px;color:#94a3b8;margin-bottom:22px}
+.cover{width:100%;max-height:430px;object-fit:cover;border-radius:12px;margin-bottom:22px}
+.content{font-size:15px;line-height:1.9;color:#334155;white-space:pre-wrap;overflow-wrap:anywhere}
+.content p{margin:0 0 17px}
+.state{background:white;border-radius:12px;padding:25px;text-align:center;color:#64748b;font-size:14px}
+.back{display:inline-block;margin-top:25px;color:#0757b8;font-weight:700;text-decoration:none;font-size:13px}
+footer{text-align:center;padding:30px 15px;color:#94a3b8;font-size:12px}
+@media(max-width:600px){
+ .article{padding:18px}
+ h2{font-size:23px}
+ .content{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="wrap">
+<h1>Roman Yosi Market</h1>
+<p>Musik, hiburan, teknologi, dan informasi.</p>
+</div>
+</header>
+
+<nav>
+<div class="wrap">
+<a href="artikel.html">← Kembali ke Daftar Artikel</a>
+</div>
+</nav>
+
+<main>
+<div id="status" class="state">Memuat artikel...</div>
+
+<article id="article" class="article" hidden>
+<div id="category" class="category"></div>
+<h2 id="title"></h2>
+<div id="meta" class="meta"></div>
+<img id="cover" class="cover" alt="" hidden>
+<div id="content" class="content"></div>
+<a class="back" href="artikel.html">← Kembali ke semua artikel</a>
+</article>
+</main>
+
+<footer>© <span id="year"></span> Roman Yosi Market. Semua hak dilindungi.</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import {
+ getFirestore, doc, getDoc
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
+ authDomain: "project-64e53280-0320-4925-817.firebaseapp.com",
+ projectId: "project-64e53280-0320-4925-817",
+ storageBucket: "project-64e53280-0320-4925-817.firebasestorage.app",
+ messagingSenderId: "96614795621",
+ appId: "1:96614795621:web:6a9ef68200dfb1ee75798c",
+ measurementId: "G-RC24S1KB5W"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const statusBox = document.getElementById("status");
+const articleBox = document.getElementById("article");
+
+function getField(data, names, fallback = "") {
+ for (const name of names) {
+   if (data[name] !== undefined && data[name] !== null && data[name] !== "") {
+     return data[name];
+   }
+ }
+ return fallback;
+}
+
+function formatDate(data) {
+ const value = getField(data, ["createdAt", "publishedAt", "updatedAt", "date"]);
+ if (!value) return "";
+ try {
+   const date = value.toDate ? value.toDate() : new Date(value);
+   if (isNaN(date.getTime())) return "";
+   return date.toLocaleDateString("id-ID", {
+     day:"numeric", month:"long", year:"numeric"
+   });
+ } catch {
+   return "";
+ }
+}
+
+async function loadArticle() {
+ const params = new URLSearchParams(window.location.search);
+ const id = params.get("id");
+
+ if (!id) {
+   statusBox.textContent = "ID artikel tidak ditemukan.";
+   return;
+ }
+
+ try {
+   const snapshot = await getDoc(doc(db, "articles", id));
+
+   if (!snapshot.exists()) {
+     statusBox.textContent = "Artikel tidak ditemukan.";
+     return;
+   }
+
+   const data = snapshot.data();
+
+   const status = String(getField(data, ["status", "publicationStatus"], "")).toLowerCase();
+   if (["draft", "unpublished", "drafted"].includes(status) ||
+       data.published === false || data.isPublished === false) {
+     statusBox.textContent = "Artikel ini belum diterbitkan.";
+     return;
+   }
+
+   const title = getField(data, ["title", "judul", "name"], "Tanpa Judul");
+   const category = getField(data, ["category", "kategori"], "Artikel");
+   const content = getField(data, ["content", "body", "article", "isi", "text", "description"], "");
+   const image = getField(data, ["image", "cover", "imageUrl", "thumbnail", "photo"]);
+   const date = formatDate(data);
+
+   document.title = title + " | Roman Yosi Market";
+   document.getElementById("title").textContent = title;
+   document.getElementById("category").textContent = category;
+   document.getElementById("meta").textContent =
+     date ? "Diterbitkan · " + date : "Roman Yosi Market";
+
+   document.getElementById("content").textContent =
+     content || "Isi artikel belum tersedia.";
+
+   if (image) {
+     const cover = document.getElementById("cover");
+     cover.src = image;
+     cover.alt = title;
+     cover.hidden = false;
+     cover.onerror = () => cover.hidden = true;
+   }
+
+   statusBox.hidden = true;
+   articleBox.hidden = false;
+
+ } catch(error) {
+   console.error(error);
+   statusBox.textContent =
+     "Artikel gagal dimuat. Periksa Firestore Rules dan koneksi Firebase.";
+ }
+}
+
+document.getElementById("year").textContent = new Date().getFullYear();
+loadArticle();
+</script>
+
+</body>
+</html>
