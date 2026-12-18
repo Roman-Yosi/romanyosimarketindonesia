@@ -12,340 +12,82 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --blue:#0057b8;
-  --dark:#003f87;
-  --sky:#e6f1fd;
-  --ink:#14213d;
-  --muted:#5b6b82;
-  --line:#dbe3ee;
-  --bg:#f4f7fb;
-  --err:#b00020;
-  --success:#17713a;
-  --price:#d62828;
-  --font:"Plus Jakarta Sans",system-ui,sans-serif;
+:root{
+  --blue:#0057b8;--dark:#003f87;--sky:#e6f1fd;
+  --ink:#14213d;--muted:#5b6b82;--line:#dbe3ee;
+  --bg:#f4f7fb;--err:#b00020;--success:#17713a;
+  --price:#d62828;--font:"Plus Jakarta Sans",system-ui,sans-serif
 }
-
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-
-body{
-  font-family:var(--font);
-  background:var(--bg);
-  color:var(--ink);
-  line-height:1.5;
-}
-
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.5}
 button,input,select,textarea{font:inherit}
 button{touch-action:manipulation}
 :focus-visible{outline:3px solid #ffb703;outline-offset:3px}
-
-header{
-  background:var(--blue);
-  color:white;
-  padding:14px 20px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-}
-
+header{background:var(--blue);color:white;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .logo{font-size:19px;font-weight:800}
-
-.who{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-  font-size:13px;
-}
-
-.who a,.who button{
-  color:white;
-  font:inherit;
-  font-weight:700;
-  background:#ffffff25;
-  border:0;
-  border-radius:8px;
-  padding:9px 13px;
-  text-decoration:none;
-  cursor:pointer;
-}
-
+.who{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}
+.who a,.who button{color:white;font:inherit;font-weight:700;background:#ffffff25;border:0;border-radius:8px;padding:9px 13px;text-decoration:none;cursor:pointer}
 .who a:hover,.who button:hover{background:#ffffff40}
 .who button:disabled{opacity:.6;cursor:wait}
-
-main{
-  max-width:1000px;
-  margin:auto;
-  padding:28px 20px 56px;
-  display:grid;
-  gap:24px;
-}
-
-.panel{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:22px;
-  box-shadow:0 3px 15px #14213d09;
-}
-
+main{max-width:1000px;margin:auto;padding:28px 20px 56px;display:grid;gap:24px}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 3px 15px #14213d09}
 h2{font-size:21px;font-weight:800;margin-bottom:16px}
-
-form{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:14px 16px;
-}
-
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
 .full{grid-column:1/-1}
-
-label{
-  display:block;
-  font-weight:700;
-  font-size:14px;
-  margin-bottom:6px;
-}
-
-input,select,textarea{
-  width:100%;
-  padding:12px 13px;
-  border:1.5px solid var(--line);
-  border-radius:10px;
-  font-size:15px;
-  background:white;
-  color:var(--ink);
-}
-
+label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+input,select,textarea{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;background:white;color:var(--ink)}
 textarea{resize:vertical;min-height:150px;line-height:1.7}
-
-input:focus,select:focus,textarea:focus{
-  outline:none;
-  border-color:var(--blue);
-  box-shadow:0 0 0 3px var(--sky);
-}
-
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--sky)}
 input[type=file]{padding:10px;background:#f8fbff}
-
-.hint{
-  font-size:12px;
-  color:var(--muted);
-  margin-top:6px;
-}
-
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
-
-.btn{
-  padding:12px 20px;
-  border:0;
-  border-radius:10px;
-  background:var(--blue);
-  color:white;
-  font-weight:800;
-  cursor:pointer;
-}
-
+.btn{padding:12px 20px;border:0;border-radius:10px;background:var(--blue);color:white;font-weight:800;cursor:pointer}
 .btn:hover{background:var(--dark)}
 .btn:disabled{opacity:.6;cursor:wait}
-
 .btn-secondary{background:#e9eef5;color:var(--ink)}
 .btn-secondary:hover{background:#dce5ef}
-
-.msg{
-  min-height:20px;
-  font-size:13px;
-  font-weight:600;
-  overflow-wrap:anywhere;
-  white-space:pre-wrap;
-}
-
-.msg.err{color:var(--err)}
-.msg.ok{color:var(--success)}
-.msg.info{color:var(--blue)}
-
+.msg{min-height:20px;font-size:13px;font-weight:600;overflow-wrap:anywhere;white-space:pre-wrap}
+.msg.err{color:var(--err)}.msg.ok{color:var(--success)}.msg.info{color:var(--blue)}
 .preview-wrap{margin-top:12px}
-
-.preview-wrap img{
-  width:180px;
-  height:180px;
-  object-fit:cover;
-  border-radius:12px;
-  border:1px solid var(--line);
-  background:var(--sky);
-}
-
-.preview-label{
-  font-size:12px;
-  color:var(--muted);
-  margin-bottom:6px;
-}
-
-.list-tools{
-  display:flex;
-  gap:12px;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:16px;
-  flex-wrap:wrap;
-}
-
+.preview-wrap img{width:180px;height:180px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--sky)}
+.preview-label{font-size:12px;color:var(--muted);margin-bottom:6px}
+.list-tools{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap}
 .list-tools input{max-width:350px}
-
-.count{
-  color:var(--muted);
-  font-size:13px;
-  font-weight:600;
-}
-
+.count{color:var(--muted);font-size:13px;font-weight:600}
 .list{display:grid;gap:11px}
-
-.row{
-  display:grid;
-  grid-template-columns:76px minmax(0,1fr) auto;
-  gap:14px;
-  align-items:center;
-  border:1px solid var(--line);
-  border-radius:11px;
-  padding:11px;
-  min-width:0;
-}
-
-.row img{
-  width:76px;
-  height:65px;
-  object-fit:cover;
-  border-radius:8px;
-  background:var(--sky);
-}
-
-.row h3{
-  font-size:14px;
-  font-weight:800;
-  overflow-wrap:anywhere;
-}
-
-.row p{
-  font-size:12px;
-  color:var(--muted);
-  margin-top:3px;
-  overflow-wrap:anywhere;
-}
-
+.row{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:11px;padding:11px;min-width:0}
+.row img{width:76px;height:65px;object-fit:cover;border-radius:8px;background:var(--sky)}
+.row h3{font-size:14px;font-weight:800;overflow-wrap:anywhere}
+.row p{font-size:12px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
 .row .price{color:var(--price);font-weight:800}
-
-.row-actions{
-  display:flex;
-  gap:7px;
-  flex-wrap:wrap;
-  justify-content:flex-end;
-}
-
-.small-btn{
-  padding:8px 11px;
-  border-radius:8px;
-  font-size:12px;
-  font-weight:700;
-  cursor:pointer;
-  border:1px solid var(--line);
-  background:white;
-  text-decoration:none;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-}
-
+.row-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.small-btn{padding:8px 11px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid var(--line);background:white;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .edit,.view{color:var(--blue);border-color:#b7d3f5}
 .edit:hover,.view:hover{background:var(--sky)}
 .del{color:var(--err);border-color:#f0b4bc}
 .del:hover{background:#fdecee}
 .small-btn:disabled{opacity:.5;cursor:wait}
-
-.empty{
-  text-align:center;
-  color:var(--muted);
-  padding:26px 12px;
-  font-size:14px;
-}
-
-.status{
-  display:inline-block;
-  font-size:11px;
-  font-weight:800;
-  padding:3px 8px;
-  border-radius:20px;
-  background:#e5f6eb;
-  color:var(--success);
-  margin-top:5px;
-}
-
+.empty{text-align:center;color:var(--muted);padding:26px 12px;font-size:14px}
+.status{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:20px;background:#e5f6eb;color:var(--success);margin-top:5px}
 .status.draft{background:#fff2d8;color:#8a5a00}
-
-#gate{
-  min-height:70vh;
-  display:grid;
-  place-items:center;
-  padding:20px;
-  text-align:center;
-  color:var(--muted);
-  font-size:14px;
-}
-
-.gate-inner{
-  display:grid;
-  justify-items:center;
-  gap:12px;
-  max-width:380px;
-}
-
-.spinner{
-  width:32px;
-  height:32px;
-  border:3px solid var(--line);
-  border-top-color:var(--blue);
-  border-radius:50%;
-  animation:spin .8s linear infinite;
-}
-
+#gate{min-height:70vh;display:grid;place-items:center;padding:20px;text-align:center;color:var(--muted);font-size:14px}
+.gate-inner{display:grid;justify-items:center;gap:12px;max-width:380px}
+.spinner{width:32px;height:32px;border:3px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-
-.footer{
-  text-align:center;
-  color:var(--muted);
-  font-size:11px;
-  padding:0 15px 25px;
-}
-
-.section-note{
-  font-size:13px;
-  color:var(--muted);
-  margin-top:-9px;
-  margin-bottom:16px;
-}
-
+.footer{text-align:center;color:var(--muted);font-size:11px;padding:0 15px 25px}
+.section-note{font-size:13px;color:var(--muted);margin-top:-9px;margin-bottom:16px}
 @media(max-width:640px){
-  header{padding:13px 15px}
-  .logo{font-size:17px}
-  .who{width:100%}
-  .who a,.who button{flex:1;text-align:center}
+  header{padding:13px 15px}.logo{font-size:17px}
+  .who{width:100%}.who a,.who button{flex:1;text-align:center}
   main{padding:18px 12px 40px;gap:17px}
   .panel{padding:17px 14px}
-  form{grid-template-columns:1fr}
-  .full{grid-column:1}
-  .list-tools{align-items:stretch}
-  .list-tools input{max-width:none}
-  .row{
-    grid-template-columns:58px minmax(0,1fr);
-    gap:10px;
-  }
+  form{grid-template-columns:1fr}.full{grid-column:1}
+  .list-tools{align-items:stretch}.list-tools input{max-width:none}
+  .row{grid-template-columns:58px minmax(0,1fr);gap:10px}
   .row img{width:58px;height:54px}
-  .row-actions{
-    grid-column:1/-1;
-    justify-content:flex-start;
-  }
-  .small-btn{flex:1}
-  h2{font-size:19px}
+  .row-actions{grid-column:1/-1;justify-content:flex-start}
+  .small-btn{flex:1}h2{font-size:19px}
 }
 </style>
 </head>
@@ -361,7 +103,6 @@ input[type=file]{padding:10px;background:#f8fbff}
 </div>
 
 <div id="app" hidden>
-
 <header>
   <div class="logo">Roman Yosi Market</div>
   <div class="who">
@@ -373,24 +114,17 @@ input[type=file]{padding:10px;background:#f8fbff}
 </header>
 
 <main>
-
 <section class="panel">
   <h2 id="formTitle">Tambah Produk</h2>
-
   <form id="productForm">
     <div class="full">
       <label for="name">Nama Produk</label>
-      <input id="name" type="text" maxlength="120"
-        placeholder="Masukkan nama produk" required>
+      <input id="name" type="text" maxlength="120" placeholder="Masukkan nama produk" required>
     </div>
-
     <div>
       <label for="price">Harga (Rp)</label>
-      <input id="price" type="number" min="0"
-        max="1000000000000" step="1"
-        inputmode="numeric" placeholder="Contoh: 150000" required>
+      <input id="price" type="number" min="0" max="1000000000000" step="1" inputmode="numeric" placeholder="Contoh: 150000" required>
     </div>
-
     <div>
       <label for="category">Kategori</label>
       <select id="category" required>
@@ -401,28 +135,19 @@ input[type=file]{padding:10px;background:#f8fbff}
         <option value="Lainnya">Lainnya</option>
       </select>
     </div>
-
     <div class="full">
       <label for="image">Foto Produk</label>
-      <input id="image" type="file"
-        accept="image/jpeg,image/png,image/webp">
-      <p class="hint">
-        JPG, PNG, atau WebP. Maksimal 5 MB.
-        Foto lama tetap digunakan saat mengedit jika tidak memilih foto baru.
-      </p>
-
+      <input id="image" type="file" accept="image/jpeg,image/png,image/webp">
+      <p class="hint">JPG, PNG, atau WebP. Maksimal 5 MB. Foto lama tetap digunakan jika tidak memilih foto baru.</p>
       <div class="preview-wrap" id="previewWrap" hidden>
         <p class="preview-label">Pratinjau foto:</p>
         <img id="imagePreview" alt="Pratinjau foto produk">
       </div>
     </div>
-
     <div class="full actions">
       <button class="btn" type="submit" id="saveBtn">Simpan Produk</button>
-      <button class="btn btn-secondary" type="button"
-        id="cancelEdit" hidden>Batal Edit</button>
+      <button class="btn btn-secondary" type="button" id="cancelEdit" hidden>Batal Edit</button>
     </div>
-
     <p class="msg full" id="formMsg" role="status" aria-live="polite"></p>
   </form>
 </section>
@@ -430,30 +155,21 @@ input[type=file]{padding:10px;background:#f8fbff}
 <section class="panel">
   <h2>Daftar Produk</h2>
   <div class="list-tools">
-    <input type="search" id="search"
-      placeholder="Cari nama atau kategori produk..."
-      aria-label="Cari produk">
+    <input type="search" id="search" placeholder="Cari nama atau kategori produk..." aria-label="Cari produk">
     <span class="count" id="count">0 produk</span>
   </div>
-  <div class="list" id="list" aria-live="polite">
-    <p class="empty">Memuat produk...</p>
-  </div>
+  <div class="list" id="list" aria-live="polite"><p class="empty">Memuat produk...</p></div>
   <p class="msg" id="listMsg" role="status" aria-live="polite"></p>
 </section>
 
 <section class="panel">
   <h2 id="articleFormTitle">Buat Artikel dan Berita</h2>
-  <p class="section-note">
-    Tulis artikel untuk ditampilkan di halaman Artikel Roman Yosi Market.
-  </p>
-
+  <p class="section-note">Tulis artikel untuk ditampilkan di halaman Artikel Roman Yosi Market.</p>
   <form id="articleForm">
     <div class="full">
       <label for="articleTitle">Judul Artikel</label>
-      <input id="articleTitle" type="text" maxlength="160"
-        placeholder="Masukkan judul artikel" required>
+      <input id="articleTitle" type="text" maxlength="160" placeholder="Masukkan judul artikel" required>
     </div>
-
     <div>
       <label for="articleCategory">Kategori</label>
       <select id="articleCategory" required>
@@ -464,7 +180,6 @@ input[type=file]{padding:10px;background:#f8fbff}
         <option value="Berita">Berita</option>
       </select>
     </div>
-
     <div>
       <label for="articlePublished">Status Artikel</label>
       <select id="articlePublished">
@@ -472,41 +187,28 @@ input[type=file]{padding:10px;background:#f8fbff}
         <option value="false">Simpan sebagai draf</option>
       </select>
     </div>
-
     <div class="full">
       <label for="articleImage">Foto Sampul Artikel</label>
-      <input id="articleImage" type="file"
-        accept="image/jpeg,image/png,image/webp">
-      <p class="hint">
-        JPG, PNG, atau WebP. Maksimal 5 MB.
-        Foto lama tetap digunakan saat mengedit jika tidak memilih foto baru.
-      </p>
-
+      <input id="articleImage" type="file" accept="image/jpeg,image/png,image/webp">
+      <p class="hint">JPG, PNG, atau WebP. Maksimal 5 MB. Foto lama tetap digunakan jika tidak memilih foto baru.</p>
       <div class="preview-wrap" id="articlePreviewWrap" hidden>
         <p class="preview-label">Pratinjau foto artikel:</p>
         <img id="articleImagePreview" alt="Pratinjau foto artikel">
       </div>
     </div>
-
     <div class="full">
       <label for="articleExcerpt">Ringkasan Artikel</label>
-      <input id="articleExcerpt" type="text" maxlength="250"
-        placeholder="Ringkasan singkat artikel" required>
+      <input id="articleExcerpt" type="text" maxlength="250" placeholder="Ringkasan singkat artikel" required>
     </div>
-
     <div class="full">
       <label for="articleContent">Isi Artikel</label>
-      <textarea id="articleContent" rows="10" maxlength="30000"
-        placeholder="Tulis isi artikel di sini..." required></textarea>
+      <textarea id="articleContent" rows="10" maxlength="30000" placeholder="Tulis isi artikel di sini..." required></textarea>
       <p class="hint">Maksimal 30.000 karakter.</p>
     </div>
-
     <div class="full actions">
       <button class="btn" type="submit" id="saveArticleBtn">Simpan Artikel</button>
-      <button class="btn btn-secondary" type="button"
-        id="cancelArticleEdit" hidden>Batal Edit</button>
+      <button class="btn btn-secondary" type="button" id="cancelArticleEdit" hidden>Batal Edit</button>
     </div>
-
     <p class="msg full" id="articleMsg" role="status" aria-live="polite"></p>
   </form>
 </section>
@@ -514,1405 +216,824 @@ input[type=file]{padding:10px;background:#f8fbff}
 <section class="panel">
   <h2>Daftar Artikel</h2>
   <div class="list-tools">
-    <input type="search" id="articleSearch"
-      placeholder="Cari judul atau kategori artikel..."
-      aria-label="Cari artikel">
+    <input type="search" id="articleSearch" placeholder="Cari judul atau kategori artikel..." aria-label="Cari artikel">
     <span class="count" id="articleCount">0 artikel</span>
   </div>
-  <div class="list" id="articleList" aria-live="polite">
-    <p class="empty">Memuat artikel...</p>
-  </div>
+  <div class="list" id="articleList" aria-live="polite"><p class="empty">Memuat artikel...</p></div>
   <p class="msg" id="articleListMsg" role="status" aria-live="polite"></p>
 </section>
-
 </main>
 
-<div class="footer">
-  © <span id="year"></span> Roman Yosi Market. Hak cipta dilindungi.
-</div>
-
+<div class="footer">© <span id="year"></span> Roman Yosi Market. Hak cipta dilindungi.</div>
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import {
-  getAuth,
-  onAuthStateChanged,
-  signOut
-} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-
-import {
-  getFirestore,
-  collection,
-  getDocs,
-  addDoc,
-  updateDoc,
-  deleteDoc,
-  deleteField,
-  doc,
-  serverTimestamp
+  getFirestore,collection,getDocs,addDoc,updateDoc,deleteDoc,
+  deleteField,doc,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-/* =================================
-   KONFIGURASI FIREBASE
-================================= */
-
-const firebaseConfig = {
-  apiKey: "AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
-  authDomain: "project-64e53280-0320-4925-817.firebaseapp.com",
-  projectId: "project-64e53280-0320-4925-817",
-  storageBucket: "project-64e53280-0320-4925-817.firebasestorage.app",
-  messagingSenderId: "96614795621",
-  appId: "1:96614795621:web:6a9ef68200dfb1ee75798c",
-  measurementId: "G-RC24S1KB5W"
+/* FIREBASE */
+const firebaseConfig={
+  apiKey:"AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
+  authDomain:"project-64e53280-0320-4925-817.firebaseapp.com",
+  projectId:"project-64e53280-0320-4925-817",
+  storageBucket:"project-64e53280-0320-4925-817.firebasestorage.app",
+  messagingSenderId:"96614795621",
+  appId:"1:96614795621:web:6a9ef68200dfb1ee75798c",
+  measurementId:"G-RC24S1KB5W"
 };
 
-/* =================================
-   KONFIGURASI ADMIN
-================================= */
+/* ADMIN */
+const ADMIN_UID="Rbkr4qSTleR5NrSkV6QRSYKkWu13";
 
-const ADMIN_UID = "Rbkr4qSTleR5NrSkV6QRSYKkWu13";
+/* CLOUDINARY */
+const CLOUDINARY_CLOUD_NAME="nusulrbr";
+const CLOUDINARY_UPLOAD_PRESET="roman_yosi_products";
+const MAX_IMAGE_SIZE=5*1024*1024;
+const UPLOAD_TIMEOUT=60000;
 
-/* =================================
-   KONFIGURASI CLOUDINARY
-   Upload preset harus Unsigned.
-================================= */
+const ALLOWED_TYPES=new Set(["image/jpeg","image/png","image/webp"]);
+const PRODUCT_CATEGORIES=new Set(["Elektronik","Fashion","Musik","Digital Product","Lainnya"]);
+const ARTICLE_CATEGORIES=new Set(["Musik","Hiburan","Teknologi","Produk","Berita"]);
+const $=id=>document.getElementById(id);
 
-const CLOUDINARY_CLOUD_NAME = "nusulrbr";
-const CLOUDINARY_UPLOAD_PRESET = "roman_yosi_products";
+$("year").textContent=new Date().getFullYear();
 
-const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
-const UPLOAD_TIMEOUT = 60000;
+/* STATE */
+let auth,db,productsRef,articlesRef,currentUser=null;
+let products=[],articles=[];
+let editingId=null,editingImageUrl="";
+let editingArticleId=null,editingArticleImageUrl="";
+let savingProduct=false,savingArticle=false;
+let loadingProducts=false,loadingArticles=false;
+let signingOut=false,authCheckId=0;
+let productPreviewUrl=null,articlePreviewUrl=null;
 
-const ALLOWED_TYPES = new Set([
-  "image/jpeg",
-  "image/png",
-  "image/webp"
-]);
+/* HELPERS */
+function isAdmin(user){return Boolean(user&&user.uid===ADMIN_UID)}
+function requireAdmin(){return !signingOut&&isAdmin(currentUser)}
 
-const PRODUCT_CATEGORIES = new Set([
-  "Elektronik",
-  "Fashion",
-  "Musik",
-  "Digital Product",
-  "Lainnya"
-]);
-
-const ARTICLE_CATEGORIES = new Set([
-  "Musik",
-  "Hiburan",
-  "Teknologi",
-  "Produk",
-  "Berita"
-]);
-
-const $ = id => document.getElementById(id);
-
-$("year").textContent = new Date().getFullYear();
-
-/* =================================
-   STATE APLIKASI
-================================= */
-
-let auth = null;
-let db = null;
-let productsRef = null;
-let articlesRef = null;
-let currentUser = null;
-
-let products = [];
-let articles = [];
-
-let editingId = null;
-let editingImageUrl = "";
-
-let editingArticleId = null;
-let editingArticleImageUrl = "";
-
-let savingProduct = false;
-let savingArticle = false;
-
-let loadingProducts = false;
-let loadingArticles = false;
-
-let signingOut = false;
-let authCheckId = 0;
-
-let productPreviewUrl = null;
-let articlePreviewUrl = null;
-
-/* =================================
-   FUNGSI UMUM
-================================= */
-
-function isAdmin(user) {
-  return Boolean(user && user.uid === ADMIN_UID);
+function showMessage(id,message,type=""){
+  const el=$(id);
+  el.textContent=message;
+  el.className="msg "+type;
 }
 
-function requireAdmin() {
-  return !signingOut && isAdmin(currentUser);
+function showGate(title,detail="",loading=true){
+  $("gate").hidden=false;
+  $("gateMessage").textContent=title;
+  $("gateDetail").textContent=detail;
+  $("gateSpinner").hidden=!loading;
 }
 
-function showMessage(id, message, type = "") {
-  const el = $(id);
-  if (!el) return;
-
-  el.textContent = message;
-  el.className = "msg " + type;
-}
-
-function showGate(title, detail = "", loading = true) {
-  $("gate").hidden = false;
-  $("gateMessage").textContent = title;
-  $("gateDetail").textContent = detail;
-  $("gateSpinner").hidden = !loading;
-}
-
-function makeElement(tag, className = "", text) {
-  const el = document.createElement(tag);
-  if (className) el.className = className;
-  if (text !== undefined) el.textContent = text;
+function makeElement(tag,className="",text){
+  const el=document.createElement(tag);
+  if(className)el.className=className;
+  if(text!==undefined)el.textContent=text;
   return el;
 }
 
-function safeImageUrl(value) {
-  if (typeof value !== "string" || !value.trim()) return "";
-
-  try {
-    const url = new URL(value);
-    if (url.protocol !== "https:") return "";
-    return url.href;
-  } catch {
-    return "";
-  }
+function safeImageUrl(value){
+  if(typeof value!=="string"||!value.trim())return "";
+  try{
+    const url=new URL(value);
+    return url.protocol==="https:"?url.href:"";
+  }catch{return ""}
 }
 
-function getErrorMessage(error) {
-  const code = String(error?.code || "").toLowerCase();
-
-  const messages = {
-    "permission-denied":
-      "Akses ditolak. Periksa Firestore Rules.",
-    "unavailable":
-      "Layanan Firebase sementara tidak tersedia. Coba lagi nanti.",
-    "unauthenticated":
-      "Sesi login tidak valid. Silakan login kembali.",
-    "network-request-failed":
-      "Koneksi internet gagal. Periksa jaringan Anda.",
-    "auth/network-request-failed":
-      "Koneksi internet gagal. Periksa jaringan Anda.",
-    "auth/unauthorized-domain":
-      "Domain website belum diizinkan di Firebase Authentication.",
-    "auth/invalid-api-key":
-      "API Key Firebase tidak valid. Periksa konfigurasi Firebase.",
-    "auth/invalid-credential":
-      "Email atau kata sandi tidak valid.",
-    "auth/too-many-requests":
-      "Terlalu banyak percobaan. Tunggu beberapa saat lalu coba kembali.",
-    "auth/user-disabled":
-      "Akun ini telah dinonaktifkan.",
-    "auth/user-not-found":
-      "Akun tidak ditemukan.",
-    "auth/wrong-password":
-      "Kata sandi tidak benar."
+function getErrorMessage(error){
+  const code=String(error?.code||"").toLowerCase();
+  const messages={
+    "permission-denied":"Akses ditolak. Periksa Firestore Rules.",
+    "unavailable":"Layanan Firebase sementara tidak tersedia. Coba lagi nanti.",
+    "unauthenticated":"Sesi login tidak valid. Silakan login kembali.",
+    "network-request-failed":"Koneksi internet gagal. Periksa jaringan Anda.",
+    "auth/network-request-failed":"Koneksi internet gagal. Periksa jaringan Anda.",
+    "auth/unauthorized-domain":"Domain website belum diizinkan di Firebase Authentication.",
+    "auth/invalid-api-key":"API Key Firebase tidak valid. Periksa konfigurasi Firebase.",
+    "auth/invalid-credential":"Email atau kata sandi tidak valid.",
+    "auth/too-many-requests":"Terlalu banyak percobaan. Tunggu beberapa saat.",
+    "auth/user-disabled":"Akun ini telah dinonaktifkan.",
+    "auth/user-not-found":"Akun tidak ditemukan.",
+    "auth/wrong-password":"Kata sandi tidak benar."
   };
-
-  return messages[code] || error?.message ||
-    "Terjadi kesalahan. Silakan coba kembali.";
+  return messages[code]||error?.message||"Terjadi kesalahan. Silakan coba kembali.";
 }
 
-function validateImage(file) {
-  if (!file) return "Pilih foto terlebih dahulu.";
-
-  if (!ALLOWED_TYPES.has(file.type)) {
-    return "Format foto harus JPG, PNG, atau WebP.";
-  }
-
-  if (!file.size || file.size > MAX_IMAGE_SIZE) {
-    return "Ukuran foto maksimal 5 MB.";
-  }
-
+function validateImage(file){
+  if(!file)return "Pilih foto terlebih dahulu.";
+  if(!ALLOWED_TYPES.has(file.type))return "Format foto harus JPG, PNG, atau WebP.";
+  if(!file.size||file.size>MAX_IMAGE_SIZE)return "Ukuran foto maksimal 5 MB.";
   return "";
 }
 
-function formatPrice(price) {
-  const number = Number(price);
-  if (!Number.isFinite(number)) return "Rp0";
-  return "Rp" + number.toLocaleString("id-ID");
+function formatPrice(price){
+  const number=Number(price);
+  return Number.isFinite(number)?"Rp"+number.toLocaleString("id-ID"):"Rp0";
 }
 
-function getArticleDetailUrl(articleId) {
-  const url = new URL("./artikel-detail.html", window.location.href);
-  url.searchParams.set("id", articleId);
+function getArticleDetailUrl(articleId){
+  const url=new URL("./artikel-detail.html",window.location.href);
+  url.searchParams.set("id",articleId);
   return url.href;
 }
 
-function isPublished(article) {
-  return article.published === true ||
-    article.status === "published";
+function isPublished(article){
+  return article.published===true||article.status==="published";
 }
 
-/* =================================
-   PREVIEW FOTO PRODUK
-================================= */
-
-function releaseProductPreview() {
-  if (productPreviewUrl) {
-    URL.revokeObjectURL(productPreviewUrl);
-  }
-  productPreviewUrl = null;
+function timestampValue(value){
+  if(value?.toMillis)return value.toMillis();
+  if(value instanceof Date)return value.getTime();
+  if(typeof value==="number")return value;
+  return 0;
 }
 
-function showProductPreview(file) {
+/* PREVIEW PRODUK */
+function releaseProductPreview(){
+  if(productPreviewUrl)URL.revokeObjectURL(productPreviewUrl);
+  productPreviewUrl=null;
+}
+
+function showProductPreview(file){
   releaseProductPreview();
-
-  if (file) {
-    productPreviewUrl = URL.createObjectURL(file);
-    $("imagePreview").src = productPreviewUrl;
-    $("previewWrap").hidden = false;
-  } else if (editingImageUrl) {
-    $("imagePreview").src = editingImageUrl;
-    $("previewWrap").hidden = false;
-  } else {
+  if(file){
+    productPreviewUrl=URL.createObjectURL(file);
+    $("imagePreview").src=productPreviewUrl;
+    $("previewWrap").hidden=false;
+  }else if(editingImageUrl){
+    $("imagePreview").src=editingImageUrl;
+    $("previewWrap").hidden=false;
+  }else{
     $("imagePreview").removeAttribute("src");
-    $("previewWrap").hidden = true;
+    $("previewWrap").hidden=true;
   }
 }
 
-/* =================================
-   PREVIEW FOTO ARTIKEL
-================================= */
-
-function releaseArticlePreview() {
-  if (articlePreviewUrl) {
-    URL.revokeObjectURL(articlePreviewUrl);
-  }
-  articlePreviewUrl = null;
+/* PREVIEW ARTIKEL */
+function releaseArticlePreview(){
+  if(articlePreviewUrl)URL.revokeObjectURL(articlePreviewUrl);
+  articlePreviewUrl=null;
 }
 
-function showArticlePreview(file) {
+function showArticlePreview(file){
   releaseArticlePreview();
-
-  if (file) {
-    articlePreviewUrl = URL.createObjectURL(file);
-    $("articleImagePreview").src = articlePreviewUrl;
-    $("articlePreviewWrap").hidden = false;
-  } else if (editingArticleImageUrl) {
-    $("articleImagePreview").src = editingArticleImageUrl;
-    $("articlePreviewWrap").hidden = false;
-  } else {
+  if(file){
+    articlePreviewUrl=URL.createObjectURL(file);
+    $("articleImagePreview").src=articlePreviewUrl;
+    $("articlePreviewWrap").hidden=false;
+  }else if(editingArticleImageUrl){
+    $("articleImagePreview").src=editingArticleImageUrl;
+    $("articlePreviewWrap").hidden=false;
+  }else{
     $("articleImagePreview").removeAttribute("src");
-    $("articlePreviewWrap").hidden = true;
+    $("articlePreviewWrap").hidden=true;
   }
 }
 
-/* =================================
-   PILIH FOTO
-================================= */
-
-$("image").addEventListener("change", () => {
-  const file = $("image").files?.[0];
-
-  if (!file) {
+/* PILIH FOTO */
+$("image").addEventListener("change",()=>{
+  const file=$("image").files?.[0];
+  if(!file){showProductPreview(null);return}
+  const error=validateImage(file);
+  if(error){
+    $("image").value="";
     showProductPreview(null);
+    showMessage("formMsg",error,"err");
     return;
   }
-
-  const error = validateImage(file);
-
-  if (error) {
-    $("image").value = "";
-    showProductPreview(null);
-    showMessage("formMsg", error, "err");
-    return;
-  }
-
   showProductPreview(file);
-  showMessage("formMsg", "Foto produk siap diunggah.", "info");
+  showMessage("formMsg","Foto produk siap diunggah.","info");
 });
 
-$("articleImage").addEventListener("change", () => {
-  const file = $("articleImage").files?.[0];
-
-  if (!file) {
+$("articleImage").addEventListener("change",()=>{
+  const file=$("articleImage").files?.[0];
+  if(!file){showArticlePreview(null);return}
+  const error=validateImage(file);
+  if(error){
+    $("articleImage").value="";
     showArticlePreview(null);
+    showMessage("articleMsg",error,"err");
     return;
   }
-
-  const error = validateImage(file);
-
-  if (error) {
-    $("articleImage").value = "";
-    showArticlePreview(null);
-    showMessage("articleMsg", error, "err");
-    return;
-  }
-
   showArticlePreview(file);
-  showMessage("articleMsg", "Foto artikel siap diunggah.", "info");
+  showMessage("articleMsg","Foto artikel siap diunggah.","info");
 });
 
-/* =================================
-   INISIALISASI FIREBASE
-================================= */
-
-try {
-  const app = initializeApp(firebaseConfig);
-  auth = getAuth(app);
-  db = getFirestore(app);
-
-  productsRef = collection(db, "products");
-  articlesRef = collection(db, "articles");
-
-} catch (error) {
-  console.error("Firebase initialization:", error);
-
-  showGate(
-    "Firebase gagal diinisialisasi",
-    getErrorMessage(error),
-    false
-  );
+/* FIREBASE INITIALIZATION */
+try{
+  const app=initializeApp(firebaseConfig);
+  auth=getAuth(app);
+  db=getFirestore(app);
+  productsRef=collection(db,"products");
+  articlesRef=collection(db,"articles");
+}catch(error){
+  console.error("Firebase initialization:",error);
+  showGate("Firebase gagal diinisialisasi",getErrorMessage(error),false);
 }
 
-/* =================================
-   UPLOAD FOTO CLOUDINARY
-================================= */
-
-async function uploadImage(file) {
-  const validationError = validateImage(file);
-  if (validationError) throw new Error(validationError);
-
-  if (!requireAdmin()) {
-    throw new Error("Sesi administrator tidak valid. Silakan login kembali.");
-  }
-
-  if (!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_UPLOAD_PRESET) {
+/* CLOUDINARY UPLOAD */
+async function uploadImage(file){
+  const validationError=validateImage(file);
+  if(validationError)throw new Error(validationError);
+  if(!requireAdmin())throw new Error("Sesi administrator tidak valid. Silakan login kembali.");
+  if(!CLOUDINARY_CLOUD_NAME||!CLOUDINARY_UPLOAD_PRESET){
     throw new Error("Konfigurasi Cloudinary belum lengkap.");
   }
 
-  const endpoint =
-    `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
+  const endpoint=`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
+  const formData=new FormData();
+  formData.append("file",file);
+  formData.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
 
-  const formData = new FormData();
-  formData.append("file", file);
-  formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+  const controller=new AbortController();
+  const timeoutId=setTimeout(()=>controller.abort(),UPLOAD_TIMEOUT);
 
-  const controller = new AbortController();
-
-  const timeoutId = setTimeout(() => {
-    controller.abort();
-  }, UPLOAD_TIMEOUT);
-
-  try {
+  try{
     let response;
-
-    try {
-      response = await fetch(endpoint, {
-        method: "POST",
-        body: formData,
-        signal: controller.signal
+    try{
+      response=await fetch(endpoint,{
+        method:"POST",
+        body:formData,
+        signal:controller.signal
       });
-    } catch (error) {
-      if (error.name === "AbortError") {
-        throw new Error(
-          "Unggahan melewati batas waktu 60 detik. Periksa koneksi internet."
-        );
+    }catch(error){
+      if(error.name==="AbortError"){
+        throw new Error("Unggahan melewati batas waktu 60 detik. Periksa koneksi internet.");
       }
-
-      console.error("Cloudinary network error:", error);
-
-      throw new Error(
-        "Tidak dapat menghubungi Cloudinary. Periksa koneksi internet, pemblokir jaringan, atau pengaturan browser."
-      );
+      console.error("Cloudinary network error:",error);
+      throw new Error("Tidak dapat menghubungi Cloudinary. Periksa koneksi internet atau pengaturan browser.");
     }
 
     let result;
-
-    try {
-      result = await response.json();
-    } catch {
-      throw new Error(
-        `Respons Cloudinary tidak dapat dibaca. Kode HTTP: ${response.status}.`
-      );
+    try{
+      result=await response.json();
+    }catch{
+      throw new Error(`Respons Cloudinary tidak dapat dibaca. Kode HTTP: ${response.status}.`);
     }
 
-    if (!response.ok) {
-      console.error("Cloudinary response:", result);
-
-      throw new Error(
-        result?.error?.message ||
-        `Cloudinary menolak unggahan. Kode HTTP: ${response.status}.`
-      );
+    if(!response.ok){
+      console.error("Cloudinary response:",result);
+      throw new Error(result?.error?.message||`Cloudinary menolak unggahan. Kode HTTP: ${response.status}.`);
     }
 
-    const imageUrl = safeImageUrl(result?.secure_url);
-
-    if (!imageUrl) {
-      throw new Error(
-        "Cloudinary tidak memberikan alamat foto HTTPS yang valid."
-      );
-    }
-
-    if (!requireAdmin()) {
-      throw new Error(
-        "Sesi administrator sudah berakhir. Silakan login kembali."
-      );
-    }
-
+    const imageUrl=safeImageUrl(result?.secure_url);
+    if(!imageUrl)throw new Error("Cloudinary tidak memberikan alamat foto HTTPS yang valid.");
+    if(!requireAdmin())throw new Error("Sesi administrator sudah berakhir. Silakan login kembali.");
     return imageUrl;
-
-  } finally {
+  }finally{
     clearTimeout(timeoutId);
   }
 }
 
-/* =================================
-   AUTENTIKASI ADMINISTRATOR
-================================= */
+/* AUTHENTICATION */
+if(auth&&db){
+  onAuthStateChanged(auth,async user=>{
+    const checkId=++authCheckId;
+    if(signingOut)return;
 
-if (auth && db) {
-  onAuthStateChanged(auth, async user => {
-    const checkId = ++authCheckId;
-
-    if (signingOut) return;
-
-    if (!user) {
-      currentUser = null;
-
-      showGate(
-        "Sesi login tidak ditemukan",
-        "Mengarahkan ke halaman login...",
-        false
-      );
-
+    if(!user){
+      currentUser=null;
+      showGate("Sesi login tidak ditemukan","Mengarahkan ke halaman login...",false);
       location.replace("./login.html");
       return;
     }
 
-    showGate(
-      "Memeriksa administrator...",
-      "Memvalidasi akun Anda."
-    );
+    showGate("Memeriksa administrator...","Memvalidasi akun Anda.");
 
-    if (!isAdmin(user)) {
-      currentUser = null;
-
-      showGate(
-        "Akses administrator ditolak",
-        "Akun ini tidak memiliki akses admin.",
-        false
-      );
-
-      try {
-        await signOut(auth);
-      } catch (error) {
-        console.error("Sign out non-admin:", error);
-      }
-
-      if (checkId === authCheckId) {
-        location.replace("./login.html");
-      }
-
+    if(!isAdmin(user)){
+      currentUser=null;
+      showGate("Akses administrator ditolak","Akun ini tidak memiliki akses admin.",false);
+      try{await signOut(auth)}catch(error){console.error("Sign out non-admin:",error)}
+      if(checkId===authCheckId)location.replace("./login.html");
       return;
     }
 
-    if (checkId !== authCheckId || signingOut) return;
+    if(checkId!==authCheckId||signingOut)return;
 
-    currentUser = user;
-    $("userEmail").textContent = user.email || "Administrator";
+    currentUser=user;
+    $("userEmail").textContent=user.email||"Administrator";
+    $("gate").hidden=true;
+    $("app").hidden=false;
 
-    $("gate").hidden = true;
-    $("app").hidden = false;
-
-    await Promise.all([
-      loadProducts(),
-      loadArticles()
-    ]);
-
-  }, error => {
-    console.error("Auth state error:", error);
-    currentUser = null;
-
-    showGate(
-      "Firebase Authentication Error",
-      getErrorMessage(error),
-      false
-    );
+    await Promise.all([loadProducts(),loadArticles()]);
+  },error=>{
+    console.error("Auth state error:",error);
+    currentUser=null;
+    showGate("Firebase Authentication Error",getErrorMessage(error),false);
   });
 }
 
-/* =================================
-   KELUAR DARI ADMIN
-================================= */
+/* LOGOUT */
+$("logout").addEventListener("click",async()=>{
+  if(signingOut||!auth)return;
+  if(!confirm("Apakah Anda yakin ingin keluar?"))return;
 
-$("logout").addEventListener("click", async () => {
-  if (signingOut || !auth) return;
-  if (!confirm("Apakah Anda yakin ingin keluar?")) return;
+  signingOut=true;
+  currentUser=null;
+  $("logout").disabled=true;
+  $("logout").textContent="Keluar...";
 
-  signingOut = true;
-  currentUser = null;
-
-  $("logout").disabled = true;
-  $("logout").textContent = "Keluar...";
-
-  try {
+  try{
     await signOut(auth);
     location.replace("./login.html");
-  } catch (error) {
-    console.error("Logout error:", error);
-
-    signingOut = false;
-    $("logout").disabled = false;
-    $("logout").textContent = "Keluar";
-
-    alert("Gagal keluar: " + getErrorMessage(error));
+  }catch(error){
+    console.error("Logout error:",error);
+    signingOut=false;
+    $("logout").disabled=false;
+    $("logout").textContent="Keluar";
+    alert("Gagal keluar: "+getErrorMessage(error));
   }
 });
 
-/* =================================
-   MEMUAT PRODUK
-================================= */
+/* LOAD PRODUCTS */
+async function loadProducts(){
+  if(!requireAdmin()||loadingProducts)return;
+  loadingProducts=true;
 
-async function loadProducts() {
-  if (!requireAdmin() || loadingProducts) return;
+  try{
+    $("list").replaceChildren(makeElement("p","empty","Memuat produk..."));
+    const snapshot=await getDocs(productsRef);
+    if(!requireAdmin())return;
 
-  loadingProducts = true;
-
-  try {
-    $("list").replaceChildren(
-      makeElement("p", "empty", "Memuat produk...")
-    );
-
-    const snapshot = await getDocs(productsRef);
-    if (!requireAdmin()) return;
-
-    products = snapshot.docs.map(item => ({
-      id: item.id,
-      ...item.data()
-    }));
-
-    products.sort((a, b) =>
-      (b.createdAt?.toMillis?.() || 0) -
-      (a.createdAt?.toMillis?.() || 0)
-    );
-
+    products=snapshot.docs.map(item=>({id:item.id,...item.data()}));
+    products.sort((a,b)=>timestampValue(b.createdAt)-timestampValue(a.createdAt));
     renderProducts();
-    showMessage("listMsg", "");
-
-  } catch (error) {
-    console.error("Load products:", error);
-
-    $("list").replaceChildren(
-      makeElement("p", "empty", "Produk gagal dimuat.")
-    );
-
-    showMessage("listMsg", getErrorMessage(error), "err");
-
-  } finally {
-    loadingProducts = false;
+    showMessage("listMsg","");
+  }catch(error){
+    console.error("Load products:",error);
+    $("list").replaceChildren(makeElement("p","empty","Produk gagal dimuat."));
+    showMessage("listMsg",getErrorMessage(error),"err");
+  }finally{
+    loadingProducts=false;
   }
 }
 
-/* =================================
-   DAFTAR PRODUK
-================================= */
-
-function renderProducts() {
-  const keyword = $("search").value.trim().toLowerCase();
-
-  const filtered = products.filter(item =>
-    String(item.name || "").toLowerCase().includes(keyword) ||
-    String(item.category || "").toLowerCase().includes(keyword)
+/* RENDER PRODUCTS */
+function renderProducts(){
+  const keyword=$("search").value.trim().toLowerCase();
+  const filtered=products.filter(item=>
+    String(item.name||"").toLowerCase().includes(keyword)||
+    String(item.category||"").toLowerCase().includes(keyword)
   );
 
-  $("count").textContent =
-    `${filtered.length} dari ${products.length} produk`;
-
+  $("count").textContent=`${filtered.length} dari ${products.length} produk`;
   $("list").replaceChildren();
 
-  if (!filtered.length) {
-    $("list").append(
-      makeElement(
-        "p",
-        "empty",
-        products.length ? "Produk tidak ditemukan." : "Belum ada produk."
-      )
-    );
+  if(!filtered.length){
+    $("list").append(makeElement("p","empty",products.length?"Produk tidak ditemukan.":"Belum ada produk."));
     return;
   }
-
-  filtered.forEach(item => {
-    $("list").append(createProductRow(item));
-  });
+  filtered.forEach(item=>$("list").append(createProductRow(item)));
 }
 
-function createProductRow(product) {
-  const row = makeElement("article", "row");
-  const image = document.createElement("img");
+function createProductRow(product){
+  const row=makeElement("article","row");
+  const image=document.createElement("img");
+  image.alt="Foto "+(product.name||"produk");
+  image.loading="lazy";
 
-  image.alt = "Foto " + (product.name || "produk");
-  image.loading = "lazy";
+  const url=safeImageUrl(product.image);
+  if(url)image.src=url;
+  else image.hidden=true;
+  image.addEventListener("error",()=>{image.hidden=true});
 
-  const url = safeImageUrl(product.image);
+  const details=makeElement("div");
+  details.append(makeElement("h3","",product.name||"Tanpa nama"));
 
-  if (url) {
-    image.src = url;
-  } else {
-    image.hidden = true;
-  }
-
-  image.addEventListener("error", () => {
-    image.hidden = true;
-  });
-
-  const details = makeElement("div");
-
-  details.append(
-    makeElement("h3", "", product.name || "Tanpa nama")
-  );
-
-  const description = makeElement("p");
-
-  description.append(
-    document.createTextNode((product.category || "Lainnya") + " · ")
-  );
-
-  description.append(
-    makeElement("span", "price", formatPrice(product.price))
-  );
-
+  const description=makeElement("p");
+  description.append(document.createTextNode((product.category||"Lainnya")+" · "));
+  description.append(makeElement("span","price",formatPrice(product.price)));
   details.append(description);
 
-  const actions = makeElement("div", "row-actions");
-
-  const edit = makeElement("button", "small-btn edit", "Edit");
-  edit.type = "button";
-
-  edit.addEventListener("click", () => {
-    if (!savingProduct && !savingArticle && requireAdmin()) {
-      editProduct(product);
-    }
+  const actions=makeElement("div","row-actions");
+  const edit=makeElement("button","small-btn edit","Edit");
+  edit.type="button";
+  edit.addEventListener("click",()=>{
+    if(!savingProduct&&!savingArticle&&requireAdmin())editProduct(product);
   });
 
-  const del = makeElement("button", "small-btn del", "Hapus");
-  del.type = "button";
+  const del=makeElement("button","small-btn del","Hapus");
+  del.type="button";
+  del.addEventListener("click",async()=>{
+    if(savingProduct||savingArticle||!requireAdmin())return;
+    if(!confirm(`Hapus produk "${product.name||"ini"}"?`))return;
 
-  del.addEventListener("click", async () => {
-    if (savingProduct || savingArticle || !requireAdmin()) return;
-
-    if (!confirm(`Hapus produk "${product.name || "ini"}"?`)) return;
-
-    del.disabled = true;
-    edit.disabled = true;
-    del.textContent = "Menghapus...";
-
-    try {
-      await deleteDoc(doc(db, "products", product.id));
-
-      if (editingId === product.id) resetProductForm();
-
-      products = products.filter(item => item.id !== product.id);
+    del.disabled=true;edit.disabled=true;del.textContent="Menghapus...";
+    try{
+      await deleteDoc(doc(db,"products",product.id));
+      if(editingId===product.id)resetProductForm();
+      products=products.filter(item=>item.id!==product.id);
       renderProducts();
-
-      showMessage("listMsg", "Produk berhasil dihapus.", "ok");
-
-    } catch (error) {
-      console.error("Delete product:", error);
-
-      showMessage("listMsg", getErrorMessage(error), "err");
-
-      del.disabled = false;
-      edit.disabled = false;
-      del.textContent = "Hapus";
+      showMessage("listMsg","Produk berhasil dihapus.","ok");
+    }catch(error){
+      console.error("Delete product:",error);
+      showMessage("listMsg",getErrorMessage(error),"err");
+      del.disabled=false;edit.disabled=false;del.textContent="Hapus";
     }
   });
 
-  actions.append(edit, del);
-  row.append(image, details, actions);
-
+  actions.append(edit,del);
+  row.append(image,details,actions);
   return row;
 }
 
-/* =================================
-   EDIT PRODUK
-================================= */
+/* EDIT PRODUCT */
+function editProduct(product){
+  editingId=product.id;
+  editingImageUrl=safeImageUrl(product.image);
 
-function editProduct(product) {
-  editingId = product.id;
-  editingImageUrl = safeImageUrl(product.image);
-
-  $("name").value = product.name || "";
-  $("price").value = product.price ?? "";
-
-  $("category").value =
-    PRODUCT_CATEGORIES.has(product.category)
-      ? product.category
-      : "Lainnya";
-
-  $("image").value = "";
+  $("name").value=product.name||"";
+  $("price").value=product.price??"";
+  $("category").value=PRODUCT_CATEGORIES.has(product.category)?product.category:"Lainnya";
+  $("image").value="";
   showProductPreview(null);
 
-  $("formTitle").textContent = "Edit Produk";
-  $("saveBtn").textContent = "Simpan Perubahan";
-  $("cancelEdit").hidden = false;
+  $("formTitle").textContent="Edit Produk";
+  $("saveBtn").textContent="Simpan Perubahan";
+  $("cancelEdit").hidden=false;
 
-  showMessage(
-    "formMsg",
-    "Sedang mengedit: " + (product.name || "Produk"),
-    "info"
-  );
-
-  $("productForm").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+  showMessage("formMsg","Sedang mengedit: "+(product.name||"Produk"),"info");
+  $("productForm").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-/* =================================
-   RESET FORM PRODUK
-================================= */
-
-function resetProductForm(clearMessage = true) {
+/* RESET PRODUCT FORM */
+function resetProductForm(clearMessage=true){
   $("productForm").reset();
-
   releaseProductPreview();
-
   $("imagePreview").removeAttribute("src");
-  $("previewWrap").hidden = true;
+  $("previewWrap").hidden=true;
 
-  editingId = null;
-  editingImageUrl = "";
+  editingId=null;
+  editingImageUrl="";
+  $("formTitle").textContent="Tambah Produk";
+  $("saveBtn").textContent="Simpan Produk";
+  $("cancelEdit").hidden=true;
 
-  $("formTitle").textContent = "Tambah Produk";
-  $("saveBtn").textContent = "Simpan Produk";
-  $("cancelEdit").hidden = true;
-
-  if (clearMessage) showMessage("formMsg", "");
+  if(clearMessage)showMessage("formMsg","");
 }
 
-$("cancelEdit").addEventListener("click", () => {
-  if (!savingProduct) resetProductForm();
+$("cancelEdit").addEventListener("click",()=>{
+  if(!savingProduct)resetProductForm();
 });
 
-/* =================================
-   SIMPAN PRODUK
-================================= */
-
-$("productForm").addEventListener("submit", async event => {
+/* SAVE PRODUCT */
+$("productForm").addEventListener("submit",async event=>{
   event.preventDefault();
+  if(savingProduct||savingArticle)return;
 
-  if (savingProduct || savingArticle) return;
-
-  if (!requireAdmin()) {
-    showMessage(
-      "formMsg",
-      "Sesi administrator tidak valid. Silakan login kembali.",
-      "err"
-    );
+  if(!requireAdmin()){
+    showMessage("formMsg","Sesi administrator tidak valid. Silakan login kembali.","err");
     return;
   }
 
-  const name = $("name").value.trim();
-  const priceText = $("price").value.trim();
-  const price = Number(priceText);
-  const category = $("category").value;
-  const file = $("image").files?.[0] || null;
+  const name=$("name").value.trim();
+  const priceText=$("price").value.trim();
+  const price=Number(priceText);
+  const category=$("category").value;
+  const file=$("image").files?.[0]||null;
 
-  if (!name || name.length > 120) {
-    showMessage(
-      "formMsg",
-      "Nama produk wajib diisi dan maksimal 120 karakter.",
-      "err"
-    );
-    return;
+  if(!name||name.length>120){
+    showMessage("formMsg","Nama produk wajib diisi dan maksimal 120 karakter.","err");return;
+  }
+  if(!priceText||!Number.isSafeInteger(price)||price<0||price>1000000000000){
+    showMessage("formMsg","Masukkan harga berupa angka bulat yang valid.","err");return;
+  }
+  if(!PRODUCT_CATEGORIES.has(category)){
+    showMessage("formMsg","Kategori produk tidak valid.","err");return;
+  }
+  if(file){
+    const error=validateImage(file);
+    if(error){showMessage("formMsg",error,"err");return}
+  }
+  if(!file&&!editingImageUrl){
+    showMessage("formMsg","Silakan pilih foto produk.","err");return;
   }
 
-  if (
-    !priceText ||
-    !Number.isSafeInteger(price) ||
-    price < 0 ||
-    price > 1000000000000
-  ) {
-    showMessage(
-      "formMsg",
-      "Masukkan harga berupa angka bulat yang valid.",
-      "err"
-    );
-    return;
-  }
+  savingProduct=true;
+  $("saveBtn").disabled=true;
+  $("cancelEdit").disabled=true;
 
-  if (!PRODUCT_CATEGORIES.has(category)) {
-    showMessage("formMsg", "Kategori produk tidak valid.", "err");
-    return;
-  }
+  const wasEditing=Boolean(editingId);
+  const targetId=editingId;
 
-  if (file) {
-    const error = validateImage(file);
-    if (error) {
-      showMessage("formMsg", error, "err");
-      return;
-    }
-  }
+  try{
+    let imageUrl=editingImageUrl;
 
-  if (!file && !editingImageUrl) {
-    showMessage("formMsg", "Silakan pilih foto produk.", "err");
-    return;
-  }
-
-  savingProduct = true;
-
-  $("saveBtn").disabled = true;
-  $("cancelEdit").disabled = true;
-
-  const wasEditing = Boolean(editingId);
-  const targetId = editingId;
-
-  try {
-    let imageUrl = editingImageUrl;
-
-    if (file) {
-      $("saveBtn").textContent = "Mengunggah foto...";
-      showMessage(
-        "formMsg",
-        "Mengunggah foto ke Cloudinary. Mohon tunggu...",
-        "info"
-      );
-
-      imageUrl = await uploadImage(file);
+    if(file){
+      $("saveBtn").textContent="Mengunggah foto...";
+      showMessage("formMsg","Mengunggah foto ke Cloudinary. Mohon tunggu...","info");
+      imageUrl=await uploadImage(file);
     }
 
-    if (!requireAdmin()) {
-      throw new Error("Sesi administrator tidak aktif.");
-    }
+    if(!requireAdmin())throw new Error("Sesi administrator tidak aktif.");
 
-    $("saveBtn").textContent = "Menyimpan produk...";
-    showMessage("formMsg", "Menyimpan produk ke Firebase...", "info");
+    $("saveBtn").textContent="Menyimpan produk...";
+    showMessage("formMsg","Menyimpan produk ke Firebase...","info");
 
-    const data = {
-      name,
-      price,
-      category,
-      image: imageUrl,
-      updatedAt: serverTimestamp()
+    const data={
+      name,price,category,image:imageUrl,
+      updatedAt:serverTimestamp()
     };
 
-    if (wasEditing) {
-      await updateDoc(doc(db, "products", targetId), data);
-    } else {
-      await addDoc(productsRef, {
-        ...data,
-        createdAt: serverTimestamp()
-      });
+    if(wasEditing){
+      await updateDoc(doc(db,"products",targetId),data);
+    }else{
+      await addDoc(productsRef,{...data,createdAt:serverTimestamp()});
     }
 
     resetProductForm(false);
-
-    showMessage(
-      "formMsg",
-      wasEditing
-        ? "Produk berhasil diperbarui."
-        : "Produk berhasil ditambahkan.",
-      "ok"
-    );
-
+    showMessage("formMsg",wasEditing?"Produk berhasil diperbarui.":"Produk berhasil ditambahkan.","ok");
     await loadProducts();
 
-  } catch (error) {
-    console.error("Save product:", error);
-    showMessage("formMsg", getErrorMessage(error), "err");
-
-  } finally {
-    savingProduct = false;
-
-    $("saveBtn").disabled = false;
-    $("cancelEdit").disabled = false;
-
-    $("saveBtn").textContent =
-      editingId ? "Simpan Perubahan" : "Simpan Produk";
+  }catch(error){
+    console.error("Save product:",error);
+    showMessage("formMsg",getErrorMessage(error),"err");
+  }finally{
+    savingProduct=false;
+    $("saveBtn").disabled=false;
+    $("cancelEdit").disabled=false;
+    $("saveBtn").textContent=editingId?"Simpan Perubahan":"Simpan Produk";
   }
 });
 
-$("search").addEventListener("input", renderProducts);
+$("search").addEventListener("input",renderProducts);
 
-/* =================================
-   MEMUAT ARTIKEL
-================================= */
+/* LOAD ARTICLES */
+async function loadArticles(){
+  if(!requireAdmin()||loadingArticles)return;
+  loadingArticles=true;
 
-async function loadArticles() {
-  if (!requireAdmin() || loadingArticles) return;
+  try{
+    $("articleList").replaceChildren(makeElement("p","empty","Memuat artikel..."));
+    const snapshot=await getDocs(articlesRef);
+    if(!requireAdmin())return;
 
-  loadingArticles = true;
-
-  try {
-    $("articleList").replaceChildren(
-      makeElement("p", "empty", "Memuat artikel...")
-    );
-
-    const snapshot = await getDocs(articlesRef);
-    if (!requireAdmin()) return;
-
-    articles = snapshot.docs.map(item => ({
-      id: item.id,
-      ...item.data()
-    }));
-
-    articles.sort((a, b) =>
-      (b.createdAt?.toMillis?.() || 0) -
-      (a.createdAt?.toMillis?.() || 0)
-    );
-
+    articles=snapshot.docs.map(item=>({id:item.id,...item.data()}));
+    articles.sort((a,b)=>timestampValue(b.createdAt)-timestampValue(a.createdAt));
     renderArticles();
-    showMessage("articleListMsg", "");
-
-  } catch (error) {
-    console.error("Load articles:", error);
-
-    $("articleList").replaceChildren(
-      makeElement("p", "empty", "Artikel gagal dimuat.")
-    );
-
-    showMessage("articleListMsg", getErrorMessage(error), "err");
-
-  } finally {
-    loadingArticles = false;
+    showMessage("articleListMsg","");
+  }catch(error){
+    console.error("Load articles:",error);
+    $("articleList").replaceChildren(makeElement("p","empty","Artikel gagal dimuat."));
+    showMessage("articleListMsg",getErrorMessage(error),"err");
+  }finally{
+    loadingArticles=false;
   }
 }
 
-/* =================================
-   DAFTAR ARTIKEL
-================================= */
-
-function renderArticles() {
-  const keyword = $("articleSearch").value.trim().toLowerCase();
-
-  const filtered = articles.filter(item =>
-    String(item.title || "").toLowerCase().includes(keyword) ||
-    String(item.category || "").toLowerCase().includes(keyword)
+/* RENDER ARTICLES */
+function renderArticles(){
+  const keyword=$("articleSearch").value.trim().toLowerCase();
+  const filtered=articles.filter(item=>
+    String(item.title||"").toLowerCase().includes(keyword)||
+    String(item.category||"").toLowerCase().includes(keyword)
   );
 
-  $("articleCount").textContent =
-    `${filtered.length} dari ${articles.length} artikel`;
-
+  $("articleCount").textContent=`${filtered.length} dari ${articles.length} artikel`;
   $("articleList").replaceChildren();
 
-  if (!filtered.length) {
-    $("articleList").append(
-      makeElement(
-        "p",
-        "empty",
-        articles.length ? "Artikel tidak ditemukan." : "Belum ada artikel."
-      )
-    );
+  if(!filtered.length){
+    $("articleList").append(makeElement("p","empty",articles.length?"Artikel tidak ditemukan.":"Belum ada artikel."));
     return;
   }
-
-  filtered.forEach(item => {
-    $("articleList").append(createArticleRow(item));
-  });
+  filtered.forEach(item=>$("articleList").append(createArticleRow(item)));
 }
 
-/* =================================
-   BARIS ARTIKEL
-================================= */
+/* ARTICLE ROW */
+function createArticleRow(article){
+  const row=makeElement("article","row");
+  const image=document.createElement("img");
+  image.alt="Sampul "+(article.title||"artikel");
+  image.loading="lazy";
 
-function createArticleRow(article) {
-  const row = makeElement("article", "row");
-  const image = document.createElement("img");
+  const imageUrl=safeImageUrl(article.image||article.coverImage);
+  if(imageUrl)image.src=imageUrl;
+  else image.hidden=true;
+  image.addEventListener("error",()=>{image.hidden=true});
 
-  image.alt = "Sampul " + (article.title || "artikel");
-  image.loading = "lazy";
-
-  const imageUrl = safeImageUrl(article.image || article.coverImage);
-
-  if (imageUrl) {
-    image.src = imageUrl;
-  } else {
-    image.hidden = true;
-  }
-
-  image.addEventListener("error", () => {
-    image.hidden = true;
-  });
-
-  const details = makeElement("div");
-  const detailUrl = getArticleDetailUrl(article.id);
-
-  const titleLink = document.createElement("a");
-  titleLink.href = detailUrl;
-  titleLink.style.color = "inherit";
-  titleLink.style.textDecoration = "none";
-  titleLink.style.fontWeight = "800";
-
-  titleLink.append(
-    makeElement("h3", "", article.title || "Tanpa judul")
-  );
-
+  const details=makeElement("div");
+  const detailUrl=getArticleDetailUrl(article.id);
+  const titleLink=document.createElement("a");
+  titleLink.href=detailUrl;
+  titleLink.style.color="inherit";
+  titleLink.style.textDecoration="none";
+  titleLink.style.fontWeight="800";
+  titleLink.append(makeElement("h3","",article.title||"Tanpa judul"));
   details.append(titleLink);
 
-  details.append(
-    makeElement(
-      "p",
-      "",
-      (article.category || "Berita") +
-      " · " +
-      (article.excerpt || article.description || "")
-    )
-  );
+  details.append(makeElement("p","",
+    (article.category||"Berita")+" · "+(article.excerpt||article.description||"")
+  ));
 
-  details.append(
-    makeElement(
-      "span",
-      isPublished(article) ? "status" : "status draft",
-      isPublished(article) ? "Terbit" : "Draf"
-    )
-  );
+  details.append(makeElement("span",
+    isPublished(article)?"status":"status draft",
+    isPublished(article)?"Terbit":"Draf"
+  ));
 
-  const actions = makeElement("div", "row-actions");
+  const actions=makeElement("div","row-actions");
+  const view=document.createElement("a");
+  view.className="small-btn view";
+  view.href=detailUrl;
+  view.target="_blank";
+  view.rel="noopener noreferrer";
+  view.textContent="Lihat";
 
-  const view = document.createElement("a");
-  view.className = "small-btn view";
-  view.href = detailUrl;
-  view.target = "_blank";
-  view.rel = "noopener noreferrer";
-  view.textContent = "Lihat";
-
-  const edit = makeElement("button", "small-btn edit", "Edit");
-  edit.type = "button";
-
-  edit.addEventListener("click", () => {
-    if (!savingProduct && !savingArticle && requireAdmin()) {
-      editArticle(article);
-    }
+  const edit=makeElement("button","small-btn edit","Edit");
+  edit.type="button";
+  edit.addEventListener("click",()=>{
+    if(!savingProduct&&!savingArticle&&requireAdmin())editArticle(article);
   });
 
-  const del = makeElement("button", "small-btn del", "Hapus");
-  del.type = "button";
+  const del=makeElement("button","small-btn del","Hapus");
+  del.type="button";
+  del.addEventListener("click",async()=>{
+    if(savingProduct||savingArticle||!requireAdmin())return;
+    if(!confirm(`Hapus artikel "${article.title||"ini"}"?`))return;
 
-  del.addEventListener("click", async () => {
-    if (savingProduct || savingArticle || !requireAdmin()) return;
-
-    if (!confirm(`Hapus artikel "${article.title || "ini"}"?`)) return;
-
-    del.disabled = true;
-    edit.disabled = true;
-    del.textContent = "Menghapus...";
-
-    try {
-      await deleteDoc(doc(db, "articles", article.id));
-
-      if (editingArticleId === article.id) resetArticleForm();
-
-      articles = articles.filter(item => item.id !== article.id);
+    del.disabled=true;edit.disabled=true;del.textContent="Menghapus...";
+    try{
+      await deleteDoc(doc(db,"articles",article.id));
+      if(editingArticleId===article.id)resetArticleForm();
+      articles=articles.filter(item=>item.id!==article.id);
       renderArticles();
-
-      showMessage("articleListMsg", "Artikel berhasil dihapus.", "ok");
-
-    } catch (error) {
-      console.error("Delete article:", error);
-
-      showMessage(
-        "articleListMsg",
-        getErrorMessage(error),
-        "err"
-      );
-
-      del.disabled = false;
-      edit.disabled = false;
-      del.textContent = "Hapus";
+      showMessage("articleListMsg","Artikel berhasil dihapus.","ok");
+    }catch(error){
+      console.error("Delete article:",error);
+      showMessage("articleListMsg",getErrorMessage(error),"err");
+      del.disabled=false;edit.disabled=false;del.textContent="Hapus";
     }
   });
 
-  actions.append(view, edit, del);
-  row.append(image, details, actions);
-
+  actions.append(view,edit,del);
+  row.append(image,details,actions);
   return row;
 }
 
-/* =================================
-   EDIT ARTIKEL
-================================= */
+/* EDIT ARTICLE */
+function editArticle(article){
+  editingArticleId=article.id;
+  editingArticleImageUrl=safeImageUrl(article.image||article.coverImage);
 
-function editArticle(article) {
-  editingArticleId = article.id;
-
-  editingArticleImageUrl = safeImageUrl(
-    article.image || article.coverImage
-  );
-
-  $("articleTitle").value = article.title || "";
-
-  $("articleCategory").value =
-    ARTICLE_CATEGORIES.has(article.category)
-      ? article.category
-      : "Berita";
-
-  $("articleExcerpt").value =
-    article.excerpt || article.description || "";
-
-  $("articleContent").value = article.content || "";
-
-  $("articlePublished").value = String(isPublished(article));
-
-  $("articleImage").value = "";
+  $("articleTitle").value=article.title||"";
+  $("articleCategory").value=ARTICLE_CATEGORIES.has(article.category)?article.category:"Berita";
+  $("articleExcerpt").value=article.excerpt||article.description||"";
+  $("articleContent").value=article.content||"";
+  $("articlePublished").value=String(isPublished(article));
+  $("articleImage").value="";
   showArticlePreview(null);
 
-  $("articleFormTitle").textContent = "Edit Artikel";
-  $("saveArticleBtn").textContent = "Simpan Perubahan";
-  $("cancelArticleEdit").hidden = false;
+  $("articleFormTitle").textContent="Edit Artikel";
+  $("saveArticleBtn").textContent="Simpan Perubahan";
+  $("cancelArticleEdit").hidden=false;
 
-  showMessage(
-    "articleMsg",
-    "Sedang mengedit: " + (article.title || "Artikel"),
-    "info"
-  );
-
-  $("articleForm").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+  showMessage("articleMsg","Sedang mengedit: "+(article.title||"Artikel"),"info");
+  $("articleForm").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-/* =================================
-   RESET FORM ARTIKEL
-================================= */
-
-function resetArticleForm(clearMessage = true) {
+/* RESET ARTICLE FORM */
+function resetArticleForm(clearMessage=true){
   $("articleForm").reset();
-
   releaseArticlePreview();
-
   $("articleImagePreview").removeAttribute("src");
-  $("articlePreviewWrap").hidden = true;
+  $("articlePreviewWrap").hidden=true;
 
-  editingArticleId = null;
-  editingArticleImageUrl = "";
+  editingArticleId=null;
+  editingArticleImageUrl="";
+  $("articleFormTitle").textContent="Buat Artikel dan Berita";
+  $("saveArticleBtn").textContent="Simpan Artikel";
+  $("cancelArticleEdit").hidden=true;
 
-  $("articleFormTitle").textContent = "Buat Artikel dan Berita";
-  $("saveArticleBtn").textContent = "Simpan Artikel";
-  $("cancelArticleEdit").hidden = true;
-
-  if (clearMessage) showMessage("articleMsg", "");
+  if(clearMessage)showMessage("articleMsg","");
 }
 
-$("cancelArticleEdit").addEventListener("click", () => {
-  if (!savingArticle) resetArticleForm();
+$("cancelArticleEdit").addEventListener("click",()=>{
+  if(!savingArticle)resetArticleForm();
 });
 
-/* =================================
-   SIMPAN ARTIKEL
-================================= */
-
-$("articleForm").addEventListener("submit", async event => {
+/* SAVE ARTICLE */
+$("articleForm").addEventListener("submit",async event=>{
   event.preventDefault();
+  if(savingArticle||savingProduct)return;
 
-  if (savingArticle || savingProduct) return;
-
-  if (!requireAdmin()) {
-    showMessage(
-      "articleMsg",
-      "Sesi administrator tidak valid. Silakan login kembali.",
-      "err"
-    );
+  if(!requireAdmin()){
+    showMessage("articleMsg","Sesi administrator tidak valid. Silakan login kembali.","err");
     return;
   }
 
-  const title = $("articleTitle").value.trim();
-  const category = $("articleCategory").value;
-  const excerpt = $("articleExcerpt").value.trim();
-  const content = $("articleContent").value.trim();
-  const published = $("articlePublished").value === "true";
-  const file = $("articleImage").files?.[0] || null;
+  const title=$("articleTitle").value.trim();
+  const category=$("articleCategory").value;
+  const excerpt=$("articleExcerpt").value.trim();
+  const content=$("articleContent").value.trim();
+  const published=$("articlePublished").value==="true";
+  const file=$("articleImage").files?.[0]||null;
 
-  if (!title || title.length > 160) {
-    showMessage(
-      "articleMsg",
-      "Judul wajib diisi dan maksimal 160 karakter.",
-      "err"
-    );
-    return;
+  if(!title||title.length>160){
+    showMessage("articleMsg","Judul wajib diisi dan maksimal 160 karakter.","err");return;
+  }
+  if(!ARTICLE_CATEGORIES.has(category)){
+    showMessage("articleMsg","Kategori artikel tidak valid.","err");return;
+  }
+  if(!excerpt||excerpt.length>250){
+    showMessage("articleMsg","Ringkasan wajib diisi dan maksimal 250 karakter.","err");return;
+  }
+  if(!content||content.length>30000){
+    showMessage("articleMsg","Isi artikel wajib diisi dan maksimal 30.000 karakter.","err");return;
+  }
+  if(file){
+    const error=validateImage(file);
+    if(error){showMessage("articleMsg",error,"err");return}
+  }
+  if(!file&&!editingArticleImageUrl){
+    showMessage("articleMsg","Pilih foto sampul artikel terlebih dahulu.","err");return;
   }
 
-  if (!ARTICLE_CATEGORIES.has(category)) {
-    showMessage("articleMsg", "Kategori artikel tidak valid.", "err");
-    return;
-  }
+  savingArticle=true;
+  $("saveArticleBtn").disabled=true;
+  $("cancelArticleEdit").disabled=true;
 
-  if (!excerpt || excerpt.length > 250) {
-    showMessage(
-      "articleMsg",
-      "Ringkasan wajib diisi dan maksimal 250 karakter.",
-      "err"
-    );
-    return;
-  }
+  const wasEditing=Boolean(editingArticleId);
+  const targetId=editingArticleId;
 
-  if (!content || content.length > 30000) {
-    showMessage(
-      "articleMsg",
-      "Isi artikel wajib diisi dan maksimal 30.000 karakter.",
-      "err"
-    );
-    return;
-  }
+  try{
+    let imageUrl=editingArticleImageUrl;
 
-  if (file) {
-    const error = validateImage(file);
-    if (error) {
-      showMessage("articleMsg", error, "err");
-      return;
-    }
-  }
-
-  if (!file && !editingArticleImageUrl) {
-    showMessage(
-      "articleMsg",
-      "Pilih foto sampul artikel terlebih dahulu.",
-      "err"
-    );
-    return;
-  }
-
-  savingArticle = true;
-
-  $("saveArticleBtn").disabled = true;
-  $("cancelArticleEdit").disabled = true;
-
-  const wasEditing = Boolean(editingArticleId);
-  const targetId = editingArticleId;
-
-  try {
-    let imageUrl = editingArticleImageUrl;
-
-    if (file) {
-      $("saveArticleBtn").textContent = "Mengunggah foto...";
-
-      showMessage(
-        "articleMsg",
-        "Mengunggah foto artikel ke Cloudinary. Mohon tunggu...",
-        "info"
-      );
-
-      imageUrl = await uploadImage(file);
+    if(file){
+      $("saveArticleBtn").textContent="Mengunggah foto...";
+      showMessage("articleMsg","Mengunggah foto artikel ke Cloudinary. Mohon tunggu...","info");
+      imageUrl=await uploadImage(file);
     }
 
-    if (!requireAdmin()) {
-      throw new Error("Sesi administrator tidak aktif.");
-    }
+    if(!requireAdmin())throw new Error("Sesi administrator tidak aktif.");
 
-    $("saveArticleBtn").textContent = "Menyimpan artikel...";
+    $("saveArticleBtn").textContent="Menyimpan artikel...";
+    showMessage("articleMsg","Menyimpan artikel ke Firebase...","info");
 
-    showMessage(
-      "articleMsg",
-      "Menyimpan artikel ke Firebase...",
-      "info"
-    );
+    const existing=wasEditing?articles.find(item=>item.id===targetId):null;
+    const previouslyPublished=Boolean(existing&&isPublished(existing));
 
-    const existing = wasEditing
-      ? articles.find(item => item.id === targetId)
-      : null;
-
-    const previouslyPublished =
-      Boolean(existing && isPublished(existing));
-
-    const articleData = {
-      title,
-      category,
-      excerpt,
-      description: excerpt,
-      content,
-      image: imageUrl,
-      coverImage: imageUrl,
-      published,
-      status: published ? "published" : "draft",
-      updatedAt: serverTimestamp()
+    const articleData={
+      title,category,excerpt,description:excerpt,content,
+      image:imageUrl,coverImage:imageUrl,
+      published,status:published?"published":"draft",
+      updatedAt:serverTimestamp()
     };
 
-    if (published && !previouslyPublished) {
-      articleData.publishedAt = serverTimestamp();
+    if(published&&!previouslyPublished){
+      articleData.publishedAt=serverTimestamp();
     }
 
-    if (!published && wasEditing) {
-      articleData.publishedAt = deleteField();
+    if(!published&&wasEditing){
+      articleData.publishedAt=deleteField();
     }
 
-    if (wasEditing) {
-      await updateDoc(
-        doc(db, "articles", targetId),
-        articleData
-      );
-    } else {
-      const newArticle = {
-        ...articleData,
-        createdAt: serverTimestamp()
-      };
-
-      if (published) {
-        newArticle.publishedAt = serverTimestamp();
-      }
-
-      await addDoc(articlesRef, newArticle);
+    if(wasEditing){
+      await updateDoc(doc(db,"articles",targetId),articleData);
+    }else{
+      const newArticle={...articleData,createdAt:serverTimestamp()};
+      if(published)newArticle.publishedAt=serverTimestamp();
+      await addDoc(articlesRef,newArticle);
     }
 
     resetArticleForm(false);
-
-    showMessage(
-      "articleMsg",
+    showMessage("articleMsg",
       published
-        ? (
-            wasEditing
-              ? "Artikel berhasil diperbarui dan diterbitkan."
-              : "Artikel berhasil diterbitkan."
-          )
-        : (
-            wasEditing
-              ? "Artikel berhasil diperbarui sebagai draf."
-              : "Artikel berhasil disimpan sebagai draf."
-          ),
+        ?(wasEditing?"Artikel berhasil diperbarui dan diterbitkan.":"Artikel berhasil diterbitkan.")
+        :(wasEditing?"Artikel berhasil diperbarui sebagai draf.":"Artikel berhasil disimpan sebagai draf."),
       "ok"
     );
-
     await loadArticles();
 
-  } catch (error) {
-    console.error("Save article:", error);
-
-    showMessage(
-      "articleMsg",
-      getErrorMessage(error),
-      "err"
-    );
-
-  } finally {
-    savingArticle = false;
-
-    $("saveArticleBtn").disabled = false;
-    $("cancelArticleEdit").disabled = false;
-
-    $("saveArticleBtn").textContent =
-      editingArticleId ? "Simpan Perubahan" : "Simpan Artikel";
+  }catch(error){
+    console.error("Save article:",error);
+    showMessage("articleMsg",getErrorMessage(error),"err");
+  }finally{
+    savingArticle=false;
+    $("saveArticleBtn").disabled=false;
+    $("cancelArticleEdit").disabled=false;
+    $("saveArticleBtn").textContent=editingArticleId?"Simpan Perubahan":"Simpan Artikel";
   }
 });
 
-$("articleSearch").addEventListener("input", renderArticles);
+$("articleSearch").addEventListener("input",renderArticles);
 
-/* =================================
-   PENANGANAN ERROR JAVASCRIPT
-================================= */
-
-window.addEventListener("unhandledrejection", event => {
-  console.error("Unhandled promise rejection:", event.reason);
+/* GLOBAL ERROR LOG */
+window.addEventListener("unhandledrejection",event=>{
+  console.error("Unhandled promise rejection:",event.reason);
 });
 
-window.addEventListener("error", event => {
-  console.error(
-    "JavaScript error:",
-    event.message,
-    event.filename,
-    event.lineno
-  );
+window.addEventListener("error",event=>{
+  console.error("JavaScript error:",event.message,event.filename,event.lineno);
+});
+
+/* RELEASE PREVIEW URL WHEN LEAVING PAGE */
+window.addEventListener("pagehide",()=>{
+  releaseProductPreview();
+  releaseArticlePreview();
 });
 </script>
-
 </body>
 </html>
