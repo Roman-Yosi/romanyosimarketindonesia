@@ -1,0 +1,27 @@
+{
+  "background_color": "#ffffff",
+  "description": "Roman Yosi Market Indonesia menyediakan berbagai pilihan produk elektronik, fashion, kecantikan, rumah tangga, musik, otomotif, olahraga, serta informasi dan karya Roman Yosi.",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Roman Yosi Market Indonesia",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Roman Yosi Market Indonesia",
+  "start_url": "/",
+  "theme_color": "#0757b8",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/Roman-Yosi/Poto-roman-yosi/main/final-image (4).jpg",
+      "type": "image/jpeg",
+      "sizes": "3000x3000",
+      "isSquare": true,
+      "isPng": false,
+      "isWebp": false,
+      "isJpg": true,
+      "width": 3000,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    }
+  ]
+}
