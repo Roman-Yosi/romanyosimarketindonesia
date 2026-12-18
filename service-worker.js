@@ -1,4 +1,4 @@
-const CACHE_NAME = "roman-yosi-market-v1";
+const CACHE_NAME = "roman-yosi-market-v2";
 
 const FILES_TO_CACHE = [
   "/romanyosimarketindonesia/",
@@ -6,16 +6,17 @@ const FILES_TO_CACHE = [
   "/romanyosimarketindonesia/manifest.json"
 ];
 
+// Install Service Worker
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => {
-      return cache.addAll(FILES_TO_CACHE);
-    })
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(FILES_TO_CACHE))
   );
 
   self.skipWaiting();
 });
 
+// Activate Service Worker
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys().then(keys =>
@@ -24,14 +25,17 @@ self.addEventListener("activate", event => {
           .filter(key => key !== CACHE_NAME)
           .map(key => caches.delete(key))
       )
-    )
+    ).then(() => self.clients.claim())
   );
-
-  self.clients.claim();
 });
 
+// Fetch: Network First, Cache Fallback
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
+
+  const url = new URL(event.request.url);
+
+  if (url.origin !== self.location.origin) return;
 
   event.respondWith(
     fetch(event.request)
@@ -46,6 +50,17 @@ self.addEventListener("fetch", event => {
 
         return response;
       })
-      .catch(() => caches.match(event.request))
+      .catch(async () => {
+        const cachedResponse = await caches.match(event.request);
+
+        if (cachedResponse) return cachedResponse;
+
+        if (event.request.mode === "navigate") {
+          return caches.match("/romanyosimarketindonesia/index.html");
+        }
+
+        return Response.error();
+      })
   );
 });
+```
