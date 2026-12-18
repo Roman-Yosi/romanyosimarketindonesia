@@ -1,4 +1,4 @@
-const CACHE_NAME = "roman-yosi-market-v2";
+const CACHE_NAME = "roman-yosi-market-v3";
 
 const FILES_TO_CACHE = [
   "/romanyosimarketindonesia/",
@@ -6,7 +6,7 @@ const FILES_TO_CACHE = [
   "/romanyosimarketindonesia/manifest.json"
 ];
 
-// Install Service Worker
+// Instal Service Worker
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -16,7 +16,7 @@ self.addEventListener("install", event => {
   self.skipWaiting();
 });
 
-// Activate Service Worker
+// Aktifkan Service Worker
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys().then(keys =>
@@ -29,7 +29,7 @@ self.addEventListener("activate", event => {
   );
 });
 
-// Fetch: Network First, Cache Fallback
+// Jaringan utama, cache sebagai cadangan
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
 
